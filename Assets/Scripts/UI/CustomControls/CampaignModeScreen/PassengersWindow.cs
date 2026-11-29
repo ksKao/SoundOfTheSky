@@ -108,32 +108,18 @@ public partial class PassengersWindow : VisualElement
         UiUtils.ToggleBorder(statusLabelContainer, true, Color.white);
         UiUtils.SetBorderWidth(statusLabelContainer, 1);
 
-        foreach (PassengerStatus status in Enum.GetValues(typeof(PassengerStatus)))
+        modalContentContainer.Add(new VisualElement()
         {
-            statusLabelContainer.Add(
-                new Label()
-                {
-                    text = status == PassengerStatus.Hypothermic ? $"<s>{status}</s>" : status.ToString(),
-                    style =
-                    {
-                        color =
-                            status == PassengerStatus.Hypothermic
-                                ? Color.white
-                                : Passenger.StatusToColor(status),
-                        paddingTop = 0,
-                        paddingBottom = 0,
-                        paddingLeft = 0,
-                        paddingRight = 0,
-                        marginTop = 0,
-                        marginBottom = status == PassengerStatus.Hypothermic ? 0 : 8,
-                        marginLeft = 0,
-                        marginRight = 0,
-                    },
-                }
-            );
-        }
-
-        modalContentContainer.Add(statusLabelContainer);
+            style =
+            {
+                backgroundImage = UiUtils.LoadTexture("status_guide", Scene.CampaignMode),
+                width = UiUtils.GetLengthPercentage(20),
+                marginRight = 32,
+                marginLeft = 32,
+                backgroundSize = new BackgroundSize(BackgroundSizeType.Contain),
+                backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Top),
+            }
+        });
 
         RegisterCallback<ClickEvent>(
             (e) =>
