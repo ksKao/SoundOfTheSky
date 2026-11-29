@@ -12,9 +12,9 @@ using UnityEngine.UIElements;
 using UnityEngine.Video;
 
 [UxmlElement]
-public partial class StoryModeScreen : VisualElement, TwoButtonMenuScreen
+public partial class StoryModeScreen : VisualElement, PauseMenuScreen
 {
-    public readonly TwoButtonMenu twoButtonMenu;
+    public readonly PauseMenu pauseMenu;
 
     private const int AutoAdvancePollIntervalMs = 100;
     private const int AutoAdvanceReadDelayMs = 1500;
@@ -77,7 +77,7 @@ public partial class StoryModeScreen : VisualElement, TwoButtonMenuScreen
         style.unityFontDefinition = new StyleFontDefinition(
             Resources.Load<FontAsset>("Fonts/myriad_pro"));
 
-        twoButtonMenu = new(this);
+        pauseMenu = new(this);
 
         Add(_backgroundBack);
         Add(_backgroundFront);

@@ -15,6 +15,8 @@ public class StoryModeManager : Singleton<StoryModeManager>
 
     protected override void Awake()
     {
+        base.Awake();
+
         Application.runInBackground = true;
         InputManager.Instance.InputAction.Disable();
         InputManager.Instance.InputAction.StoryMode.A.performed += ctx =>
@@ -50,7 +52,7 @@ public class StoryModeManager : Singleton<StoryModeManager>
                 RhythmGameLane.F
             );
         InputManager.Instance.InputAction.StoryMode.OpenMenu.performed += ctx =>
-            UiManager.Instance.Modal.Show(UiManager.Instance.StoryModeScreen.twoButtonMenu);
+            UiManager.Instance.Modal.Show(UiManager.Instance.StoryModeScreen.pauseMenu);
         InputManager.Instance.InputAction.StoryMode.OpenConsole.performed += ctx =>
             ConsoleManager.Instance.OpenConsole();
     }

@@ -4,7 +4,7 @@ using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
 
 [UxmlElement]
-public partial class CityModeScreen : VisualElement, TwoButtonMenuScreen
+public partial class CityModeScreen : VisualElement, PauseMenuScreen
 {
     public readonly MaterialsBar materialBar = new();
     public readonly MissionTypeTab missionTypeTab = new();
@@ -14,7 +14,7 @@ public partial class CityModeScreen : VisualElement, TwoButtonMenuScreen
     public readonly CrewSelectionPanel crewSelectionPanel = new();
     public readonly TrainList trainList = new();
     public readonly Map map = new();
-    public readonly TwoButtonMenu twoButtonMenu;
+    public readonly PauseMenu pauseMenu;
     public readonly TutorialOverlay tutorialOverlay = new();
 
     private readonly VisualElement _right = new();
@@ -36,7 +36,7 @@ public partial class CityModeScreen : VisualElement, TwoButtonMenuScreen
         style.unityFontDefinition = new StyleFontDefinition(
             Resources.Load<FontAsset>("Fonts/myriad_pro"));
 
-        twoButtonMenu = new(this);
+        pauseMenu = new(this);
 
         VisualElement container = new()
         {

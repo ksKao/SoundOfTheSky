@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
 
-public interface TwoButtonMenuScreen
+public interface PauseMenuScreen
 {
     string GetSaveFilePath(int index);
     bool OnSave();
@@ -12,12 +12,12 @@ public interface TwoButtonMenuScreen
 }
 
 [UxmlElement]
-public partial class TwoButtonMenu : VisualElement
+public partial class PauseMenu : VisualElement
 {
-    public TwoButtonMenu() =>
-        Debug.LogWarning($"Detected calling the default constructor of {nameof(TwoButtonMenu)}");
+    public PauseMenu() =>
+        Debug.LogWarning($"Detected calling the default constructor of {nameof(PauseMenu)}");
 
-    public TwoButtonMenu(TwoButtonMenuScreen screen)
+    public PauseMenu(PauseMenuScreen screen)
     {
         style.display = DisplayStyle.Flex;
         style.flexDirection = FlexDirection.Column;
@@ -77,8 +77,21 @@ public partial class TwoButtonMenu : VisualElement
             );
         };
 
+        Button settingsButton = new()
+        {
+            text = "SETTINGS",
+            style = { width = UiUtils.GetLengthPercentage(100) },
+        };
+        UiUtils.ApplyCommonMenuButtonStyle(settingsButton);
+
+        settingsButton.clicked += () =>
+        {
+            UiManager.Instance.Modal.Show(new SettingsMenu());
+        };
+
         Add(mainMenuButton);
         Add(saveGameButton);
+        Add(settingsButton);
 
         RegisterCallback<AttachToPanelEvent>(
             (e) =>
