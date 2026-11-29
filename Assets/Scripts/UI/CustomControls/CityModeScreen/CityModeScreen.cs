@@ -23,55 +23,35 @@ public partial class CityModeScreen : VisualElement, PauseMenuScreen
 
     public CityModeScreen()
     {
-        style.position = Position.Relative;
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Row;
-        style.minHeight = UiUtils.GetLengthPercentage(100);
-        style.backgroundImage = UiUtils.LoadTexture("wallpaper");
-        style.display = DisplayStyle.Flex;
-        style.alignItems = Align.Center;
-        style.justifyContent = Justify.Center;
-        style.position = Position.Relative;
-        style.unityFont = Resources.Load<Font>("Fonts/myriad_pro");
-        style.unityFontDefinition = new StyleFontDefinition(
-            Resources.Load<FontAsset>("Fonts/myriad_pro"));
+        this.Position(Position.Relative)
+            .FlexRow()
+            .MinHeight(UiUtils.GetLengthPercentage(100))
+            .BackgroundImage(UiUtils.LoadTexture("wallpaper"))
+            .AlignItems(Align.Center)
+            .JustifyContent(Justify.Center)
+            .Font("myriad_pro");
 
         pauseMenu = new(this);
 
-        VisualElement container = new()
-        {
-            style =
-            {
-                backgroundImage = UiUtils.LoadTexture("wallpaper_border"),
-                width = UiUtils.GetLengthPercentage(95),
-                height = UiUtils.GetLengthPercentage(95),
-                paddingTop = 30,
-                paddingBottom = 30,
-                paddingLeft = 35,
-                paddingRight = 35,
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-            },
-        };
+        VisualElement container = new VisualElement()
+            .BackgroundImage(UiUtils.LoadTexture("wallpaper_border"))
+            .Width(UiUtils.GetLengthPercentage(95))
+            .Height(UiUtils.GetLengthPercentage(95))
+            .Padding(30, 35)
+            .FlexRow();
 
-        VisualElement left = new()
-        {
-            style =
-            {
-                width = UiUtils.GetLengthPercentage(50),
-                height = UiUtils.GetLengthPercentage(100),
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-            },
-        };
-        pendingMissionList.style.height = UiUtils.GetLengthPercentage(100);
+        VisualElement left = new VisualElement()
+            .Width(UiUtils.GetLengthPercentage(50))
+            .Height(UiUtils.GetLengthPercentage(100))
+            .FlexColumn();
+        pendingMissionList.Height(UiUtils.GetLengthPercentage(100));
 
         left.Add(materialBar);
         left.Add(missionTypeTab);
         left.Add(pendingMissionList);
         left.Add(bottomNavigationBar);
 
-        _right.style.width = UiUtils.GetLengthPercentage(50);
+        _right.Width(UiUtils.GetLengthPercentage(50));
 
         Add(container);
 
@@ -91,7 +71,7 @@ public partial class CityModeScreen : VisualElement, PauseMenuScreen
         if (element is not null)
         {
             _right.Add(element);
-            element.style.height = UiUtils.GetLengthPercentage(100);
+            element.Height(UiUtils.GetLengthPercentage(100));
         }
         else
         {
@@ -110,9 +90,9 @@ public partial class CityModeScreen : VisualElement, PauseMenuScreen
                 continue;
 
             pendingMissionList.Add(mission.PendingMissionUi);
-            mission.PendingMissionUi.style.backgroundImage = Mission.pendingMissionBarBackground[
-                i % Mission.pendingMissionBarBackground.Length
-            ];
+            mission.PendingMissionUi.BackgroundImage(
+                Mission.pendingMissionBarBackground[i % Mission.pendingMissionBarBackground.Length]
+            );
 
             i++;
         }

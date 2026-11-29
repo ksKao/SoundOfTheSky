@@ -15,38 +15,21 @@ public partial class CrewSelectionPanel : VisualElement
 
     private Crew[] _crews = { };
     private readonly Button _cancelButton = new();
-    private readonly ScrollView _scrollView = new()
-    {
-        style =
-        {
-            backgroundImage = _crewSelectionPanelBackground,
-            flexGrow = 1,
-            paddingTop = UiUtils.GetLengthPercentage(4f),
-            paddingBottom = UiUtils.GetLengthPercentage(4f),
-            paddingLeft = UiUtils.GetLengthPercentage(3f),
-        },
-    };
-    private readonly VisualElement _crewListContainer = new()
-    {
-        style =
-        {
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Row,
-            flexWrap = Wrap.Wrap,
-        },
-    };
-    private readonly VisualElement _additionalUi = new() { style = { flexGrow = 1 } };
-    private readonly VisualElement _buttonContainer = new()
-    {
-        style =
-        {
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Row,
-            alignItems = Align.Center,
-            minHeight = UiUtils.GetLengthPercentage(10),
-            width = UiUtils.GetLengthPercentage(100),
-        },
-    };
+    private readonly ScrollView _scrollView = new ScrollView()
+        .BackgroundImage(_crewSelectionPanelBackground)
+        .FlexGrow(1)
+        .PaddingTop(UiUtils.GetLengthPercentage(4f))
+        .PaddingBottom(UiUtils.GetLengthPercentage(4f))
+        .PaddingLeft(UiUtils.GetLengthPercentage(3f));
+    private readonly VisualElement _crewListContainer = new VisualElement()
+        .FlexRow()
+        .FlexWrap(Wrap.Wrap);
+    private readonly VisualElement _additionalUi = new VisualElement().FlexGrow(1);
+    private readonly VisualElement _buttonContainer = new VisualElement()
+        .FlexRow()
+        .AlignItems(Align.Center)
+        .MinHeight(UiUtils.GetLengthPercentage(10))
+        .Width(UiUtils.GetLengthPercentage(100));
 
     private Action<Crew[]> _onSelect;
     private Action _onCancel;
@@ -55,8 +38,7 @@ public partial class CrewSelectionPanel : VisualElement
     {
         _cancelButton.text = "CANCEL";
 
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
+        this.FlexColumn();
 
         Add(_scrollView);
         _scrollView.Add(_crewListContainer);
@@ -95,11 +77,11 @@ public partial class CrewSelectionPanel : VisualElement
 
             if (bracketText.Length <= 0)
             {
-                crew.bracketLabel.style.display = DisplayStyle.None;
+                crew.bracketLabel.Display(DisplayStyle.None);
             }
             else
             {
-                crew.bracketLabel.style.display = DisplayStyle.Flex;
+                crew.bracketLabel.Display(DisplayStyle.Flex);
                 crew.bracketLabel.text = $"({bracketText})";
             }
         }
@@ -113,12 +95,12 @@ public partial class CrewSelectionPanel : VisualElement
         // check if new cancel action is not null, if yes, need to hide the button
         if (_onCancel is not null)
         {
-            _cancelButton.style.display = DisplayStyle.Flex;
+            _cancelButton.Display(DisplayStyle.Flex);
             _cancelButton.clicked += _onCancel;
         }
         else
         {
-            _cancelButton.style.display = DisplayStyle.None;
+            _cancelButton.Display(DisplayStyle.None);
         }
 
         UiManager.Instance.CityModeScreen.ChangeRightPanel(this);
@@ -130,13 +112,14 @@ public partial class CrewSelectionPanel : VisualElement
         List<Button> buttons = _buttonContainer.Query<Button>().ToList();
         foreach (Button button in buttons)
         {
-            button.style.backgroundImage = _buttonBackground;
-            button.style.color = Color.white;
-            button.style.width = 100;
-            button.style.height = 90;
-            button.style.fontSize = 24;
-            button.style.backgroundColor = Color.clear;
-            UiUtils.ToggleBorder(button, false);
+            button
+                .BackgroundImage(_buttonBackground)
+                .TextColor(Color.white)
+                .Width(100)
+                .Height(90)
+                .FontSize(24)
+                .BackgroundColor(Color.clear)
+                .ToggleBorder(false);
         }
     }
 

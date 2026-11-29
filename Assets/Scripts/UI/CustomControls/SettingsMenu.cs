@@ -15,51 +15,40 @@ public partial class SettingsMenu : VisualElement
 
     private int _volume = PlayerPrefs.GetInt(PLAYER_PREFS_VOLUME_KEY, 100);
 
-    private readonly Button _fullscreenButton = new()
+    private readonly Button _fullscreenButton = new Button
     {
-        text = PlayerPrefs.GetInt(PLAYER_PREFS_FULLSCREEN_ENABLED_KEY, 1) == 0 ? "Enable Fullscreen" : "Enable Windowed",
-        style =
-        {
-            backgroundColor = Color.clear,
-            paddingLeft = 0,
-            marginLeft = 0
-        }
-    };
+        text = PlayerPrefs.GetInt(PLAYER_PREFS_FULLSCREEN_ENABLED_KEY, 1) == 0
+            ? "Enable Fullscreen"
+            : "Enable Windowed",
+    }
+        .BackgroundColor(Color.clear)
+        .PaddingLeft(0)
+        .MarginLeft(0)
+        .ToggleBorder(false);
 
-    private readonly Button _autoButton = new()
+    private readonly Button _autoButton = new Button
     {
-        text = PlayerPrefs.GetInt(PLAYER_PREFS_AUTO_ENABLED_KEY, 1) == 0 ? "Enable Auto" : "Disable Auto",
-        style =
-        {
-            backgroundColor = Color.clear,
-            paddingLeft = 0,
-            marginLeft = 0
-        }
-    };
+        text = PlayerPrefs.GetInt(PLAYER_PREFS_AUTO_ENABLED_KEY, 1) == 0
+            ? "Enable Auto"
+            : "Disable Auto",
+    }
+        .BackgroundColor(Color.clear)
+        .PaddingLeft(0)
+        .MarginLeft(0)
+        .ToggleBorder(false);
 
     public SettingsMenu()
     {
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.justifyContent = Justify.SpaceAround;
-        style.alignItems = Align.FlexStart;
-        style.unityFont = Resources.Load<Font>("Fonts/ronix");
-        style.unityFontDefinition = new StyleFontDefinition(
-            Resources.Load<FontAsset>("Fonts/ronix")
-        );
-        style.color = Color.white;
-        style.backgroundColor = UiUtils.semiTransparentBlackColor;
-        style.width = 400;
-        style.paddingTop = 16;
-        style.paddingBottom = 16;
-        style.paddingLeft = 16;
-        style.paddingRight = 16;
-        style.borderTopLeftRadius = 8;
-        style.borderTopRightRadius = 8;
-        style.borderBottomLeftRadius = 8;
-        style.borderBottomRightRadius = 8;
+        this.FlexColumn()
+            .JustifyContent(Justify.SpaceAround)
+            .AlignItems(Align.FlexStart)
+            .Font("ronix")
+            .TextColor(Color.white)
+            .BackgroundColor(UiUtils.semiTransparentBlackColor)
+            .Width(400)
+            .Padding(16)
+            .BorderRadius(8);
 
-        UiUtils.ToggleBorder(_fullscreenButton, false);
         _fullscreenButton.clicked += () =>
         {
             int isFullscreen = PlayerPrefs.GetInt(PLAYER_PREFS_FULLSCREEN_ENABLED_KEY, 1);
@@ -77,7 +66,6 @@ public partial class SettingsMenu : VisualElement
             }
         };
 
-        UiUtils.ToggleBorder(_autoButton, false);
         _autoButton.clicked += () =>
         {
             int autoEnabled = PlayerPrefs.GetInt(PLAYER_PREFS_AUTO_ENABLED_KEY, 1);
@@ -101,27 +89,11 @@ public partial class SettingsMenu : VisualElement
 
     private void InitializeVolumeSettings()
     {
-        VisualElement container = new()
-        {
-            style =
-            {
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-                alignItems = Align.Center
-            }
-        };
+        VisualElement container = new VisualElement().FlexRow().AlignItems(Align.Center);
 
         Label volumeLabel = new($"{_volume}%");
 
-        Button minus = new()
-        {
-            text = "-",
-            style =
-            {
-                backgroundColor = Color.clear
-            }
-        };
-        UiUtils.ToggleBorder(minus, false);
+        Button minus = new Button { text = "-" }.BackgroundColor(Color.clear).ToggleBorder(false);
 
         void DecreaseVolume()
         {
@@ -133,15 +105,7 @@ public partial class SettingsMenu : VisualElement
 
         RegisterHoldButton(minus, DecreaseVolume);
 
-        Button plus = new()
-        {
-            text = "+",
-            style =
-            {
-                backgroundColor = Color.clear
-            }
-        };
-        UiUtils.ToggleBorder(plus, false);
+        Button plus = new Button { text = "+" }.BackgroundColor(Color.clear).ToggleBorder(false);
 
         void IncreaseVolume()
         {

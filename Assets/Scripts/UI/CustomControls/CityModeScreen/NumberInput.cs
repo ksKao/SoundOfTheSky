@@ -12,30 +12,16 @@ public partial class NumberInput : VisualElement
     private float _secondsSinceStartHold = 0;
     private readonly Label _textLabel = new();
     private readonly Label _valueLabel = new();
-    private readonly Button _incrementButton = new()
-    {
-        style =
-        {
-            backgroundColor = Color.clear,
-            paddingLeft = 0,
-            paddingRight = 0,
-            paddingTop = 0,
-            paddingBottom = 0,
-            height = UiUtils.GetLengthPercentage(100),
-        },
-    };
-    private readonly Button _decrementButton = new()
-    {
-        style =
-        {
-            backgroundColor = Color.clear,
-            paddingLeft = 0,
-            paddingRight = 0,
-            paddingTop = 0,
-            paddingBottom = 0,
-            height = UiUtils.GetLengthPercentage(100),
-        },
-    };
+    private readonly Button _incrementButton = new Button()
+        .BackgroundColor(Color.clear)
+        .Padding(0)
+        .Height(UiUtils.GetLengthPercentage(100))
+        .ToggleBorder(false);
+    private readonly Button _decrementButton = new Button()
+        .BackgroundColor(Color.clear)
+        .Padding(0)
+        .Height(UiUtils.GetLengthPercentage(100))
+        .ToggleBorder(false);
 
     [UxmlAttribute]
     public string Text
@@ -72,24 +58,14 @@ public partial class NumberInput : VisualElement
         _incrementButton.clicked += IncrementValue;
         _incrementButton.text = ">";
         _incrementButton.visible = false;
-        UiUtils.ToggleBorder(_incrementButton, false);
 
         _decrementButton.clicked += DecrementValue;
         _decrementButton.text = "<";
         _decrementButton.visible = false;
-        UiUtils.ToggleBorder(_decrementButton, false);
 
         Add(_textLabel);
 
-        VisualElement buttonsContainer = new()
-        {
-            style =
-            {
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-                alignItems = Align.Center,
-            },
-        };
+        VisualElement buttonsContainer = new VisualElement().FlexRow().AlignItems(Align.Center);
         buttonsContainer.Add(_decrementButton);
         buttonsContainer.Add(_valueLabel);
         buttonsContainer.Add(_incrementButton);

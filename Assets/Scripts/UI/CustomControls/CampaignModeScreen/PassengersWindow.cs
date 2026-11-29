@@ -5,121 +5,65 @@ using UnityEngine.UIElements;
 [UxmlElement]
 public partial class PassengersWindow : VisualElement
 {
-    public readonly VisualElement modal = new()
-    {
-        style =
-        {
-            position = Position.Absolute,
-            top = 0,
-            left = 0,
-            width = UiUtils.GetLengthPercentage(85),
-            height = UiUtils.GetLengthPercentage(85),
-            backgroundImage = UiUtils.LoadTexture(
-                "passenger_window_background",
-                Scene.CampaignMode
-            ),
-        },
-    };
+    public readonly VisualElement modal = new VisualElement()
+        .Position(Position.Absolute)
+        .Top(0)
+        .Left(0)
+        .Width(UiUtils.GetLengthPercentage(85))
+        .Height(UiUtils.GetLengthPercentage(85))
+        .BackgroundImage(UiUtils.LoadTexture("passenger_window_background", Scene.CampaignMode))
+        .ToggleBorder(true, Color.white)
+        .BorderWidth(1);
 
-    private readonly VisualElement _passengersContainer = new()
-    {
-        style =
-        {
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Row,
-            justifyContent = Justify.SpaceBetween,
-            flexWrap = Wrap.Wrap,
-            flexGrow = 1,
-        },
-    };
+    private readonly VisualElement _passengersContainer = new VisualElement()
+        .FlexRow()
+        .JustifyContent(Justify.SpaceBetween)
+        .FlexWrap(Wrap.Wrap)
+        .FlexGrow(1);
 
     public PassengersWindow()
     {
-        style.backgroundImage = UiUtils.LoadTexture(
-            "passenger_window_background",
-            Scene.CampaignMode
-        );
-        style.position = Position.Absolute;
-        style.width = UiUtils.GetLengthPercentage(20);
-        style.height = UiUtils.GetLengthPercentage(80);
-        style.top = 32;
-        style.left = 32;
+        this.BackgroundImage(
+                UiUtils.LoadTexture("passenger_window_background", Scene.CampaignMode)
+            )
+            .Position(Position.Absolute)
+            .Width(UiUtils.GetLengthPercentage(20))
+            .Height(UiUtils.GetLengthPercentage(80))
+            .Top(32)
+            .Left(32);
 
-        UiUtils.ToggleBorder(modal, true, Color.white);
-        UiUtils.SetBorderWidth(modal, 1);
-
-        VisualElement modalContentContainer = new()
-        {
-            style =
-            {
-                position = Position.Relative,
-                width = UiUtils.GetLengthPercentage(100),
-                height = UiUtils.GetLengthPercentage(100),
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-                paddingLeft = 96,
-                paddingTop = 16,
-            },
-        };
+        VisualElement modalContentContainer = new VisualElement()
+            .Position(Position.Relative)
+            .Width(UiUtils.GetLengthPercentage(100))
+            .Height(UiUtils.GetLengthPercentage(100))
+            .FlexRow()
+            .PaddingLeft(96)
+            .PaddingTop(16);
 
         modal.Add(modalContentContainer);
 
         modalContentContainer.Add(
-            new()
-            {
-                style =
-                {
-                    position = Position.Absolute,
-                    top = 0,
-                    left = 0,
-                    backgroundColor = Color.black,
-                    opacity = 0.95f,
-                    width = UiUtils.GetLengthPercentage(100),
-                    height = UiUtils.GetLengthPercentage(100),
-                },
-            }
+            new VisualElement()
+                .Position(Position.Absolute)
+                .Top(0)
+                .Left(0)
+                .BackgroundColor(Color.black)
+                .Opacity(0.95f)
+                .Width(UiUtils.GetLengthPercentage(100))
+                .Height(UiUtils.GetLengthPercentage(100))
         );
 
         modalContentContainer.Add(_passengersContainer);
 
-        VisualElement statusLabelContainer = new()
-        {
-            style =
-            {
-                borderTopLeftRadius = 16,
-                borderTopRightRadius = 16,
-                borderBottomLeftRadius = 16,
-                borderBottomRightRadius = 16,
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                alignItems = Align.FlexStart,
-                paddingLeft = 24,
-                paddingRight = 24,
-                paddingTop = 16,
-                paddingBottom = 16,
-                backgroundColor = Color.black,
-                opacity = 0.8f,
-                width = UiUtils.GetLengthPercentage(10),
-                marginRight = 24,
-                marginBottom = new StyleLength() { keyword = StyleKeyword.Auto },
-            },
-        };
-
-        UiUtils.ToggleBorder(statusLabelContainer, true, Color.white);
-        UiUtils.SetBorderWidth(statusLabelContainer, 1);
-
-        modalContentContainer.Add(new VisualElement()
-        {
-            style =
-            {
-                backgroundImage = UiUtils.LoadTexture("status_guide", Scene.CampaignMode),
-                width = UiUtils.GetLengthPercentage(20),
-                marginRight = 32,
-                marginLeft = 32,
-                backgroundSize = new BackgroundSize(BackgroundSizeType.Contain),
-                backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Top),
-            }
-        });
+        modalContentContainer.Add(
+            new VisualElement()
+                .BackgroundImage(UiUtils.LoadTexture("status_guide", Scene.CampaignMode))
+                .Width(UiUtils.GetLengthPercentage(20))
+                .MarginRight(32)
+                .MarginLeft(32)
+                .BackgroundSize(BackgroundSizeType.Contain)
+                .BackgroundPositionY(BackgroundPositionKeyword.Top)
+        );
 
         RegisterCallback<ClickEvent>(
             (e) =>
@@ -136,68 +80,45 @@ public partial class PassengersWindow : VisualElement
 
         foreach ((string name, PassengerStatus status) in CampaignModeManager.Instance.Passengers)
         {
-            VisualElement container = new()
-            {
-                style =
-                {
-                    display = DisplayStyle.Flex,
-                    flexDirection = FlexDirection.Column,
-                    alignItems = Align.Center,
-                    justifyContent = Justify.Center,
-                    width = UiUtils.GetLengthPercentage(18),
-                    height = UiUtils.GetLengthPercentage(25),
-                },
-            };
+            VisualElement container = new VisualElement()
+                .FlexColumn()
+                .AlignItems(Align.Center)
+                .JustifyContent(Justify.Center)
+                .Width(UiUtils.GetLengthPercentage(18))
+                .Height(UiUtils.GetLengthPercentage(25));
 
-            VisualElement aspectRatioContainer = new()
-            {
-                style =
-                {
-                    flexGrow = 1,
-                    marginBottom = 8,
-                    width = UiUtils.GetLengthPercentage(100),
-                    display = DisplayStyle.Flex,
-                    flexDirection = FlexDirection.Row,
-                    justifyContent = Justify.Center,
-                    alignItems = Align.Center,
-                },
-            };
+            VisualElement aspectRatioContainer = new VisualElement()
+                .FlexGrow(1)
+                .MarginBottom(8)
+                .Width(UiUtils.GetLengthPercentage(100))
+                .FlexRow()
+                .JustifyContent(Justify.Center)
+                .AlignItems(Align.Center);
 
-            AspectRatio aspectRatio = new()
+            AspectRatio aspectRatio = new AspectRatio
             {
                 WidthRatio = 1,
                 HeightRatio = 1,
                 modifyParentStyle = false,
-                style = { position = Position.Relative },
-            };
+            }.Position(Position.Relative);
 
             aspectRatio.Add(
                 new VisualElement()
-                {
-                    style =
-                    {
-                        backgroundImage = UiUtils.LoadTexture("passenger_icon", Scene.CampaignMode),
-                        width = UiUtils.GetLengthPercentage(100),
-                        height = UiUtils.GetLengthPercentage(100),
-                    },
-                }
+                    .BackgroundImage(UiUtils.LoadTexture("passenger_icon", Scene.CampaignMode))
+                    .Width(UiUtils.GetLengthPercentage(100))
+                    .Height(UiUtils.GetLengthPercentage(100))
             );
 
             if (status == PassengerStatus.Hypothermic)
                 aspectRatio.Add(
-                    new()
-                    {
-                        style =
-                        {
-                            position = Position.Absolute,
-                            backgroundColor = Color.black,
-                            opacity = 0.85f,
-                            top = 0,
-                            left = 0,
-                            width = UiUtils.GetLengthPercentage(100),
-                            height = UiUtils.GetLengthPercentage(100),
-                        },
-                    }
+                    new VisualElement()
+                        .Position(Position.Absolute)
+                        .BackgroundColor(Color.black)
+                        .Opacity(0.85f)
+                        .Top(0)
+                        .Left(0)
+                        .Width(UiUtils.GetLengthPercentage(100))
+                        .Height(UiUtils.GetLengthPercentage(100))
                 );
 
             aspectRatioContainer.Add(aspectRatio);
@@ -205,40 +126,22 @@ public partial class PassengersWindow : VisualElement
             container.Add(aspectRatioContainer);
 
             container.Add(
-                new Label()
-                {
-                    text = status == PassengerStatus.Hypothermic ? $"<s>{name}</s>" : name,
-                    style =
-                    {
-                        color = Color.white,
-                        paddingTop = 0,
-                        paddingBottom = 0,
-                        paddingLeft = 0,
-                        paddingRight = 0,
-                        marginTop = 0,
-                        marginBottom = 4,
-                        marginLeft = 0,
-                        marginRight = 0,
-                    },
-                }
+                new Label { text = status == PassengerStatus.Hypothermic ? $"<s>{name}</s>" : name }
+                    .TextColor(Color.white)
+                    .Padding(0)
+                    .MarginTop(0)
+                    .MarginBottom(4)
+                    .MarginLeft(0)
+                    .MarginRight(0)
             );
 
-            Label statusLabel = new()
-            {
-                text = status.ToString(),
-                style =
-                {
-                    color = Passenger.StatusToColor(status),
-                    paddingTop = 0,
-                    paddingBottom = 0,
-                    paddingLeft = 0,
-                    paddingRight = 0,
-                    marginTop = 0,
-                    marginBottom = 16,
-                    marginLeft = 0,
-                    marginRight = 0,
-                },
-            };
+            Label statusLabel = new Label { text = status.ToString() }
+                .TextColor(Passenger.StatusToColor(status))
+                .Padding(0)
+                .MarginTop(0)
+                .MarginBottom(16)
+                .MarginLeft(0)
+                .MarginRight(0);
 
             container.Add(statusLabel);
 

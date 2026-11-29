@@ -36,29 +36,21 @@ public partial class DialogScene : VisualElement
     private bool _attached = false;
     private TweenerCore<float, float, DG.Tweening.Plugins.Options.FloatOptions> _currentTween =
         null;
-    private readonly Label _nameLabel =
-        new() { style = { marginRight = 8 }, enableRichText = true };
+    private readonly Label _nameLabel = new Label().MarginRight(8).RichText(true);
     private readonly Label _speakerIconLabel = new() { text = "O)))" };
 
     // whitespace is Pre so the manual 80-character wrapping in WrapText is respected as-is,
     // instead of the box re-wrapping it again based on pixel width.
-    private readonly Label _textLabel = new() { style = { whiteSpace = WhiteSpace.Pre, unityTextAlign = TextAnchor.UpperCenter } };
-    private readonly ScrollView _textScrollView =
-        new(ScrollViewMode.Vertical)
-        {
-            style = { height = DIALOG_FONT_SIZE * LINE_HEIGHT_MULTIPLIER * VISIBLE_LINE_COUNT },
-        };
-    private readonly VisualElement _nameLabelContainer =
-        new()
-        {
-            style =
-            {
-                marginBottom = 8,
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-                alignItems = Align.Center,
-            },
-        };
+    private readonly Label _textLabel = new Label()
+        .WhiteSpace(WhiteSpace.Pre)
+        .TextAlign(TextAnchor.UpperCenter);
+    private readonly ScrollView _textScrollView = new ScrollView(ScrollViewMode.Vertical).Height(
+        DIALOG_FONT_SIZE * LINE_HEIGHT_MULTIPLIER * VISIBLE_LINE_COUNT
+    );
+    private readonly VisualElement _nameLabelContainer = new VisualElement()
+        .MarginBottom(8)
+        .FlexRow()
+        .AlignItems(Align.Center);
     private readonly VisualElement _leftPortraitContainer = CreatePortraitContainer();
     private readonly VisualElement _centerPortraitContainer = CreatePortraitContainer();
     private readonly VisualElement _rightPortraitContainer = CreatePortraitContainer();
@@ -69,35 +61,24 @@ public partial class DialogScene : VisualElement
 
     public DialogScene()
     {
-        style.width = UiUtils.GetLengthPercentage(100);
-        style.height = UiUtils.GetLengthPercentage(100);
-        style.position = Position.Relative;
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Row;
-        style.alignItems = Align.FlexEnd;
+        this.Width(UiUtils.GetLengthPercentage(100))
+            .Height(UiUtils.GetLengthPercentage(100))
+            .Position(Position.Relative)
+            .FlexRow()
+            .AlignItems(Align.FlexEnd);
 
-        VisualElement textContainer =
-            new()
-            {
-                style =
-                {
-                    width = UiUtils.GetLengthPercentage(98),
-                    position = Position.Absolute,
-                    bottom = 16,
-                    left = UiUtils.GetLengthPercentage(50),
-                    translate = new Translate(UiUtils.GetLengthPercentage(-50), 0),
-                    backgroundColor = new Color(0.165f, 0.18f, 0.243f, 0.9f),
-                    fontSize = DIALOG_FONT_SIZE,
-                    color = Color.white,
-                    paddingTop = 16,
-                    paddingBottom = 16,
-                    paddingLeft = 16,
-                    paddingRight = 16,
-                },
-            };
-
-        UiUtils.ToggleBorder(textContainer, true, Color.white);
-        UiUtils.SetBorderWidth(textContainer, 1);
+        VisualElement textContainer = new VisualElement()
+            .Width(UiUtils.GetLengthPercentage(98))
+            .Position(Position.Absolute)
+            .Bottom(16)
+            .Left(UiUtils.GetLengthPercentage(50))
+            .Translate(UiUtils.GetLengthPercentage(-50), 0)
+            .BackgroundColor(new Color(0.165f, 0.18f, 0.243f, 0.9f))
+            .FontSize(DIALOG_FONT_SIZE)
+            .TextColor(Color.white)
+            .Padding(16)
+            .ToggleBorder(true, Color.white)
+            .BorderWidth(1);
 
         // replay the typing animation on attach because the transition might be done when switching scenes.
         RegisterCallback<AttachToPanelEvent>(_ =>
@@ -169,24 +150,24 @@ public partial class DialogScene : VisualElement
 
         if (_attached && !string.IsNullOrEmpty(_voice))
         {
-            _speakerIconLabel.style.display = DisplayStyle.Flex;
+            _speakerIconLabel.Display(DisplayStyle.Flex);
             AudioManager.Instance.PlayVoice(_voice);
         }
 
         if (string.IsNullOrWhiteSpace(speaker))
         {
-            _nameLabelContainer.style.display = DisplayStyle.None;
-            _textLabel.style.unityFontStyleAndWeight = FontStyle.Italic;
+            _nameLabelContainer.Display(DisplayStyle.None);
+            _textLabel.FontStyle(FontStyle.Italic);
         }
         else
         {
-            _nameLabelContainer.style.display = DisplayStyle.Flex;
+            _nameLabelContainer.Display(DisplayStyle.Flex);
             _nameLabel.text = $"<b><u>{speaker}</u></b>";
 
             if (!string.IsNullOrEmpty(subtext))
                 _nameLabel.text += $": <i>[{subtext}]</i>";
 
-            _textLabel.style.unityFontStyleAndWeight = FontStyle.Normal;
+            _textLabel.FontStyle(FontStyle.Normal);
         }
 
         string wrappedText = WrapText(text, MAX_LINE_LENGTH);
@@ -263,16 +244,11 @@ public partial class DialogScene : VisualElement
 
     private static VisualElement CreatePortraitContainer()
     {
-        return new VisualElement
-        {
-            style =
-            {
-                height = UiUtils.GetLengthPercentage(100),
-                width = UiUtils.GetLengthPercentage(100f / 3),
-                display = DisplayStyle.Flex,
-                position = Position.Relative,
-            },
-        };
+        return new VisualElement()
+            .Height(UiUtils.GetLengthPercentage(100))
+            .Width(UiUtils.GetLengthPercentage(100f / 3))
+            .Display(DisplayStyle.Flex)
+            .Position(Position.Relative);
     }
 
     private static void RegisterPortraitLayout(VisualElement container, PortraitAnchor anchor)
@@ -302,17 +278,14 @@ public partial class DialogScene : VisualElement
 
             // absolutely positioned so the portraits keep their own size instead of being squeezed
             // by their neighbours, and so the speaker can be moved in front without shifting anyone.
-            Image imageElement =
-                new()
-                {
-                    name = portraitName,
-                    sprite = sprite,
-                    scaleMode = ScaleMode.ScaleToFit,
-                    // the drawing order changes with the speaker, so remember the slot this portrait
-                    // occupies from left to right.
-                    userData = container.childCount,
-                    style = { position = Position.Absolute, bottom = 0 },
-                };
+            // the drawing order changes with the speaker, so remember the slot this portrait
+            // occupies from left to right.
+            Image imageElement = new Image { sprite = sprite }
+                .Name(portraitName)
+                .ScaleMode(ScaleMode.ScaleToFit)
+                .UserData(container.childCount)
+                .Position(Position.Absolute)
+                .Bottom(0);
             container.Add(imageElement);
         }
 
@@ -379,9 +352,7 @@ public partial class DialogScene : VisualElement
 
         for (int i = 0; i < portraits.Count; i++)
         {
-            portraits[i].style.width = widths[i];
-            portraits[i].style.height = portraitHeight;
-            portraits[i].style.left = x;
+            portraits[i].Width(widths[i]).Height(portraitHeight).Left(x);
             x += widths[i] - overlap;
         }
     }
@@ -408,7 +379,7 @@ public partial class DialogScene : VisualElement
 
     private void OnVoiceFinish()
     {
-        _speakerIconLabel.style.display = DisplayStyle.None;
+        _speakerIconLabel.Display(DisplayStyle.None);
     }
 
     private enum PortraitAnchor

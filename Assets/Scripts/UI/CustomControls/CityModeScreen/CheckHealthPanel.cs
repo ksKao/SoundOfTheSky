@@ -3,21 +3,12 @@ using UnityEngine.UIElements;
 
 public class CheckHealthPanel : VisualElement
 {
-    private readonly VisualElement _passengersContainer = new()
-    {
-        style =
-        {
-            backgroundImage = UiUtils.LoadTexture("crew_selection_panel_background"),
-            paddingTop = UiUtils.GetLengthPercentage(5),
-            paddingBottom = UiUtils.GetLengthPercentage(5),
-            paddingLeft = UiUtils.GetLengthPercentage(3),
-            paddingRight = UiUtils.GetLengthPercentage(3),
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Row,
-            flexWrap = Wrap.Wrap,
-            flexGrow = 1,
-        },
-    };
+    private readonly VisualElement _passengersContainer = new VisualElement()
+        .BackgroundImage(UiUtils.LoadTexture("crew_selection_panel_background"))
+        .Padding(UiUtils.GetLengthPercentage(5), UiUtils.GetLengthPercentage(3))
+        .FlexRow()
+        .FlexWrap(Wrap.Wrap)
+        .FlexGrow(1);
     private readonly Mission _mission;
 
     public CheckHealthPanel()
@@ -29,35 +20,21 @@ public class CheckHealthPanel : VisualElement
     {
         _mission = mission;
 
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.height = UiUtils.GetLengthPercentage(100);
+        this.FlexColumn().Height(UiUtils.GetLengthPercentage(100));
 
-        VisualElement buttonContainer = new()
-        {
-            style =
-            {
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-                alignItems = Align.Center,
-                width = UiUtils.GetLengthPercentage(100),
-            },
-        };
+        VisualElement buttonContainer = new VisualElement()
+            .FlexRow()
+            .AlignItems(Align.Center)
+            .Width(UiUtils.GetLengthPercentage(100));
 
-        Button backButton = new()
-        {
-            text = "BACK",
-            style =
-            {
-                backgroundImage = UiUtils.LoadTexture("crew_selection_button"),
-                color = Color.white,
-                width = 100,
-                height = 90,
-                fontSize = 24,
-                backgroundColor = Color.clear,
-            },
-        };
-        UiUtils.ToggleBorder(backButton, false);
+        Button backButton = new Button { text = "BACK" }
+            .BackgroundImage(UiUtils.LoadTexture("crew_selection_button"))
+            .TextColor(Color.white)
+            .Width(100)
+            .Height(90)
+            .FontSize(24)
+            .BackgroundColor(Color.clear)
+            .ToggleBorder(false);
         backButton.clicked += () =>
             UiManager.Instance.CityModeScreen.ChangeRightPanel(
                 UiManager.Instance.CityModeScreen.deployedMissionList

@@ -18,20 +18,19 @@ public class DocumentationMissionPendingWeatherTree : VisualElement
 
     public DocumentationMissionPendingWeatherTree(DocumentationMission mission)
     {
-        style.position = Position.Absolute;
-        style.left = 0;
-        style.top = UiUtils.GetLengthPercentage(150);
-        style.height = UiUtils.GetLengthPercentage(100);
-        style.width = UiUtils.GetLengthPercentage(100);
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Row;
-        style.alignItems = Align.Center;
-        style.justifyContent = Justify.SpaceEvenly;
-        style.backgroundImage = UiUtils.LoadTexture("pending_mission_bar_1");
-        style.paddingTop = UiUtils.GetLengthPercentage(4);
-        style.paddingBottom = UiUtils.GetLengthPercentage(4.5f);
-        style.paddingLeft = UiUtils.GetLengthPercentage(3);
-        style.paddingRight = UiUtils.GetLengthPercentage(3);
+        this.Position(Position.Absolute)
+            .Left(0)
+            .Top(UiUtils.GetLengthPercentage(150))
+            .Height(UiUtils.GetLengthPercentage(100))
+            .Width(UiUtils.GetLengthPercentage(100))
+            .FlexRow()
+            .AlignItems(Align.Center)
+            .JustifyContent(Justify.SpaceEvenly)
+            .BackgroundImage(UiUtils.LoadTexture("pending_mission_bar_1"))
+            .PaddingTop(UiUtils.GetLengthPercentage(4))
+            .PaddingBottom(UiUtils.GetLengthPercentage(4.5f))
+            .PaddingLeft(UiUtils.GetLengthPercentage(3))
+            .PaddingRight(UiUtils.GetLengthPercentage(3));
 
         for (int i = 0; i < mission.WeatherProbabilities.Count; i++)
         {
@@ -39,29 +38,20 @@ public class DocumentationMissionPendingWeatherTree : VisualElement
                 mission.WeatherProbabilities.ElementAt(i);
 
             VisualElement container = new();
-            container.Add(UiUtils.WrapLabel(new Label(weatherProbability.Key.name)));
+            container.Add(new Label(weatherProbability.Key.name).Wrap());
             container.Add(
-                new Image()
-                {
-                    sprite = weatherProbability.Key.sprite,
-                    style =
-                    {
-                        width = UiUtils.GetLengthPercentage(45),
-                        height = UiUtils.GetLengthPercentage(45),
-                    },
-                }
+                new Image { sprite = weatherProbability.Key.sprite }
+                    .Width(UiUtils.GetLengthPercentage(45))
+                    .Height(UiUtils.GetLengthPercentage(45))
             );
-            container.Add(UiUtils.WrapLabel(new Label(weatherProbability.Value * 10 + "%")));
-            container.style.color = Color.white;
+            container.Add(new Label(weatherProbability.Value * 10 + "%").Wrap());
+            container.TextColor(Color.white);
 
             mission.ApplyCommonPendingMissionUiStyleSingle(container, i);
-            container.style.fontSize = 12;
-            container.style.backgroundImage = UiUtils.LoadTexture(
-                "weather_distribution_background"
-            );
-            container.style.width = UiUtils.GetLengthPercentage(
-                100 / DataManager.Instance.AllWeathers.Length
-            );
+            container
+                .FontSize(12)
+                .BackgroundImage(UiUtils.LoadTexture("weather_distribution_background"))
+                .Width(UiUtils.GetLengthPercentage(100 / DataManager.Instance.AllWeathers.Length));
 
             Add(container);
             _weatherContainers.Add(container);

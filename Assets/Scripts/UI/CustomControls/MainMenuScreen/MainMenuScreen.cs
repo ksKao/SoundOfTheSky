@@ -10,42 +10,37 @@ public partial class MainMenuScreen : VisualElement
     private readonly SaveMenu _saveMenu;
     public MainMenuScreen()
     {
-        style.position = Position.Relative;
-        style.width = UiUtils.GetLengthPercentage(100);
-        style.height = UiUtils.GetLengthPercentage(100);
-        style.display = DisplayStyle.Flex;
-        style.justifyContent = Justify.FlexEnd;
-        style.unityFont = Resources.Load<Font>("Fonts/ronix");
-        style.unityFontDefinition = new StyleFontDefinition(
-            Resources.Load<FontAsset>("Fonts/ronix")
-        );
-        style.backgroundImage = UiUtils.LoadTexture("background", Scene.MainMenu);
+        this.Position(Position.Relative)
+            .Width(UiUtils.GetLengthPercentage(100))
+            .Height(UiUtils.GetLengthPercentage(100))
+            .Display(DisplayStyle.Flex)
+            .JustifyContent(Justify.FlexEnd)
+            .Font("ronix")
+            .BackgroundImage(UiUtils.LoadTexture("background", Scene.MainMenu));
 
         Button visualNovelButton = new() { text = "Visual Novel" };
-        UiUtils.ApplyCommonMenuButtonStyle(visualNovelButton);
+        visualNovelButton.ApplyCommonMenuButtonStyle();
 
         Button extrasButton = new() { text = "Extras" };
-        UiUtils.ApplyCommonMenuButtonStyle(extrasButton);
+        extrasButton.ApplyCommonMenuButtonStyle();
 
         Button settingsButton = new() { text = "Settings" };
-        UiUtils.ApplyCommonMenuButtonStyle(settingsButton);
+        settingsButton.ApplyCommonMenuButtonStyle();
 
         Button followUsButton = new() { text = "Follow Us" };
-        UiUtils.ApplyCommonMenuButtonStyle(followUsButton);
+        followUsButton.ApplyCommonMenuButtonStyle();
 
         Button quitButton = new() { text = "Quit" };
-        UiUtils.ApplyCommonMenuButtonStyle(quitButton);
+        quitButton.ApplyCommonMenuButtonStyle();
 
         _saveMenu = new(
             title: "Visual Novel",
             getSaveFilePath: StoryModeManager.GetSaveFilePath,
             onLoad: () => SceneManager.LoadScene((int)Scene.StoryMode),
             onNew: () => SceneManager.LoadScene((int)Scene.StoryMode),
-            onCancel: () => _saveMenu.style.display = DisplayStyle.None
+            onCancel: () => _saveMenu.Display(DisplayStyle.None)
         );
-        _saveMenu.style.display = DisplayStyle.None;
-        _saveMenu.style.marginBottom = 16;
-        _saveMenu.style.backgroundColor = new Color(0, 0, 0, 0.7f);
+        _saveMenu.Display(DisplayStyle.None).MarginBottom(16).BackgroundColor(new Color(0, 0, 0, 0.7f));
 
         quitButton.clicked += () =>
         {
@@ -58,7 +53,7 @@ public partial class MainMenuScreen : VisualElement
 
         visualNovelButton.clicked += () =>
         {
-            _saveMenu.style.display = DisplayStyle.Flex;
+            _saveMenu.Display(DisplayStyle.Flex);
         };
 
         extrasButton.clicked += () =>
@@ -66,37 +61,22 @@ public partial class MainMenuScreen : VisualElement
             SceneManager.LoadScene((int)Scene.Extras);
         };
 
-        VisualElement bottomRightContainer = new()
-        {
-            style =
-            {
-                position = Position.Absolute,
-                right = 16,
-                bottom = 16,
-                width = UiUtils.GetLengthPercentage(15),
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column
-            },
-        };
+        VisualElement bottomRightContainer = new VisualElement()
+            .Position(Position.Absolute)
+            .Right(16)
+            .Bottom(16)
+            .Width(UiUtils.GetLengthPercentage(15))
+            .FlexColumn();
 
         Add(bottomRightContainer);
         bottomRightContainer.Add(_saveMenu);
 
-        VisualElement buttonsContainer = new()
-        {
-            style =
-            {
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                backgroundColor = new Color(0, 0, 0, 0.7f),
-                borderTopLeftRadius = 8,
-                borderTopRightRadius = 8,
-                borderBottomLeftRadius = 8,
-                borderBottomRightRadius = 8,
-            }
-        };
-        UiUtils.ToggleBorder(buttonsContainer, true, Color.white);
-        UiUtils.SetBorderWidth(buttonsContainer, 1);
+        VisualElement buttonsContainer = new VisualElement()
+            .FlexColumn()
+            .BackgroundColor(new Color(0, 0, 0, 0.7f))
+            .BorderRadius(8)
+            .ToggleBorder(true, Color.white)
+            .BorderWidth(1);
         bottomRightContainer.Add(buttonsContainer);
 
         buttonsContainer.Add(CreateButtonGroup(visualNovelButton));
@@ -107,22 +87,13 @@ public partial class MainMenuScreen : VisualElement
 
         foreach (Button button in buttons)
         {
-            button.style.backgroundColor = new Color(0, 0, 0, 0);
-            button.style.paddingTop = 8;
-            button.style.paddingBottom = 8;
+            button.BackgroundColor(new Color(0, 0, 0, 0)).PaddingTop(8).PaddingBottom(8);
         }
     }
 
     private VisualElement CreateButtonGroup(params Button[] buttons)
     {
-        VisualElement buttonGroup = new()
-        {
-            style =
-            {
-                marginTop = 16,
-                marginBottom = 16
-            }
-        };
+        VisualElement buttonGroup = new VisualElement().MarginTop(16).MarginBottom(16);
 
         foreach (Button button in buttons)
         {

@@ -5,62 +5,26 @@ using UnityEngine.UIElements;
 [UxmlElement]
 public partial class BottomNavigationBar : VisualElement
 {
-    public readonly Button crewButton = new()
-    {
-        text = "Crew",
-        style =
-        {
-            color = UiUtils.HexToRgb("#74def4"),
-            backgroundImage = UiUtils.LoadTexture("bottom_bar_button"),
-            width = 60,
-        },
-    };
-    public readonly Button trainButton = new()
-    {
-        text = "Train",
-        style =
-        {
-            color = UiUtils.HexToRgb("#74def4"),
-            backgroundImage = UiUtils.LoadTexture("bottom_bar_button"),
-            width = 60,
-        },
-    };
-    public readonly Button deployButton = new()
-    {
-        text = "Deploy",
-        style =
-        {
-            color = UiUtils.HexToRgb("#74def4"),
-            backgroundImage = UiUtils.LoadTexture("bottom_bar_button"),
-            width = 60,
-        },
-    };
+    public readonly Button crewButton = new Button { text = "Crew" }
+        .TextColor(UiUtils.HexToRgb("#74def4"))
+        .BackgroundImage(UiUtils.LoadTexture("bottom_bar_button"))
+        .Width(60);
+    public readonly Button trainButton = new Button { text = "Train" }
+        .TextColor(UiUtils.HexToRgb("#74def4"))
+        .BackgroundImage(UiUtils.LoadTexture("bottom_bar_button"))
+        .Width(60);
+    public readonly Button deployButton = new Button { text = "Deploy" }
+        .TextColor(UiUtils.HexToRgb("#74def4"))
+        .BackgroundImage(UiUtils.LoadTexture("bottom_bar_button"))
+        .Width(60);
 
-    private readonly Label _deployedMissionListCountLabel = new()
-    {
-        style =
-        {
-            marginLeft = 0,
-            marginRight = 0,
-            marginTop = 0,
-            marginBottom = 0,
-            paddingLeft = 0,
-            paddingRight = 0,
-            paddingBottom = 0,
-            paddingTop = 0,
-        },
-    };
+    private readonly Label _deployedMissionListCountLabel = new Label().Margin(0).Padding(0);
 
     public BottomNavigationBar()
     {
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Row;
-        style.justifyContent = Justify.SpaceBetween;
+        this.FlexRow().JustifyContent(Justify.SpaceBetween);
 
-        VisualElement buttonGroup = new()
-        {
-            style = { display = DisplayStyle.Flex, flexDirection = FlexDirection.Row },
-        };
+        VisualElement buttonGroup = new VisualElement().FlexRow();
 
         crewButton.clicked += ShowCrewList;
 
@@ -74,20 +38,14 @@ public partial class BottomNavigationBar : VisualElement
         buttonGroup.Add(deployButton);
         Add(buttonGroup);
 
-        VisualElement deployedMissionListButtonContainer = new()
-        {
-            style = { position = Position.Relative },
-        };
+        VisualElement deployedMissionListButtonContainer = new VisualElement().Position(
+            Position.Relative
+        );
         Add(deployedMissionListButtonContainer);
 
-        Button deployedMissionListButton = new()
-        {
-            style =
-            {
-                backgroundImage = UiUtils.LoadTexture("bottom_bar_deployed_mission_button"),
-                width = 400,
-            },
-        };
+        Button deployedMissionListButton = new Button()
+            .BackgroundImage(UiUtils.LoadTexture("bottom_bar_deployed_mission_button"))
+            .Width(400);
         deployedMissionListButton.clicked += () =>
         {
             VisualElement element =
@@ -98,38 +56,26 @@ public partial class BottomNavigationBar : VisualElement
         };
         deployedMissionListButtonContainer.Add(deployedMissionListButton);
 
-        VisualElement deployedMissionListLabelContainer = new()
-        {
-            style =
-            {
-                position = Position.Absolute,
-                display = DisplayStyle.None,
-                backgroundColor = Color.red,
-                color = Color.white,
-                top = 0,
-                left = 0,
-                translate = new Translate(
-                    UiUtils.GetLengthPercentage(-50),
-                    UiUtils.GetLengthPercentage(-50)
-                ),
-                borderTopLeftRadius = UiUtils.GetLengthPercentage(50),
-                borderTopRightRadius = UiUtils.GetLengthPercentage(50),
-                borderBottomLeftRadius = UiUtils.GetLengthPercentage(50),
-                borderBottomRightRadius = UiUtils.GetLengthPercentage(50),
-                justifyContent = Justify.Center,
-                alignItems = Align.Center,
-                width = 16,
-                height = 16,
-            },
-        };
+        VisualElement deployedMissionListLabelContainer = new VisualElement()
+            .Position(Position.Absolute)
+            .Display(DisplayStyle.None)
+            .BackgroundColor(Color.red)
+            .TextColor(Color.white)
+            .Top(0)
+            .Left(0)
+            .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50))
+            .BorderRadius(UiUtils.GetLengthPercentage(50))
+            .JustifyContent(Justify.Center)
+            .AlignItems(Align.Center)
+            .Width(16)
+            .Height(16);
         deployedMissionListLabelContainer.Add(_deployedMissionListCountLabel);
         deployedMissionListButtonContainer.Add(deployedMissionListLabelContainer);
 
         this.Query<Button>()
             .ForEach(button =>
             {
-                UiUtils.ToggleBorder(button, false);
-                button.style.backgroundColor = Color.clear;
+                button.ToggleBorder(false).BackgroundColor(Color.clear);
             });
     }
 
@@ -140,22 +86,12 @@ public partial class BottomNavigationBar : VisualElement
         Button restButton = new() { text = "REST" };
         restButton.clicked += () =>
         {
-            VisualElement container = new()
-            {
-                style =
-                {
-                    display = DisplayStyle.Flex,
-                    flexDirection = FlexDirection.Row,
-                    width = UiUtils.GetLengthPercentage(100),
-                    justifyContent = Justify.FlexEnd,
-                },
-            };
+            VisualElement container = new VisualElement()
+                .FlexRow()
+                .Width(UiUtils.GetLengthPercentage(100))
+                .JustifyContent(Justify.FlexEnd);
 
-            Button applyRestButton = new()
-            {
-                text = "REST",
-                style = { display = DisplayStyle.None },
-            };
+            Button applyRestButton = new Button { text = "REST" }.Display(DisplayStyle.None);
             applyRestButton.clicked += () =>
             {
                 Crew[] selectedCrews = CityModeManager
@@ -183,12 +119,12 @@ public partial class BottomNavigationBar : VisualElement
 
                     if (selectedCount > 0)
                     {
-                        applyRestButton.style.display = DisplayStyle.Flex;
+                        applyRestButton.Display(DisplayStyle.Flex);
                         applyRestButton.text = $"REST\n{selectedCount}";
                     }
                     else
                     {
-                        applyRestButton.style.display = DisplayStyle.None;
+                        applyRestButton.Display(DisplayStyle.None);
                         applyRestButton.text = "REST";
                     }
                 },
@@ -201,22 +137,12 @@ public partial class BottomNavigationBar : VisualElement
         Button cureButton = new() { text = "CURE" };
         cureButton.clicked += () =>
         {
-            VisualElement container = new()
-            {
-                style =
-                {
-                    display = DisplayStyle.Flex,
-                    flexDirection = FlexDirection.Row,
-                    width = UiUtils.GetLengthPercentage(100),
-                    justifyContent = Justify.FlexEnd,
-                },
-            };
+            VisualElement container = new VisualElement()
+                .FlexRow()
+                .Width(UiUtils.GetLengthPercentage(100))
+                .JustifyContent(Justify.FlexEnd);
 
-            Button applyCureButton = new()
-            {
-                text = "CURE",
-                style = { display = DisplayStyle.None },
-            };
+            Button applyCureButton = new Button { text = "CURE" }.Display(DisplayStyle.None);
             applyCureButton.clicked += () =>
             {
                 Crew[] selectedCrews = CityModeManager
@@ -258,12 +184,12 @@ public partial class BottomNavigationBar : VisualElement
 
                     if (selectedCount > 0)
                     {
-                        applyCureButton.style.display = DisplayStyle.Flex;
+                        applyCureButton.Display(DisplayStyle.Flex);
                         applyCureButton.text = $"CURE\n{selectedCount}";
                     }
                     else
                     {
-                        applyCureButton.style.display = DisplayStyle.None;
+                        applyCureButton.Display(DisplayStyle.None);
                         applyCureButton.text = "CURE";
                     }
                 },
@@ -273,11 +199,7 @@ public partial class BottomNavigationBar : VisualElement
             );
         };
 
-        Button newCrewButton = new()
-        {
-            text = "CREW\n$300",
-            style = { marginLeft = StyleKeyword.Auto },
-        };
+        Button newCrewButton = new Button { text = "CREW\n$300" }.MarginLeft(StyleKeyword.Auto);
         newCrewButton.clicked += () =>
         {
             if (CityModeManager.Instance.GetMaterialValue(MaterialType.Payments) < 300)
@@ -298,15 +220,9 @@ public partial class BottomNavigationBar : VisualElement
             ShowCrewList();
         };
 
-        VisualElement buttonContainer = new()
-        {
-            style =
-            {
-                width = UiUtils.GetLengthPercentage(100),
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-            },
-        };
+        VisualElement buttonContainer = new VisualElement()
+            .Width(UiUtils.GetLengthPercentage(100))
+            .FlexRow();
 
         buttonContainer.Add(restButton);
         buttonContainer.Add(cureButton);
@@ -330,8 +246,9 @@ public partial class BottomNavigationBar : VisualElement
     {
         int count = CityModeManager.Instance.deployedMissions.Where(e => e.EventPending).Count();
 
-        _deployedMissionListCountLabel.parent.style.display =
-            count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+        _deployedMissionListCountLabel.parent.Display(
+            count > 0 ? DisplayStyle.Flex : DisplayStyle.None
+        );
         _deployedMissionListCountLabel.text = count.ToString();
     }
 

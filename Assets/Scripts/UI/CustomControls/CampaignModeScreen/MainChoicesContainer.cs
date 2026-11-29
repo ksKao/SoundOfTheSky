@@ -6,19 +6,13 @@ public partial class MainChoicesContainer : VisualElement
 {
     public static readonly Color blueColor = UiUtils.HexToRgb("#3a4964");
 
-    private readonly VisualElement _choicesContainer = new()
-    {
-        style =
-        {
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Column,
-            justifyContent = Justify.SpaceBetween,
-            width = UiUtils.GetLengthPercentage(60),
-            flexGrow = 1,
-            paddingTop = 16,
-            paddingBottom = 8,
-        },
-    };
+    private readonly VisualElement _choicesContainer = new VisualElement()
+        .FlexColumn()
+        .JustifyContent(Justify.SpaceBetween)
+        .Width(UiUtils.GetLengthPercentage(60))
+        .FlexGrow(1)
+        .PaddingTop(16)
+        .PaddingBottom(8);
     private ActionType _actionType = ActionType.Wellness;
 
     public ActionType SelectedTab
@@ -31,111 +25,60 @@ public partial class MainChoicesContainer : VisualElement
         }
     }
 
-    public readonly Label topText = new()
-    {
-        style =
-        {
-            color = Color.white,
-            whiteSpace = WhiteSpace.Normal,
-            paddingLeft = 16,
-            paddingRight = 16,
-            paddingTop = 16,
-            paddingBottom = 16,
-            marginTop = 0,
-            marginBottom = 0,
-            marginLeft = 0,
-            marginRight = 0,
-            minHeight = UiUtils.GetLengthPercentage(10),
-        },
-    };
+    public readonly Label topText = new Label()
+        .TextColor(Color.white)
+        .WhiteSpace(WhiteSpace.Normal)
+        .Padding(16)
+        .Margin(0)
+        .MinHeight(UiUtils.GetLengthPercentage(10));
 
     public MainChoicesContainer()
     {
-        style.backgroundColor = Color.black;
-        style.opacity = 0.93f;
-        style.height = UiUtils.GetLengthPercentage(95);
-        style.width = UiUtils.GetLengthPercentage(45);
-        style.alignSelf = Align.Center;
-        style.borderTopLeftRadius = 8;
-        style.borderTopRightRadius = 8;
-        style.borderBottomLeftRadius = 8;
-        style.borderBottomRightRadius = 8;
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.alignItems = Align.Center;
-
-        UiUtils.ToggleBorder(this, true, Color.white);
-        UiUtils.SetBorderWidth(this, 1);
+        this.BackgroundColor(Color.black)
+            .Opacity(0.93f)
+            .Height(UiUtils.GetLengthPercentage(95))
+            .Width(UiUtils.GetLengthPercentage(45))
+            .AlignSelf(Align.Center)
+            .BorderRadius(8)
+            .FlexColumn()
+            .AlignItems(Align.Center)
+            .ToggleBorder(true, Color.white)
+            .BorderWidth(1);
 
         Add(topText);
 
-        VisualElement tabsContainer = new()
-        {
-            style =
-            {
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-                width = UiUtils.GetLengthPercentage(60),
-                justifyContent = Justify.Center,
-            },
-        };
+        VisualElement tabsContainer = new VisualElement()
+            .FlexRow()
+            .Width(UiUtils.GetLengthPercentage(60))
+            .JustifyContent(Justify.Center);
 
-        Button warmingTab = new()
-        {
-            text = "Warming",
-            style =
-            {
-                borderTopLeftRadius = 8,
-                borderTopRightRadius = 8,
-                borderBottomLeftRadius = 8,
-                borderBottomRightRadius = 8,
-                fontSize = 20,
-                backgroundColor = blueColor,
-                color = Color.white,
-                width = UiUtils.GetLengthPercentage(38),
-                display = DisplayStyle.None, // temporarily hide the button from UI
-            },
-        };
-
-        UiUtils.ToggleBorder(warmingTab, false);
+        Button warmingTab = new Button { text = "Warming" }
+            .BorderRadius(8)
+            .FontSize(20)
+            .BackgroundColor(blueColor)
+            .TextColor(Color.white)
+            .Width(UiUtils.GetLengthPercentage(38))
+            .Display(DisplayStyle.None) // temporarily hide the button from UI
+            .ToggleBorder(false);
 
         warmingTab.clicked += () => SelectedTab = ActionType.Warming;
 
-        Button medicalTab = new()
-        {
-            text = "Medical",
-            style =
-            {
-                borderTopLeftRadius = 8,
-                borderTopRightRadius = 8,
-                borderBottomLeftRadius = 8,
-                borderBottomRightRadius = 8,
-                fontSize = 20,
-                backgroundColor = Color.white,
-                color = blueColor,
-                width = UiUtils.GetLengthPercentage(38),
-                display = DisplayStyle.None, // temporarily hide the button from UI
-            },
-        };
-
-        UiUtils.ToggleBorder(medicalTab, false);
+        Button medicalTab = new Button { text = "Medical" }
+            .BorderRadius(8)
+            .FontSize(20)
+            .BackgroundColor(Color.white)
+            .TextColor(blueColor)
+            .Width(UiUtils.GetLengthPercentage(38))
+            .Display(DisplayStyle.None) // temporarily hide the button from UI
+            .ToggleBorder(false);
 
         medicalTab.clicked += () => SelectedTab = ActionType.Wellness;
 
-        Button skipButton = new()
-        {
-            text = "Skip",
-            style =
-            {
-                backgroundColor = Color.clear,
-                borderTopLeftRadius = 8,
-                borderTopRightRadius = 8,
-                borderBottomLeftRadius = 8,
-                borderBottomRightRadius = 8,
-                fontSize = 20,
-                color = Color.white,
-            },
-        };
+        Button skipButton = new Button { text = "Skip" }
+            .BackgroundColor(Color.clear)
+            .BorderRadius(8)
+            .FontSize(20)
+            .TextColor(Color.white);
 
         tabsContainer.Add(warmingTab);
         tabsContainer.Add(medicalTab);

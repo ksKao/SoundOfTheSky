@@ -30,17 +30,11 @@ public abstract class Mission
     protected int initialMiles = 0;
     protected int milesRemaining = 0;
     protected CheckHealthPanel checkHealthPanel;
-    protected VisualElement rewardsContainer = new()
-    {
-        style =
-        {
-            width = UiUtils.GetLengthPercentage(100),
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Row,
-            flexGrow = 1,
-            alignItems = Align.FlexStart,
-        },
-    };
+    protected VisualElement rewardsContainer = new VisualElement()
+        .Width(UiUtils.GetLengthPercentage(100))
+        .FlexRow()
+        .FlexGrow(1)
+        .AlignItems(Align.FlexStart);
 
     public abstract MissionType Type { get; }
     public virtual int MilesPerInterval => 5;
@@ -93,18 +87,11 @@ public abstract class Mission
     }
     public VisualElement PendingMissionUi { get; } = new();
     public DeployedMissionUi DeployedMissionUi { get; protected set; }
-    public VisualElement MissionCompleteUi { get; } =
-        new()
-        {
-            style =
-            {
-                width = UiUtils.GetLengthPercentage(100),
-                height = UiUtils.GetLengthPercentage(100),
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                position = Position.Relative,
-            },
-        };
+    public VisualElement MissionCompleteUi { get; } = new VisualElement()
+        .Width(UiUtils.GetLengthPercentage(100))
+        .Height(UiUtils.GetLengthPercentage(100))
+        .FlexColumn()
+        .Position(Position.Relative);
     public int MilesRemaining
     {
         get => milesRemaining;
@@ -136,19 +123,13 @@ public abstract class Mission
                     .ForEach(button => button.visible = false);
                 DOTween.To(
                     () => -marginOffset,
-                    x =>
-                        oldMission.PendingMissionUi.style.marginLeft = UiUtils.GetLengthPercentage(
-                            x
-                        ),
+                    x => oldMission.PendingMissionUi.MarginLeft(UiUtils.GetLengthPercentage(x)),
                     0,
                     transitionDuration
                 );
                 DOTween.To(
                     () => marginOffset,
-                    x =>
-                        oldMission.PendingMissionUi.style.marginRight = UiUtils.GetLengthPercentage(
-                            x
-                        ),
+                    x => oldMission.PendingMissionUi.MarginRight(UiUtils.GetLengthPercentage(x)),
                     0,
                     transitionDuration
                 );
@@ -161,19 +142,13 @@ public abstract class Mission
                     .ForEach(button => button.visible = true);
                 DOTween.To(
                     () => 0f,
-                    x =>
-                        newMission.PendingMissionUi.style.marginLeft = UiUtils.GetLengthPercentage(
-                            x
-                        ),
+                    x => newMission.PendingMissionUi.MarginLeft(UiUtils.GetLengthPercentage(x)),
                     -marginOffset,
                     transitionDuration
                 );
                 DOTween.To(
                     () => 0f,
-                    x =>
-                        newMission.PendingMissionUi.style.marginRight = UiUtils.GetLengthPercentage(
-                            x
-                        ),
+                    x => newMission.PendingMissionUi.MarginRight(UiUtils.GetLengthPercentage(x)),
                     marginOffset,
                     transitionDuration
                 );
@@ -212,34 +187,22 @@ public abstract class Mission
 
     public virtual void GenerateMissionCompleteUi()
     {
-        VisualElement baseContainer = new()
-        {
-            style =
-            {
-                display = DisplayStyle.Flex,
-                width = UiUtils.GetLengthPercentage(100),
-                flexDirection = FlexDirection.Row,
-                justifyContent = Justify.SpaceBetween,
-            },
-        };
+        VisualElement baseContainer = new VisualElement()
+            .FlexRow()
+            .Width(UiUtils.GetLengthPercentage(100))
+            .JustifyContent(Justify.SpaceBetween);
 
-        baseContainer.Add(new Label("REWARD") { style = { fontSize = 20 } });
+        baseContainer.Add(new Label("REWARD").FontSize(20));
 
-        Button completeButton = new()
-        {
-            text = "COMPLETE",
-            style =
-            {
-                position = Position.Absolute,
-                backgroundImage = _completeButtonBackground,
-                backgroundColor = Color.clear,
-                fontSize = 20,
-                color = Color.white,
-                top = 0,
-                right = 0,
-            },
-        };
-        UiUtils.ToggleBorder(completeButton, false);
+        Button completeButton = new Button { text = "COMPLETE" }
+            .Position(Position.Absolute)
+            .BackgroundImage(_completeButtonBackground)
+            .BackgroundColor(Color.clear)
+            .FontSize(20)
+            .TextColor(Color.white)
+            .Top(0)
+            .Right(0)
+            .ToggleBorder(false);
         completeButton.clicked += () =>
         {
             CityModeManager.Instance.deployedMissions.Remove(this);
@@ -298,24 +261,20 @@ public abstract class Mission
 
     public void ApplyCommonPendingMissionUiStyleSingle(VisualElement element, int index)
     {
-        element.style.display = DisplayStyle.Flex;
-        element.style.flexDirection = FlexDirection.Column;
-        element.style.justifyContent =
-            element.childCount > 1 ? Justify.SpaceBetween : Justify.Center;
-        element.style.alignItems = Align.Center;
-        element.style.paddingTop = UiUtils.GetLengthPercentage(1.5f);
-        element.style.paddingBottom = UiUtils.GetLengthPercentage(1.5f);
-        element.style.paddingLeft = UiUtils.GetLengthPercentage(1.5f);
-        element.style.paddingRight = UiUtils.GetLengthPercentage(1.5f);
-        element.style.backgroundImage = UiUtils.LoadTexture(
-            $"pending_mission_ui_element_background_{index % 5 + 1}"
-        );
-        element.style.maxWidth = UiUtils.GetLengthPercentage(13);
-        element.style.height = UiUtils.GetLengthPercentage(100);
+        element
+            .FlexColumn()
+            .JustifyContent(element.childCount > 1 ? Justify.SpaceBetween : Justify.Center)
+            .AlignItems(Align.Center)
+            .Padding(UiUtils.GetLengthPercentage(1.5f))
+            .BackgroundImage(
+                UiUtils.LoadTexture($"pending_mission_ui_element_background_{index % 5 + 1}")
+            )
+            .MaxWidth(UiUtils.GetLengthPercentage(13))
+            .Height(UiUtils.GetLengthPercentage(100));
 
         if (element.childCount >= 2)
         {
-            element.Children().ElementAt(element.childCount - 1).style.fontSize = 20;
+            element.Children().ElementAt(element.childCount - 1).FontSize(20);
         }
     }
 
@@ -375,30 +334,30 @@ public abstract class Mission
         PendingMissionUi.Clear();
 
         // Each pending mission UI is 20% height because need to fit 5 of them into the list
-        PendingMissionUi.style.height = UiUtils.GetLengthPercentage(20);
-        PendingMissionUi.style.display = DisplayStyle.Flex;
-        PendingMissionUi.style.flexDirection = FlexDirection.Row;
-        PendingMissionUi.style.justifyContent = Justify.SpaceEvenly;
-        PendingMissionUi.style.alignItems = Align.Center;
-        PendingMissionUi.style.paddingTop = UiUtils.GetLengthPercentage(4);
-        PendingMissionUi.style.paddingBottom = UiUtils.GetLengthPercentage(4.5f);
-        PendingMissionUi.style.paddingLeft = UiUtils.GetLengthPercentage(3);
-        PendingMissionUi.style.paddingRight = UiUtils.GetLengthPercentage(3);
+        PendingMissionUi
+            .Height(UiUtils.GetLengthPercentage(20))
+            .FlexRow()
+            .JustifyContent(Justify.SpaceEvenly)
+            .AlignItems(Align.Center)
+            .PaddingTop(UiUtils.GetLengthPercentage(4))
+            .PaddingBottom(UiUtils.GetLengthPercentage(4.5f))
+            .PaddingLeft(UiUtils.GetLengthPercentage(3))
+            .PaddingRight(UiUtils.GetLengthPercentage(3));
 
         VisualElement routeElement = new();
         routeElement.Add(
-            UiUtils.WrapLabel(
-                new Label(Route.start.locationSO.name + "\n" + Route.end.locationSO.name)
-            )
+            new Label(
+                Route.start.locationSO.name + "\n" + Route.end.locationSO.name
+            ).Wrap()
         );
-        routeElement.Add(UiUtils.WrapLabel(new Label($"{initialMiles} Miles")));
+        routeElement.Add(new Label($"{initialMiles} Miles").Wrap());
 
         PendingMissionUi.Add(routeElement);
 
         weatherUiInPendingMission = new();
-        weatherUiInPendingMission.Add(UiUtils.WrapLabel(new Label(weatherSO.name)));
+        weatherUiInPendingMission.Add(new Label(weatherSO.name).Wrap());
         weatherUiInPendingMission.Add(
-            UiUtils.WrapLabel(new Label(weatherSO.decisionMakingProbability * 100 + "%"))
+            new Label(weatherSO.decisionMakingProbability * 100 + "%").Wrap()
         );
 
         PendingMissionUi.Add(weatherUiInPendingMission);
@@ -447,24 +406,14 @@ public abstract class Mission
 
     protected void AddRewardLabel(string labelText, string rewardIconFileName)
     {
-        VisualElement container = new()
-        {
-            style =
-            {
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                alignItems = Align.Center,
-                marginRight = 16,
-            },
-        };
+        VisualElement container = new VisualElement()
+            .FlexColumn()
+            .AlignItems(Align.Center)
+            .MarginRight(16);
 
         container.Add(new Label(labelText));
         container.Add(
-            new Image()
-            {
-                sprite = UiUtils.LoadSprite(rewardIconFileName),
-                style = { width = 40, height = 40 },
-            }
+            new Image { sprite = UiUtils.LoadSprite(rewardIconFileName) }.Width(40).Height(40)
         );
 
         rewardsContainer.Add(container);
@@ -486,7 +435,7 @@ public abstract class Mission
         // after finish generating UI, make sure the elements are evenly spaced
         foreach (VisualElement child in PendingMissionUi.Children())
         {
-            child.style.flexGrow = 1;
+            child.FlexGrow(1);
         }
 
         PendingMissionUi.RegisterCallback<ClickEvent>(OnSelectMissionPendingUi);

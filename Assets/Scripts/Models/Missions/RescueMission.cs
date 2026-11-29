@@ -334,7 +334,7 @@ public class RescueMission : Mission
 
             _crewsOnCooldown.Add(selectedCrew);
             selectedCrew.bracketLabel.text = "(Cooldown)";
-            selectedCrew.bracketLabel.style.display = DisplayStyle.Flex;
+            selectedCrew.bracketLabel.Display(DisplayStyle.Flex);
         }
     }
 
@@ -429,12 +429,12 @@ public class RescueMission : Mission
                 if (Random.ShouldOccur(0.15))
                 {
                     c.bracketLabel.text = "";
-                    c.bracketLabel.style.display = DisplayStyle.None;
+                    c.bracketLabel.Display(DisplayStyle.None);
                     return true;
                 }
 
                 c.bracketLabel.text = "(Cooldown)";
-                c.bracketLabel.style.display = DisplayStyle.Flex;
+                c.bracketLabel.Display(DisplayStyle.Flex);
                 return false;
             });
 
@@ -496,7 +496,7 @@ public class RescueMission : Mission
 
         VisualElement labelWrapper = new();
 
-        labelWrapper.Add(UiUtils.WrapLabel(_trainNameLabel));
+        labelWrapper.Add(_trainNameLabel.Wrap());
         labelWrapper.RegisterCallback<ClickEvent>((e) => ShowTrainList());
 
         PendingMissionUi.Add(labelWrapper);

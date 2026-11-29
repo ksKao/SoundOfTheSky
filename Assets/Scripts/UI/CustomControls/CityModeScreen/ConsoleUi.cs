@@ -6,53 +6,36 @@ using UnityEngine.UIElements;
 [UxmlElement]
 public partial class ConsoleUi : VisualElement
 {
-    public readonly ScrollView outputContainer = new()
-    {
-        mode = ScrollViewMode.Vertical,
-        style =
-        {
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Column,
-            flexGrow = 1,
-            width = UiUtils.GetLengthPercentage(100),
-            paddingLeft = 12,
-            paddingRight = 12,
-        },
-    };
+    public readonly ScrollView outputContainer = new ScrollView { mode = ScrollViewMode.Vertical }
+        .FlexColumn()
+        .FlexGrow(1)
+        .Width(UiUtils.GetLengthPercentage(100))
+        .PaddingLeft(12)
+        .PaddingRight(12);
 
-    public readonly TextField textField = new()
+    public readonly TextField textField = new TextField
     {
         textEdition =
         {
             placeholder = "Enter \"help\" to get a list of command",
             hidePlaceholderOnFocus = true,
         },
-        style =
-        {
-            height = 36,
-            width = UiUtils.GetLengthPercentage(100),
-            unityFontStyleAndWeight = FontStyle.Bold,
-        },
-    };
+    }
+        .Height(36)
+        .Width(UiUtils.GetLengthPercentage(100))
+        .FontStyle(FontStyle.Bold);
 
     public ConsoleUi()
     {
-        style.position = Position.Absolute;
-        style.width = UiUtils.GetLengthPercentage(50);
-        style.height = UiUtils.GetLengthPercentage(50);
-        style.top = UiUtils.GetLengthPercentage(50);
-        style.left = UiUtils.GetLengthPercentage(50);
-        style.backgroundColor = UiUtils.HexToRgb("#222222");
-        style.translate = new Translate(
-            UiUtils.GetLengthPercentage(-50),
-            UiUtils.GetLengthPercentage(-50)
-        );
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.unityFont = Resources.Load<Font>("Fonts/jetbrains_mono");
-        style.unityFontDefinition = new StyleFontDefinition(
-            Resources.Load<FontAsset>("Fonts/jetbrains_mono")
-        );
+        this.Position(Position.Absolute)
+            .Width(UiUtils.GetLengthPercentage(50))
+            .Height(UiUtils.GetLengthPercentage(50))
+            .Top(UiUtils.GetLengthPercentage(50))
+            .Left(UiUtils.GetLengthPercentage(50))
+            .BackgroundColor(UiUtils.HexToRgb("#222222"))
+            .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50))
+            .FlexColumn()
+            .Font("jetbrains_mono");
 
         Add(outputContainer);
 
@@ -61,21 +44,17 @@ public partial class ConsoleUi : VisualElement
 
     public void AddOutput(string message, ConsoleOutputLevel consoleOutputLevel)
     {
-        Label output = new()
-        {
-            text = message,
-            style =
-            {
-                whiteSpace = WhiteSpace.Normal,
-                color = consoleOutputLevel switch
+        Label output = new Label { text = message }
+            .WhiteSpace(WhiteSpace.Normal)
+            .TextColor(
+                consoleOutputLevel switch
                 {
                     ConsoleOutputLevel.Error => Color.red,
                     ConsoleOutputLevel.Info => Color.white,
                     ConsoleOutputLevel.Success => Color.green,
                     _ => throw new NotImplementedException("Invalid console output level"),
-                },
-            },
-        };
+                }
+            );
         outputContainer.Add(output);
     }
 }

@@ -15,46 +15,29 @@ public partial class MissionTypeTab : VisualElement
         NON_ACTIVE_BUTTON_TEXT_COLOR_HEX_CODE
     );
     private readonly List<(VisualElement backdrop, Button tabButton)> _tabElements = new();
-    private readonly Button _refreshButton = new()
-    {
-        text = "REFRESH (1200 payments)",
-        style =
-        {
-            unityTextAlign = TextAnchor.MiddleLeft,
-            marginLeft = 0,
-            marginRight = 0,
-            marginTop = 0,
-            marginBottom = 0,
-            backgroundColor = Color.clear,
-            color = UiUtils.HexToRgb(NON_ACTIVE_BUTTON_TEXT_COLOR_HEX_CODE),
-        },
-    };
-    private readonly Button _citiesButton = new()
-    {
-        text = "Cities",
-        style =
-        {
-            unityTextAlign = TextAnchor.MiddleLeft,
-            marginLeft = 0,
-            marginRight = 0,
-            marginTop = 0,
-            marginBottom = 0,
-            backgroundColor = Color.clear,
-            color = UiUtils.HexToRgb(NON_ACTIVE_BUTTON_TEXT_COLOR_HEX_CODE),
-        },
-    };
+    private readonly Button _refreshButton = new Button { text = "REFRESH (1200 payments)" }
+        .TextAlign(TextAnchor.MiddleLeft)
+        .Margin(0)
+        .BackgroundColor(Color.clear)
+        .TextColor(UiUtils.HexToRgb(NON_ACTIVE_BUTTON_TEXT_COLOR_HEX_CODE))
+        .ToggleBorder(false);
+    private readonly Button _citiesButton = new Button { text = "Cities" }
+        .TextAlign(TextAnchor.MiddleLeft)
+        .Margin(0)
+        .BackgroundColor(Color.clear)
+        .TextColor(UiUtils.HexToRgb(NON_ACTIVE_BUTTON_TEXT_COLOR_HEX_CODE))
+        .ToggleBorder(false);
     private MissionType _activeTab = MissionType.Rescue;
 
     public MissionType ActiveTab => _activeTab;
 
     public MissionTypeTab()
     {
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Row;
-        style.backgroundImage = UiUtils.LoadTexture("mission_type_tab_background");
-        style.alignItems = Align.Center;
-        style.paddingLeft = 10;
-        style.paddingRight = 10;
+        this.FlexRow()
+            .BackgroundImage(UiUtils.LoadTexture("mission_type_tab_background"))
+            .AlignItems(Align.Center)
+            .PaddingLeft(10)
+            .PaddingRight(10);
 
         List<MissionType> missionTypes = Enum.GetValues(typeof(MissionType))
             .Cast<MissionType>()
@@ -65,14 +48,11 @@ public partial class MissionTypeTab : VisualElement
 
         foreach (MissionType missionType in missionTypes)
         {
-            VisualElement singleTabContainer = new();
-            singleTabContainer.style.position = Position.Relative;
+            VisualElement singleTabContainer = new VisualElement().Position(Position.Relative);
 
-            Button tab = new()
-            {
-                text = missionType.ToString().ToUpper(),
-                style = { backgroundColor = Color.clear },
-            };
+            Button tab = new Button { text = missionType.ToString().ToUpper() }
+                .BackgroundColor(Color.clear)
+                .ToggleBorder(false);
             tab.clicked += () =>
             {
                 _activeTab = missionType;
@@ -80,20 +60,13 @@ public partial class MissionTypeTab : VisualElement
                 RefreshTabHighlight();
             };
 
-            UiUtils.ToggleBorder(tab, false);
-
-            VisualElement tabBackdrop = new()
-            {
-                style =
-                {
-                    position = Position.Absolute,
-                    top = UiUtils.GetLengthPercentage(50),
-                    left = 0,
-                    height = UiUtils.GetLengthPercentage(50),
-                    width = UiUtils.GetLengthPercentage(100),
-                    translate = new Translate(0, UiUtils.GetLengthPercentage(-50)),
-                },
-            };
+            VisualElement tabBackdrop = new VisualElement()
+                .Position(Position.Absolute)
+                .Top(UiUtils.GetLengthPercentage(50))
+                .Left(0)
+                .Height(UiUtils.GetLengthPercentage(50))
+                .Width(UiUtils.GetLengthPercentage(100))
+                .Translate(0, UiUtils.GetLengthPercentage(-50));
 
             _tabElements.Add((tabBackdrop, tab));
             singleTabContainer.Add(tabBackdrop);
@@ -112,41 +85,30 @@ public partial class MissionTypeTab : VisualElement
         {
             if (i == (int)ActiveTab)
             {
-                _tabElements[i].backdrop.style.backgroundColor = UiUtils.HexToRgb("#183361");
-                _tabElements[i].tabButton.style.color = Color.white;
+                _tabElements[i].backdrop.BackgroundColor(UiUtils.HexToRgb("#183361"));
+                _tabElements[i].tabButton.TextColor(Color.white);
             }
             else
             {
-                _tabElements[i].backdrop.style.backgroundColor = Color.clear;
-                _tabElements[i].tabButton.style.color = _nonActiveButtonTextColor;
+                _tabElements[i].backdrop.BackgroundColor(Color.clear);
+                _tabElements[i].tabButton.TextColor(_nonActiveButtonTextColor);
             }
         }
     }
 
     private VisualElement CreateSeparator()
     {
-        VisualElement separator = new()
-        {
-            style =
-            {
-                height = UiUtils.GetLengthPercentage(65),
-                width = 3,
-                borderLeftColor = Color.white,
-                borderRightColor = Color.white,
-                borderTopColor = Color.white,
-                borderBottomColor = Color.white,
-            },
-        };
-
-        UiUtils.SetBorderWidth(separator, 1);
+        VisualElement separator = new VisualElement()
+            .Height(UiUtils.GetLengthPercentage(65))
+            .Width(3)
+            .ToggleBorder(true, Color.white)
+            .BorderWidth(1);
 
         return separator;
     }
 
     private void GenerateRefreshButton()
     {
-        UiUtils.ToggleBorder(_refreshButton, false);
-
         _refreshButton.clicked += () =>
         {
             if (CityModeManager.Instance.GetMaterialValue(MaterialType.Payments) < 1200)
@@ -165,8 +127,6 @@ public partial class MissionTypeTab : VisualElement
 
     private void GenerateCitiesButton()
     {
-        UiUtils.ToggleBorder(_citiesButton, false);
-
         _citiesButton.clicked += () =>
         {
             UiManager.Instance.CityModeScreen.ChangeRightPanel(

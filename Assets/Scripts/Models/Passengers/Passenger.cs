@@ -20,25 +20,19 @@ public class Passenger
     private static readonly Color _hypothermicColor = Color.black;
 
     public bool selectable = true;
-    public readonly VisualElement ui = new()
-    {
-        style =
-        {
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Column,
-            alignItems = Align.Center,
-        },
-    };
+    public readonly VisualElement ui = new VisualElement()
+        .FlexColumn()
+        .AlignItems(Align.Center);
 
     public string Name { get; protected set; } = DataManager.Instance.GetRandomName();
 
-    private readonly VisualElement _imageContainer = new() { style = { width = 100, height = 90 } };
+    private readonly VisualElement _imageContainer = new VisualElement().Width(100).Height(90);
     private readonly Label _nameLabel = new();
 
     private bool _selected = false;
     private PassengerStatus _status = PassengerStatus.Comfortable;
 
-    protected Label StatusLabel { get; } = new() { style = { color = _comfortableColor } };
+    protected Label StatusLabel { get; } = new Label().TextColor(_comfortableColor);
     protected virtual Texture2D BackgroundImage => _backgroundImage;
     protected virtual Texture2D BackgroundImageSelected => _backgroundImageSelected;
 
@@ -49,7 +43,7 @@ public class Passenger
         {
             _status = value;
             StatusLabel.text = $"({value})";
-            StatusLabel.style.color = StatusToColor(value);
+            StatusLabel.TextColor(StatusToColor(value));
         }
     }
     public bool Selected
@@ -57,16 +51,14 @@ public class Passenger
         get => _selected;
         set
         {
-            _imageContainer.style.backgroundImage = value
-                ? BackgroundImageSelected
-                : BackgroundImage;
+            _imageContainer.BackgroundImage(value ? BackgroundImageSelected : BackgroundImage);
             _selected = value;
         }
     }
 
     public Passenger()
     {
-        _imageContainer.style.backgroundImage = BackgroundImage;
+        _imageContainer.BackgroundImage(BackgroundImage);
         ui.Add(_imageContainer);
         ui.Add(_nameLabel);
         ui.Add(StatusLabel);

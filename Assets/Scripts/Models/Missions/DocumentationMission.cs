@@ -174,7 +174,7 @@ public class DocumentationMission : Mission
         DeployedMissionUi.materialLabelsContainer.Add(_supplyAmountLabel);
         DeployedMissionUi.materialLabelsContainer.Add(_paymentAmountLabel);
         DeployedMissionUi.materialLabelsContainer.Add(_timeRemainingLabel);
-        DeployedMissionUi.checkHealthButton.style.display = DisplayStyle.None;
+        DeployedMissionUi.checkHealthButton.Display(DisplayStyle.None);
 
         UpdateLabels();
     }
@@ -240,9 +240,9 @@ public class DocumentationMission : Mission
     {
         base.GeneratePendingMissionUi();
 
-        weatherUiInPendingMission.style.display = DisplayStyle.None;
+        weatherUiInPendingMission.Display(DisplayStyle.None);
 
-        PendingMissionUi.style.position = Position.Relative;
+        PendingMissionUi.Position(Position.Relative);
         PendingMissionUi.RemoveAt(PendingMissionUi.childCount - 1);
 
         WeatherLabelContainer.Add(new Label("Weather"));

@@ -8,61 +8,36 @@ public partial class CampaignModeMenuButton : VisualElement
 {
     public CampaignModeMenuButton()
     {
-        style.position = Position.Absolute;
-        style.left = 32;
-        style.bottom = 16;
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.alignItems = Align.FlexStart;
-        style.unityFont = Resources.Load<Font>("Fonts/ronix");
-        style.unityFontDefinition = new StyleFontDefinition(
-            Resources.Load<FontAsset>("Fonts/ronix")
-        );
-        style.width = 250;
-        style.height = UiUtils.GetLengthPercentage(60);
+        this.Position(Position.Absolute)
+            .Left(32)
+            .Bottom(16)
+            .FlexColumn()
+            .AlignItems(Align.FlexStart)
+            .Font("ronix")
+            .Width(250)
+            .Height(UiUtils.GetLengthPercentage(60));
 
-        VisualElement menu = new()
-        {
-            style =
-            {
-                backgroundColor = Color.black,
-                flexGrow = 1,
-                width = UiUtils.GetLengthPercentage(100),
-                marginBottom = 16,
-                opacity = 0.93f,
-                borderTopLeftRadius = 8,
-                borderTopRightRadius = 8,
-                borderBottomLeftRadius = 8,
-                borderBottomRightRadius = 8,
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                alignItems = Align.FlexStart,
-                paddingTop = 24,
-                paddingBottom = 24,
-                paddingLeft = 24,
-                paddingRight = 24,
-            },
-        };
-
-        UiUtils.ToggleBorder(menu, true, Color.white);
-        UiUtils.SetBorderWidth(menu, 1);
-
-        menu.visible = false;
+        VisualElement menu = new VisualElement()
+            .BackgroundColor(Color.black)
+            .FlexGrow(1)
+            .Width(UiUtils.GetLengthPercentage(100))
+            .MarginBottom(16)
+            .Opacity(0.93f)
+            .BorderRadius(8)
+            .FlexColumn()
+            .AlignItems(Align.FlexStart)
+            .Padding(24)
+            .ToggleBorder(true, Color.white)
+            .BorderWidth(1)
+            .Visible(false);
 
         Add(menu);
 
-        Button saveButton = new()
-        {
-            text = "Save",
-            style =
-            {
-                backgroundColor = Color.clear,
-                fontSize = 20,
-                color = Color.white,
-            },
-        };
-
-        UiUtils.ToggleBorder(saveButton, false);
+        Button saveButton = new Button { text = "Save" }
+            .BackgroundColor(Color.clear)
+            .FontSize(20)
+            .TextColor(Color.white)
+            .ToggleBorder(false);
 
         menu.Add(saveButton);
 
@@ -95,18 +70,11 @@ public partial class CampaignModeMenuButton : VisualElement
             );
         };
 
-        Button settingsButton = new()
-        {
-            text = "Settings",
-            style =
-            {
-                backgroundColor = Color.clear,
-                fontSize = 20,
-                color = Color.white,
-            },
-        };
-
-        UiUtils.ToggleBorder(settingsButton, false);
+        Button settingsButton = new Button { text = "Settings" }
+            .BackgroundColor(Color.clear)
+            .FontSize(20)
+            .TextColor(Color.white)
+            .ToggleBorder(false);
 
         settingsButton.clicked += () =>
         {
@@ -115,18 +83,11 @@ public partial class CampaignModeMenuButton : VisualElement
 
         menu.Add(settingsButton);
 
-        Button exitButton = new()
-        {
-            text = "Exit",
-            style =
-            {
-                backgroundColor = Color.clear,
-                fontSize = 20,
-                color = Color.white,
-            },
-        };
-
-        UiUtils.ToggleBorder(exitButton, false);
+        Button exitButton = new Button { text = "Exit" }
+            .BackgroundColor(Color.clear)
+            .FontSize(20)
+            .TextColor(Color.white)
+            .ToggleBorder(false);
 
         exitButton.clicked += () =>
         {
@@ -135,41 +96,25 @@ public partial class CampaignModeMenuButton : VisualElement
 
         menu.Add(exitButton);
 
-        VisualElement buttonContainer = new()
-        {
-            style =
-            {
-                position = Position.Relative,
-                width = 96,
-                height = 32,
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-                justifyContent = Justify.Center,
-                alignItems = Align.Center,
-            },
-        };
+        VisualElement buttonContainer = new VisualElement()
+            .Position(Position.Relative)
+            .Width(96)
+            .Height(32)
+            .FlexRow()
+            .JustifyContent(Justify.Center)
+            .AlignItems(Align.Center);
 
         Add(buttonContainer);
 
-        Button menuButton = new()
-        {
-            text = "Menu",
-            style =
-            {
-                backgroundColor = Color.clear,
-                color = Color.white,
-                marginTop = 8,
-                marginLeft = 0,
-                marginBottom = 0,
-                marginRight = 0,
-                paddingTop = 0,
-                paddingBottom = 0,
-                paddingLeft = 0,
-                paddingRight = 0,
-            },
-        };
-
-        UiUtils.ToggleBorder(menuButton, false);
+        Button menuButton = new Button { text = "Menu" }
+            .BackgroundColor(Color.clear)
+            .TextColor(Color.white)
+            .MarginTop(8)
+            .MarginLeft(0)
+            .MarginBottom(0)
+            .MarginRight(0)
+            .Padding(0)
+            .ToggleBorder(false);
 
         menuButton.clicked += () =>
         {
@@ -179,33 +124,23 @@ public partial class CampaignModeMenuButton : VisualElement
         buttonContainer.Add(menuButton);
 
         buttonContainer.Add(
-            new()
-            {
-                style =
-                {
-                    position = Position.Absolute,
-                    top = 0,
-                    left = 0,
-                    height = UiUtils.GetLengthPercentage(100),
-                    width = 2,
-                    backgroundColor = Color.white,
-                },
-            }
+            new VisualElement()
+                .Position(Position.Absolute)
+                .Top(0)
+                .Left(0)
+                .Height(UiUtils.GetLengthPercentage(100))
+                .Width(2)
+                .BackgroundColor(Color.white)
         );
 
         buttonContainer.Add(
-            new()
-            {
-                style =
-                {
-                    position = Position.Absolute,
-                    top = 0,
-                    left = 0,
-                    height = 2,
-                    width = 48,
-                    backgroundColor = Color.white,
-                },
-            }
+            new VisualElement()
+                .Position(Position.Absolute)
+                .Top(0)
+                .Left(0)
+                .Height(2)
+                .Width(48)
+                .BackgroundColor(Color.white)
         );
     }
 }

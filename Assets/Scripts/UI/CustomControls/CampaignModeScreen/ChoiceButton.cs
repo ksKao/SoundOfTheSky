@@ -11,88 +11,42 @@ public partial class ChoiceButton : VisualElement
 
     public ChoiceButton(ActionSO actionSO)
     {
-        style.marginBottom = 8;
+        this.MarginBottom(8);
 
-        Button button = new()
-        {
-            style =
-            {
-                borderTopLeftRadius = 8,
-                borderTopRightRadius = 8,
-                borderBottomLeftRadius = 8,
-                borderBottomRightRadius = 8,
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                alignItems = Align.FlexStart,
-                justifyContent = Justify.SpaceBetween,
-                paddingTop = 4,
-                paddingBottom = 4,
-                paddingLeft = 8,
-                paddingRight = 8,
-                fontSize = 20,
-            },
-        };
-
-        UiUtils.ToggleBorder(button, false);
-        button.style.backgroundColor = MainChoicesContainer.blueColor;
-        button.style.color = Color.white;
+        Button button = new Button()
+            .BorderRadius(8)
+            .FlexColumn()
+            .AlignItems(Align.FlexStart)
+            .JustifyContent(Justify.SpaceBetween)
+            .PaddingTop(4)
+            .PaddingBottom(4)
+            .PaddingLeft(8)
+            .PaddingRight(8)
+            .FontSize(20)
+            .ToggleBorder(false)
+            .BackgroundColor(MainChoicesContainer.blueColor)
+            .TextColor(Color.white);
 
         if (actionSO.type == ActionType.Warming)
         {
             button.Add(
                 new Label(
                     $"{actionSO.name}: <b>+{actionSO.valueIncrease}{WeatherBar.DEGREE_SYMBOL}</b>"
-                )
-                {
-                    style =
-                    {
-                        paddingTop = 0,
-                        paddingBottom = 0,
-                        paddingLeft = 0,
-                        paddingRight = 0,
-                    },
-                }
+                ).Padding(0)
             );
         }
         else
         {
             button.Add(
-                new Label($"{actionSO.name}: <b>+{actionSO.valueIncrease} health</b>")
-                {
-                    style =
-                    {
-                        paddingTop = 0,
-                        paddingBottom = 0,
-                        paddingLeft = 0,
-                        paddingRight = 0,
-                    },
-                }
+                new Label($"{actionSO.name}: <b>+{actionSO.valueIncrease} health</b>").Padding(0)
             );
         }
 
+        button.Add(new Label($"Crew: {actionSO.crewsNeeded}").Padding(0));
         button.Add(
-            new Label($"Crew: {actionSO.crewsNeeded}")
-            {
-                style =
-                {
-                    paddingTop = 0,
-                    paddingBottom = 0,
-                    paddingLeft = 0,
-                    paddingRight = 0,
-                },
-            }
-        );
-        button.Add(
-            new Label($"Cooldown: <b>{actionSO.cooldownMin} - {actionSO.cooldownMax} days</b>")
-            {
-                style =
-                {
-                    paddingTop = 0,
-                    paddingBottom = 0,
-                    paddingLeft = 0,
-                    paddingRight = 0,
-                },
-            }
+            new Label(
+                $"Cooldown: <b>{actionSO.cooldownMin} - {actionSO.cooldownMax} days</b>"
+            ).Padding(0)
         );
 
         button.clicked += () => CampaignModeManager.Instance.ApplyAction(actionSO);

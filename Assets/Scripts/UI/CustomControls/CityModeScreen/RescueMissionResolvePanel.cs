@@ -15,39 +15,22 @@ public partial class RescueMissionResolvePanel : VisualElement
 
     private readonly RescueMission _mission;
     private readonly Button _supplyButton = new();
-    private readonly VisualElement _passengerListContainer = new()
-    {
-        style =
-        {
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Row,
-            flexWrap = Wrap.Wrap,
-            width = UiUtils.GetLengthPercentage(100),
-        },
-    };
-    private readonly VisualElement _crewListContainer = new()
-    {
-        style =
-        {
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Row,
-            flexWrap = Wrap.Wrap,
-            width = UiUtils.GetLengthPercentage(100),
-        },
-    };
-    private readonly VisualElement _divider = new()
-    {
-        style =
-        {
-            height = 2,
-            width = UiUtils.GetLengthPercentage(98),
-            marginLeft = UiUtils.GetLengthPercentage(1),
-            marginRight = UiUtils.GetLengthPercentage(1),
-            backgroundColor = Color.black,
-            marginTop = 16,
-            marginBottom = 16,
-        },
-    };
+    private readonly VisualElement _passengerListContainer = new VisualElement()
+        .FlexRow()
+        .FlexWrap(Wrap.Wrap)
+        .Width(UiUtils.GetLengthPercentage(100));
+    private readonly VisualElement _crewListContainer = new VisualElement()
+        .FlexRow()
+        .FlexWrap(Wrap.Wrap)
+        .Width(UiUtils.GetLengthPercentage(100));
+    private readonly VisualElement _divider = new VisualElement()
+        .Height(2)
+        .Width(UiUtils.GetLengthPercentage(98))
+        .MarginLeft(UiUtils.GetLengthPercentage(1))
+        .MarginRight(UiUtils.GetLengthPercentage(1))
+        .BackgroundColor(Color.black)
+        .MarginTop(16)
+        .MarginBottom(16);
 
     public readonly Button finishButton = new();
     public readonly Button ignoreButton = new();
@@ -63,39 +46,25 @@ public partial class RescueMissionResolvePanel : VisualElement
     {
         _mission = mission;
 
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.height = UiUtils.GetLengthPercentage(100);
-        style.width = UiUtils.GetLengthPercentage(100);
+        this.FlexColumn()
+            .Height(UiUtils.GetLengthPercentage(100))
+            .Width(UiUtils.GetLengthPercentage(100));
 
-        VisualElement container = new()
-        {
-            style =
-            {
-                backgroundImage = _panelBackground,
-                paddingTop = UiUtils.GetLengthPercentage(5),
-                paddingBottom = UiUtils.GetLengthPercentage(9),
-                paddingLeft = UiUtils.GetLengthPercentage(3),
-                paddingRight = UiUtils.GetLengthPercentage(3),
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                alignItems = Align.Center,
-                flexGrow = 1,
-            },
-        };
+        VisualElement container = new VisualElement()
+            .BackgroundImage(_panelBackground)
+            .PaddingTop(UiUtils.GetLengthPercentage(5))
+            .PaddingBottom(UiUtils.GetLengthPercentage(9))
+            .PaddingLeft(UiUtils.GetLengthPercentage(3))
+            .PaddingRight(UiUtils.GetLengthPercentage(3))
+            .FlexColumn()
+            .AlignItems(Align.Center)
+            .FlexGrow(1);
         // passenger list
         Add(container);
 
-        ScrollView scrollView = new()
-        {
-            mode = ScrollViewMode.Vertical,
-            style =
-            {
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                width = UiUtils.GetLengthPercentage(100),
-            },
-        };
+        ScrollView scrollView = new ScrollView { mode = ScrollViewMode.Vertical }
+            .FlexColumn()
+            .Width(UiUtils.GetLengthPercentage(100));
         scrollView.Add(_passengerListContainer);
         scrollView.Add(_divider);
         scrollView.Add(_crewListContainer);
@@ -104,16 +73,10 @@ public partial class RescueMissionResolvePanel : VisualElement
         Add(container);
 
         // bottom buttons
-        VisualElement bottomButtonsContainer = new()
-        {
-            style =
-            {
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-                minHeight = 90,
-                width = UiUtils.GetLengthPercentage(100),
-            },
-        };
+        VisualElement bottomButtonsContainer = new VisualElement()
+            .FlexRow()
+            .MinHeight(90)
+            .Width(UiUtils.GetLengthPercentage(100));
 
         _supplyButton.clicked += () =>
             _mission.UseSupply(_mission.CrewsAndPassengers.Where(p => p.Selected).ToArray());
@@ -122,7 +85,7 @@ public partial class RescueMissionResolvePanel : VisualElement
         ignoreButton.clicked += () => _mission.Ignore();
 
         finishButton.text = "FINISH";
-        finishButton.style.marginLeft = new StyleLength(StyleKeyword.Auto);
+        finishButton.MarginLeft(StyleKeyword.Auto);
         finishButton.clicked += () => _mission.Finish();
 
         bottomButtonsContainer.Add(_supplyButton);
@@ -133,14 +96,15 @@ public partial class RescueMissionResolvePanel : VisualElement
         List<Button> buttons = bottomButtonsContainer.Query<Button>().ToList();
         foreach (Button button in buttons)
         {
-            button.style.backgroundImage = _buttonBackground;
-            button.style.color = Color.white;
-            button.style.width = 100;
-            button.style.height = 90;
-            button.style.fontSize = 24;
-            button.style.backgroundColor = Color.clear;
-            button.style.unityTextAlign = TextAnchor.MiddleCenter;
-            UiUtils.ToggleBorder(button, false);
+            button
+                .BackgroundImage(_buttonBackground)
+                .TextColor(Color.white)
+                .Width(100)
+                .Height(90)
+                .FontSize(24)
+                .BackgroundColor(Color.clear)
+                .TextAlign(TextAnchor.MiddleCenter)
+                .ToggleBorder(false);
         }
 
         RegisterCallback<AttachToPanelEvent>(OnAttach);
@@ -159,10 +123,11 @@ public partial class RescueMissionResolvePanel : VisualElement
         _mission.DeployedMissionUi.SendToBack();
         _mission.DeployedMissionUi.resolveButton.visible = false;
 
-        _divider.style.display =
+        _divider.Display(
             _mission.Passengers.Count == 0 || _mission.Crews.Length == 0
                 ? DisplayStyle.None
-                : DisplayStyle.Flex;
+                : DisplayStyle.Flex
+        );
 
         _passengerListContainer.Clear();
         foreach (Passenger passenger in _mission.Passengers)
@@ -180,12 +145,12 @@ public partial class RescueMissionResolvePanel : VisualElement
             if (_mission.CrewsOnCooldown.Contains(crew))
             {
                 crew.bracketLabel.text = "(Cooldown)";
-                crew.bracketLabel.style.display = DisplayStyle.Flex;
+                crew.bracketLabel.Display(DisplayStyle.Flex);
             }
             else
             {
                 crew.bracketLabel.text = "";
-                crew.bracketLabel.style.display = DisplayStyle.None;
+                crew.bracketLabel.Display(DisplayStyle.None);
             }
         }
 
@@ -202,7 +167,7 @@ public partial class RescueMissionResolvePanel : VisualElement
         foreach (Crew crew in _mission.Crews)
         {
             crew.bracketLabel.text = "";
-            crew.bracketLabel.style.display = DisplayStyle.None;
+            crew.bracketLabel.Display(DisplayStyle.None);
         }
 
         Crew.OnSelect -= _mission.UseCrew;

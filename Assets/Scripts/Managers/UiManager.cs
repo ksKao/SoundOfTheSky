@@ -58,38 +58,26 @@ public class UiManager : Singleton<UiManager>
 
     public void AddError(string message)
     {
-        ModalParent.style.position = Position.Relative;
+        ModalParent.Position(Position.Relative);
         float transitionDuration = 2f;
 
-        Label error = new()
-        {
-            text = message,
-            style =
-            {
-                color = Color.white,
-                position = Position.Absolute,
-                left = UiUtils.GetLengthPercentage(50),
-                top = UiUtils.GetLengthPercentage(15),
-                fontSize = 24,
-                unityTextOutlineWidth = 2,
-                unityTextOutlineColor = Color.black,
-                translate = new Translate(UiUtils.GetLengthPercentage(-50), 0),
-            },
-        };
+        Label error = new Label { text = message }
+            .TextColor(Color.white)
+            .Position(Position.Absolute)
+            .Left(UiUtils.GetLengthPercentage(50))
+            .Top(UiUtils.GetLengthPercentage(15))
+            .FontSize(24)
+            .TextOutline(Color.black, 2)
+            .Translate(UiUtils.GetLengthPercentage(-50), 0);
 
         ModalParent.Add(error);
 
         DOTween
-            .To(() => 1f, x => error.style.opacity = x, 0f, transitionDuration)
+            .To(() => 1f, x => error.Opacity(x), 0f, transitionDuration)
             .SetEase(Ease.Linear)
             .OnComplete(() => ModalParent.Remove(error));
         DOTween
-            .To(
-                () => 15f,
-                x => error.style.top = UiUtils.GetLengthPercentage(x),
-                14f,
-                transitionDuration
-            )
+            .To(() => 15f, x => error.Top(UiUtils.GetLengthPercentage(x)), 14f, transitionDuration)
             .SetEase(Ease.Linear);
     }
 }

@@ -11,82 +11,57 @@ public partial class MapLocationLabel : VisualElement
 
     public MapLocationLabel(Location location)
     {
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = location.locationSO.mapPinReverse
-            ? FlexDirection.RowReverse
-            : FlexDirection.Row;
-        style.position = Position.Absolute;
-        style.translate = new Translate(
-            UiUtils.GetLengthPercentage(-50),
-            UiUtils.GetLengthPercentage(-50)
-        );
-        style.top = UiUtils.GetLengthPercentage(location.locationSO.yMapPinOffsetPercentage);
-        style.left = UiUtils.GetLengthPercentage(location.locationSO.xMapPinOffsetPercentage);
+        this.Display(DisplayStyle.Flex)
+            .FlexDirection(
+                location.locationSO.mapPinReverse ? FlexDirection.RowReverse : FlexDirection.Row
+            )
+            .Position(Position.Absolute)
+            .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50))
+            .Top(UiUtils.GetLengthPercentage(location.locationSO.yMapPinOffsetPercentage))
+            .Left(UiUtils.GetLengthPercentage(location.locationSO.xMapPinOffsetPercentage));
 
-        VisualElement nameLabelContainer = new()
-        {
-            style =
-            {
-                backgroundColor = UiUtils.HexToRgb("#0172bd"),
-                color = Color.white,
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-                alignItems = Align.Center,
-                justifyContent = Justify.Center,
-                width = 96,
-                height = 32,
-                marginRight = 8,
-            },
-        };
-        UiUtils.ToggleBorder(nameLabelContainer, true, Color.white);
-        UiUtils.SetBorderWidth(nameLabelContainer, 1);
+        VisualElement nameLabelContainer = new VisualElement()
+            .BackgroundColor(UiUtils.HexToRgb("#0172bd"))
+            .TextColor(Color.white)
+            .FlexRow()
+            .AlignItems(Align.Center)
+            .JustifyContent(Justify.Center)
+            .Width(96)
+            .Height(32)
+            .MarginRight(8)
+            .ToggleBorder(true, Color.white)
+            .BorderWidth(1);
 
         Label nameLabel = new(location.locationSO.name.ToUpper());
         nameLabelContainer.Add(nameLabel);
 
-        Image citizensIcon = new() { sprite = _citizensIcon, style = { width = 32, height = 32 } };
+        Image citizensIcon = new Image { sprite = _citizensIcon }.Width(32).Height(32);
 
-        Label numberOfCitizensLabel = new()
-        {
-            text = location.Citizens.ToString(),
-            style =
-            {
-                color = UiUtils.HexToRgb("#1b1464"),
-                fontSize = 24,
-                paddingRight = 0,
-                marginRight = 0,
-            },
-        };
+        Label numberOfCitizensLabel = new Label { text = location.Citizens.ToString() }
+            .TextColor(UiUtils.HexToRgb("#1b1464"))
+            .FontSize(24)
+            .PaddingRight(0)
+            .MarginRight(0);
 
         Add(nameLabelContainer);
         Add(citizensIcon);
         Add(numberOfCitizensLabel);
         Add(
             new Label("/")
-            {
-                style =
-                {
-                    fontSize = 24,
-                    paddingLeft = 0,
-                    marginLeft = 0,
-                    paddingRight = 0,
-                    marginRight = 0,
-                },
-            }
+                .FontSize(24)
+                .PaddingLeft(0)
+                .MarginLeft(0)
+                .PaddingRight(0)
+                .MarginRight(0)
         );
         Add(
             new Label($"{location.Residents}x")
-            {
-                style =
-                {
-                    color = UiUtils.HexToRgb("#93278f"),
-                    fontSize = 24,
-                    paddingLeft = 0,
-                    marginLeft = 0,
-                    paddingRight = 0,
-                    marginRight = 0,
-                },
-            }
+                .TextColor(UiUtils.HexToRgb("#93278f"))
+                .FontSize(24)
+                .PaddingLeft(0)
+                .MarginLeft(0)
+                .PaddingRight(0)
+                .MarginRight(0)
         );
     }
 }

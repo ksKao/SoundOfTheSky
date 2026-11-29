@@ -9,40 +9,23 @@ using UnityEngine.UIElements;
 public partial class TutorialOverlay : VisualElement
 {
     // tutorial textbox
-    private readonly VisualElement _tutorialTextboxContainer = new()
-    {
-        style =
-        {
-            position = Position.Absolute,
-            backgroundColor = Color.white,
-            color = Color.black,
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Column,
-            alignItems = Align.FlexEnd,
-            width = UiUtils.GetLengthPercentage(98),
-            height = UiUtils.GetLengthPercentage(25),
-            marginLeft = UiUtils.GetLengthPercentage(1),
-            marginRight = UiUtils.GetLengthPercentage(1),
-            paddingLeft = 24,
-            paddingRight = 24,
-            paddingTop = 24,
-            paddingBottom = 24,
-            fontSize = 24,
-            borderTopColor = Color.black,
-            borderBottomColor = Color.black,
-            borderLeftColor = Color.black,
-            borderRightColor = Color.black,
-        },
-    };
-    private readonly Label _tutorialTextboxLabel = new()
-    {
-        style =
-        {
-            flexGrow = 1,
-            width = UiUtils.GetLengthPercentage(100),
-            whiteSpace = WhiteSpace.Normal,
-        },
-    };
+    private readonly VisualElement _tutorialTextboxContainer = new VisualElement()
+        .Position(Position.Absolute)
+        .BackgroundColor(Color.white)
+        .TextColor(Color.black)
+        .FlexColumn()
+        .AlignItems(Align.FlexEnd)
+        .Width(UiUtils.GetLengthPercentage(98))
+        .Height(UiUtils.GetLengthPercentage(25))
+        .MarginLeft(UiUtils.GetLengthPercentage(1))
+        .MarginRight(UiUtils.GetLengthPercentage(1))
+        .Padding(24)
+        .FontSize(24)
+        .ToggleBorder(true, Color.black);
+    private readonly Label _tutorialTextboxLabel = new Label()
+        .FlexGrow(1)
+        .Width(UiUtils.GetLengthPercentage(100))
+        .WhiteSpace(WhiteSpace.Normal);
     private readonly Button _tutorialTextboxButton = new() { text = "Next" };
     private Action _onNext = null;
 
@@ -55,14 +38,9 @@ public partial class TutorialOverlay : VisualElement
         .ToDictionary(
             direction => direction,
             direction => new VisualElement()
-            {
-                style =
-                {
-                    position = Position.Absolute,
-                    backgroundColor = direction == Direction.Center ? Color.clear : Color.black,
-                    opacity = direction == Direction.Center ? 1f : 0.98f,
-                },
-            }
+                .Position(Position.Absolute)
+                .BackgroundColor(direction == Direction.Center ? Color.clear : Color.black)
+                .Opacity(direction == Direction.Center ? 1f : 0.98f)
         );
     private float _highlightOverlayPadding = 16;
 
@@ -86,7 +64,7 @@ public partial class TutorialOverlay : VisualElement
 
         _prevFocusedElement = element;
 
-        UiManager.Instance.ModalParent.style.position = Position.Relative;
+        UiManager.Instance.ModalParent.Position(Position.Relative);
         foreach (VisualElement overlayBlock in _highlightOverlay.Values)
         {
             if (overlayBlock.parent != UiManager.Instance.ModalParent)
@@ -98,7 +76,7 @@ public partial class TutorialOverlay : VisualElement
         if (_tutorialTextboxContainer.parent != UiManager.Instance.ModalParent)
             UiManager.Instance.ModalParent.Add(_tutorialTextboxContainer);
 
-        _tutorialTextboxButton.style.display = clickable ? DisplayStyle.None : DisplayStyle.Flex;
+        _tutorialTextboxButton.Display(clickable ? DisplayStyle.None : DisplayStyle.Flex);
 
         _tutorialTextboxLabel.text = message;
         _onNext = onNext;
@@ -163,34 +141,35 @@ public partial class TutorialOverlay : VisualElement
         float width = e.resolvedStyle.width;
         float height = e.resolvedStyle.height;
 
-        _highlightOverlay[Direction.Up].style.top = 0;
-        _highlightOverlay[Direction.Up].style.left = 0;
-        _highlightOverlay[Direction.Up].style.width = UiUtils.GetLengthPercentage(100);
-        _highlightOverlay[Direction.Up].style.height = y - _highlightOverlayPadding;
+        _highlightOverlay[Direction.Up]
+            .Top(0)
+            .Left(0)
+            .Width(UiUtils.GetLengthPercentage(100))
+            .Height(y - _highlightOverlayPadding);
 
-        _highlightOverlay[Direction.Down].style.top = y + height + _highlightOverlayPadding;
-        _highlightOverlay[Direction.Down].style.left = x - _highlightOverlayPadding;
-        _highlightOverlay[Direction.Down].style.width = width + _highlightOverlayPadding * 2;
-        _highlightOverlay[Direction.Down].style.height =
-            screenHeight - y - height - _highlightOverlayPadding;
+        _highlightOverlay[Direction.Down]
+            .Top(y + height + _highlightOverlayPadding)
+            .Left(x - _highlightOverlayPadding)
+            .Width(width + _highlightOverlayPadding * 2)
+            .Height(screenHeight - y - height - _highlightOverlayPadding);
 
-        _highlightOverlay[Direction.Left].style.top = y - _highlightOverlayPadding;
-        _highlightOverlay[Direction.Left].style.left = 0;
-        _highlightOverlay[Direction.Left].style.width = x - _highlightOverlayPadding;
-        _highlightOverlay[Direction.Left].style.height =
-            screenHeight - y + _highlightOverlayPadding;
+        _highlightOverlay[Direction.Left]
+            .Top(y - _highlightOverlayPadding)
+            .Left(0)
+            .Width(x - _highlightOverlayPadding)
+            .Height(screenHeight - y + _highlightOverlayPadding);
 
-        _highlightOverlay[Direction.Right].style.top = y - _highlightOverlayPadding;
-        _highlightOverlay[Direction.Right].style.left = x + width + _highlightOverlayPadding;
-        _highlightOverlay[Direction.Right].style.width =
-            screenWidth - x - width - _highlightOverlayPadding;
-        _highlightOverlay[Direction.Right].style.height =
-            screenHeight - y + _highlightOverlayPadding;
+        _highlightOverlay[Direction.Right]
+            .Top(y - _highlightOverlayPadding)
+            .Left(x + width + _highlightOverlayPadding)
+            .Width(screenWidth - x - width - _highlightOverlayPadding)
+            .Height(screenHeight - y + _highlightOverlayPadding);
 
-        _highlightOverlay[Direction.Center].style.top = y - _highlightOverlayPadding;
-        _highlightOverlay[Direction.Center].style.left = x - _highlightOverlayPadding;
-        _highlightOverlay[Direction.Center].style.width = width + _highlightOverlayPadding * 2;
-        _highlightOverlay[Direction.Center].style.height = height + _highlightOverlayPadding * 2;
+        _highlightOverlay[Direction.Center]
+            .Top(y - _highlightOverlayPadding)
+            .Left(x - _highlightOverlayPadding)
+            .Width(width + _highlightOverlayPadding * 2)
+            .Height(height + _highlightOverlayPadding * 2);
 
         // check if textbox will cover highlighted element, only need to check y axis since the width is 100% anyways
         // also check if top will be overlapped as well, meaning that if positioning the textbox at either top or bottom will both overlap, then prefer to position it at the bottom
@@ -200,9 +179,10 @@ public partial class TutorialOverlay : VisualElement
             y + height >= screenHeight - _tutorialTextboxContainer.resolvedStyle.height - 16
         );
         if (topOverlaps || (topOverlaps && bottomOverlaps))
-            _tutorialTextboxContainer.style.top =
-                screenHeight - _tutorialTextboxContainer.resolvedStyle.height - 16;
+            _tutorialTextboxContainer.Top(
+                screenHeight - _tutorialTextboxContainer.resolvedStyle.height - 16
+            );
         else
-            _tutorialTextboxContainer.style.top = 16;
+            _tutorialTextboxContainer.Top(16);
     }
 }

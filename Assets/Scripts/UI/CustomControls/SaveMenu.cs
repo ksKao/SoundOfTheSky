@@ -13,53 +13,20 @@ public partial class SaveMenu : VisualElement
     private int _selectedIndex = -1;
     private readonly Action _onLoad = null;
     private readonly Action _onSave = null;
-    private readonly Label _titleLabel = new()
-    {
-        style =
-        {
-            unityTextAlign = TextAnchor.MiddleCenter
-        }
-    };
+    private readonly Label _titleLabel = new Label().TextAlign(TextAnchor.MiddleCenter);
     private readonly List<Label> _saveFileLabels = new(5);
-    private readonly Button _loadButton = new()
-    {
-        text = "LOAD",
-        style =
-        {
-            backgroundColor = Color.clear,
-            borderTopWidth = 0,
-            borderBottomWidth = 0,
-            borderLeftWidth = 0,
-            borderRightWidth = 0,
-            display = DisplayStyle.None,
-        },
-    };
-    private readonly Button _saveButton = new()
-    {
-        text = "SAVE",
-        style =
-        {
-            backgroundColor = Color.clear,
-            borderTopWidth = 0,
-            borderBottomWidth = 0,
-            borderLeftWidth = 0,
-            borderRightWidth = 0,
-            display = DisplayStyle.None,
-        },
-    };
-    private readonly Button _deleteButton = new()
-    {
-        text = "DELETE",
-        style =
-        {
-            backgroundColor = Color.clear,
-            borderTopWidth = 0,
-            borderBottomWidth = 0,
-            borderLeftWidth = 0,
-            borderRightWidth = 0,
-            display = DisplayStyle.None,
-        },
-    };
+    private readonly Button _loadButton = new Button { text = "LOAD" }
+        .BackgroundColor(Color.clear)
+        .BorderWidth(0)
+        .Display(DisplayStyle.None);
+    private readonly Button _saveButton = new Button { text = "SAVE" }
+        .BackgroundColor(Color.clear)
+        .BorderWidth(0)
+        .Display(DisplayStyle.None);
+    private readonly Button _deleteButton = new Button { text = "DELETE" }
+        .BackgroundColor(Color.clear)
+        .BorderWidth(0)
+        .Display(DisplayStyle.None);
 
     public int SelectedIndex
     {
@@ -75,15 +42,15 @@ public partial class SaveMenu : VisualElement
 
             if (value < 0 || value > 4)
             {
-                _loadButton.style.display = DisplayStyle.None;
-                _saveButton.style.display = DisplayStyle.None;
-                _deleteButton.style.display = DisplayStyle.None;
+                _loadButton.Display(DisplayStyle.None);
+                _saveButton.Display(DisplayStyle.None);
+                _deleteButton.Display(DisplayStyle.None);
             }
             else
             {
-                _loadButton.style.display = _onLoad is null ? DisplayStyle.None : DisplayStyle.Flex;
-                _saveButton.style.display = _onSave is null ? DisplayStyle.None : DisplayStyle.Flex;
-                _deleteButton.style.display = DisplayStyle.Flex;
+                _loadButton.Display(_onLoad is null ? DisplayStyle.None : DisplayStyle.Flex);
+                _saveButton.Display(_onSave is null ? DisplayStyle.None : DisplayStyle.Flex);
+                _deleteButton.Display(DisplayStyle.Flex);
             }
         }
     }
@@ -105,37 +72,24 @@ public partial class SaveMenu : VisualElement
         _onLoad = onLoad;
         _onSave = onSave;
 
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.justifyContent = Justify.SpaceAround;
-        style.unityFont = Resources.Load<Font>("Fonts/ronix");
-        style.unityFontDefinition = new StyleFontDefinition(
-            Resources.Load<FontAsset>("Fonts/ronix")
-        );
-        style.color = Color.white;
-        style.backgroundColor = UiUtils.semiTransparentBlackColor;
-        style.minHeight = UiUtils.GetLengthPercentage(50);
-        style.width = StyleKeyword.Auto;
-        style.paddingLeft = 16;
-        style.paddingRight = 16;
-        style.borderTopLeftRadius = 8;
-        style.borderTopRightRadius = 8;
-        style.borderBottomLeftRadius = 8;
-        style.borderBottomRightRadius = 8;
+        this.FlexColumn()
+            .JustifyContent(Justify.SpaceAround)
+            .Font("ronix")
+            .TextColor(Color.white)
+            .BackgroundColor(UiUtils.semiTransparentBlackColor)
+            .MinHeight(UiUtils.GetLengthPercentage(50))
+            .Width(StyleKeyword.Auto)
+            .PaddingLeft(16)
+            .PaddingRight(16)
+            .BorderRadius(8);
 
-        VisualElement topContainer = new()
-        {
-            style =
-            {
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                justifyContent = Justify.Center,
-                alignItems = Align.Center,
-                width = UiUtils.GetLengthPercentage(100),
-                marginTop = 16,
-                marginBottom = 24,
-            },
-        };
+        VisualElement topContainer = new VisualElement()
+            .FlexColumn()
+            .JustifyContent(Justify.Center)
+            .AlignItems(Align.Center)
+            .Width(UiUtils.GetLengthPercentage(100))
+            .MarginTop(16)
+            .MarginBottom(24);
 
         // title
         _titleLabel.text = title.ToUpper();
@@ -143,18 +97,9 @@ public partial class SaveMenu : VisualElement
 
         if (onCancel is not null)
         {
-            Button cancelButton = new()
-            {
-                text = "Cancel",
-                style =
-                {
-                    backgroundColor = Color.clear,
-                    borderTopWidth = 0,
-                    borderBottomWidth = 0,
-                    borderLeftWidth = 0,
-                    borderRightWidth = 0,
-                },
-            };
+            Button cancelButton = new Button { text = "Cancel" }
+                .BackgroundColor(Color.clear)
+                .BorderWidth(0);
 
             cancelButton.clicked += () =>
             {
@@ -166,18 +111,9 @@ public partial class SaveMenu : VisualElement
 
         if (onNew is not null)
         {
-            Button newSaveFileButton = new()
-            {
-                text = "New",
-                style =
-                {
-                    backgroundColor = Color.clear,
-                    borderTopWidth = 0,
-                    borderBottomWidth = 0,
-                    borderLeftWidth = 0,
-                    borderRightWidth = 0,
-                },
-            };
+            Button newSaveFileButton = new Button { text = "New" }
+                .BackgroundColor(Color.clear)
+                .BorderWidth(0);
 
             newSaveFileButton.clicked += () =>
             {
@@ -227,36 +163,19 @@ public partial class SaveMenu : VisualElement
         topContainer.Add(_saveButton);
         topContainer.Add(_deleteButton);
 
-        VisualElement bottomContainer = new()
-        {
-            style =
-            {
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                justifyContent = Justify.Center,
-                alignItems = Align.Center,
-                width = UiUtils.GetLengthPercentage(100),
-            },
-        };
+        VisualElement bottomContainer = new VisualElement()
+            .FlexColumn()
+            .JustifyContent(Justify.Center)
+            .AlignItems(Align.Center)
+            .Width(UiUtils.GetLengthPercentage(100));
 
         for (int i = 0; i < 5; i++)
         {
-            Button saveFileButton = new()
-            {
-                style =
-                {
-                    marginBottom = 8,
-                    backgroundColor = Color.clear,
-                    borderTopWidth = 0,
-                    borderBottomWidth = 0,
-                    borderLeftWidth = 0,
-                    borderRightWidth = 0,
-                    paddingTop = 4,
-                    paddingBottom = 4,
-                    paddingLeft = 4,
-                    paddingRight = 4
-                },
-            };
+            Button saveFileButton = new Button()
+                .MarginBottom(8)
+                .BackgroundColor(Color.clear)
+                .BorderWidth(0)
+                .Padding(4);
             saveFileButton.SetEnabled(
                 (File.Exists(getSaveFilePath(i)) && _onLoad is not null) || _onSave is not null
             );

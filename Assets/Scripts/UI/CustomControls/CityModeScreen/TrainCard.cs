@@ -16,34 +16,20 @@ public partial class TrainCard : VisualElement
 
     private readonly Train _train;
     private readonly bool _selectMode = false;
-    private readonly VisualElement _topContainer = new()
-    {
-        style =
-        {
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Row,
-            justifyContent = Justify.SpaceBetween,
-            width = UiUtils.GetLengthPercentage(100),
-        },
-    };
+    private readonly VisualElement _topContainer = new VisualElement()
+        .FlexRow()
+        .JustifyContent(Justify.SpaceBetween)
+        .Width(UiUtils.GetLengthPercentage(100));
     private readonly Label _priceLabel = new();
     private Button _button = new();
-    private readonly VisualElement _overlay = new()
-    {
-        style =
-        {
-            position = Position.Absolute,
-            left = 0,
-            top = 0,
-            backgroundColor = new Color(0, 0, 0, 0.5f),
-            width = UiUtils.GetLengthPercentage(100),
-            height = UiUtils.GetLengthPercentage(100),
-            borderTopLeftRadius = 22,
-            borderTopRightRadius = 22,
-            borderBottomLeftRadius = 22,
-            borderBottomRightRadius = 22,
-        },
-    };
+    private readonly VisualElement _overlay = new VisualElement()
+        .Position(Position.Absolute)
+        .Left(0)
+        .Top(0)
+        .BackgroundColor(new Color(0, 0, 0, 0.5f))
+        .Width(UiUtils.GetLengthPercentage(100))
+        .Height(UiUtils.GetLengthPercentage(100))
+        .BorderRadius(22);
 
     public TrainCard()
     {
@@ -55,25 +41,21 @@ public partial class TrainCard : VisualElement
         _train = train;
         _selectMode = selectMode;
 
-        style.height = height;
-        style.backgroundImage = _trainCardBackground;
-        style.color = UiUtils.darkBlueTextColor;
-        style.marginBottom = 20;
-        style.paddingTop = UiUtils.GetLengthPercentage(3);
-        style.paddingBottom = UiUtils.GetLengthPercentage(3);
-        style.paddingLeft = UiUtils.GetLengthPercentage(3);
-        style.paddingRight = UiUtils.GetLengthPercentage(3);
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.alignItems = Align.Center;
-        style.position = Position.Relative;
+        this.Height(height)
+            .BackgroundImage(_trainCardBackground)
+            .TextColor(UiUtils.darkBlueTextColor)
+            .MarginBottom(20)
+            .Padding(UiUtils.GetLengthPercentage(3))
+            .FlexColumn()
+            .AlignItems(Align.Center)
+            .Position(Position.Relative);
 
         _topContainer.Add(new Label(train.trainSO.name.ToUpper()));
         _topContainer.Add(_priceLabel);
-        _topContainer.Add(new() { style = { width = 100 } }); // add an empty element to align items properly because the button is absolutely positioned
+        _topContainer.Add(new VisualElement().Width(100)); // add an empty element to align items properly because the button is absolutely positioned
 
         Add(_topContainer);
-        Add(new Image() { sprite = train.trainSO.sprite, style = { width = 600, height = 100 } });
+        Add(new Image { sprite = train.trainSO.sprite }.Width(600).Height(100));
         Add(_overlay);
         Add(_button);
 
@@ -83,20 +65,15 @@ public partial class TrainCard : VisualElement
     public void Refresh()
     {
         Remove(_button);
-        _button = new()
-        {
-            style =
-            {
-                backgroundImage = _buyButtonBackground,
-                backgroundColor = Color.clear,
-                color = Color.white,
-                width = 100,
-                position = Position.Absolute,
-                right = UiUtils.GetLengthPercentage(2.5f),
-                top = 25,
-            },
-        };
-        UiUtils.ToggleBorder(_button, false);
+        _button = new Button()
+            .BackgroundImage(_buyButtonBackground)
+            .BackgroundColor(Color.clear)
+            .TextColor(Color.white)
+            .Width(100)
+            .Position(Position.Absolute)
+            .Right(UiUtils.GetLengthPercentage(2.5f))
+            .Top(25)
+            .ToggleBorder(false);
 
         if (_selectMode)
         {

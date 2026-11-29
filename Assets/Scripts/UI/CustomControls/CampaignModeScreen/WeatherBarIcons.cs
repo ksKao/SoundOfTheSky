@@ -8,14 +8,15 @@ public partial class WeatherBarIcons : VisualElement
 {
     public WeatherBarIcons()
     {
-        style.position = Position.Absolute;
-        style.height = UiUtils.GetLengthPercentage(100);
-        style.width = UiUtils.GetLengthPercentage(100);
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Row;
-        style.left = UiUtils.GetLengthPercentage(
-            100 / (float)CampaignModeManager.NUMBER_OF_FUTURE_WEATHER
-        );
+        this.Position(Position.Absolute)
+            .Height(UiUtils.GetLengthPercentage(100))
+            .Width(UiUtils.GetLengthPercentage(100))
+            .FlexRow()
+            .Left(
+                UiUtils.GetLengthPercentage(
+                    100 / (float)CampaignModeManager.NUMBER_OF_FUTURE_WEATHER
+                )
+            );
     }
 
     public void Transition()
@@ -23,15 +24,17 @@ public partial class WeatherBarIcons : VisualElement
         DOTween
             .To(
                 () => 100 / (float)CampaignModeManager.NUMBER_OF_FUTURE_WEATHER,
-                x => style.left = UiUtils.GetLengthPercentage(x),
+                x => this.Left(UiUtils.GetLengthPercentage(x)),
                 0f,
                 CampaignModeManager.Instance.DayTransitionDuration
             )
             .SetEase(Ease.Linear)
             .OnComplete(() =>
             {
-                style.left = UiUtils.GetLengthPercentage(
-                    100 / (float)CampaignModeManager.NUMBER_OF_FUTURE_WEATHER
+                this.Left(
+                    UiUtils.GetLengthPercentage(
+                        100 / (float)CampaignModeManager.NUMBER_OF_FUTURE_WEATHER
+                    )
                 );
                 RepopulateIcons();
             });
@@ -47,33 +50,26 @@ public partial class WeatherBarIcons : VisualElement
                 .FutureWeathers
         )
         {
-            VisualElement container = new()
-            {
-                style =
-                {
-                    width = UiUtils.GetLengthPercentage(
+            VisualElement container = new VisualElement()
+                .Width(
+                    UiUtils.GetLengthPercentage(
                         100 / (float)CampaignModeManager.NUMBER_OF_FUTURE_WEATHER
-                    ),
-                    height = UiUtils.GetLengthPercentage(100),
-                    display = DisplayStyle.Flex,
-                    flexDirection = FlexDirection.Column,
-                    justifyContent = Justify.Center,
-                    alignItems = Align.Center,
-                },
-            };
+                    )
+                )
+                .Height(UiUtils.GetLengthPercentage(100))
+                .FlexColumn()
+                .JustifyContent(Justify.Center)
+                .AlignItems(Align.Center);
 
             container.Add(
-                new Image()
+                new Image
                 {
                     sprite = hidden
                         ? UiUtils.LoadSprite("unknown", Scene.CampaignMode)
                         : weatherSO.sprite,
-                    style =
-                    {
-                        width = UiUtils.GetLengthPercentage(50),
-                        height = UiUtils.GetLengthPercentage(50),
-                    },
                 }
+                    .Width(UiUtils.GetLengthPercentage(50))
+                    .Height(UiUtils.GetLengthPercentage(50))
             );
 
             Add(container);

@@ -4,27 +4,24 @@ using UnityEngine.UIElements;
 [UxmlElement]
 public partial class JournalSelector : VisualElement
 {
-    private readonly Image _backgroundImage = new()
+    private readonly Image _backgroundImage = new Image
     {
         sprite = UiUtils.LoadSprite("journal_menu", Scene.Extras),
-        pickingMode = PickingMode.Ignore,
-        style =
-        {
-            position = Position.Absolute,
-            height = UiUtils.GetLengthPercentage(100),
-            width = StyleKeyword.Auto,
-            top = UiUtils.GetLengthPercentage(50),
-            left = UiUtils.GetLengthPercentage(50),
-            translate = new Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50)),
-        },
-    };
+    }
+        .PickingMode(PickingMode.Ignore)
+        .Position(Position.Absolute)
+        .Height(UiUtils.GetLengthPercentage(100))
+        .Width(StyleKeyword.Auto)
+        .Top(UiUtils.GetLengthPercentage(50))
+        .Left(UiUtils.GetLengthPercentage(50))
+        .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50));
 
     public JournalSelector()
     {
-        pickingMode = PickingMode.Ignore;
-        style.position = Position.Relative;
-        style.height = UiUtils.GetLengthPercentage(100);
-        style.width = UiUtils.GetLengthPercentage(100);
+        this.PickingMode(PickingMode.Ignore)
+            .Position(Position.Relative)
+            .Height(UiUtils.GetLengthPercentage(100))
+            .Width(UiUtils.GetLengthPercentage(100));
 
         Add(_backgroundImage);
 
@@ -47,19 +44,14 @@ public partial class JournalSelector : VisualElement
 
     private Button CreateButton(float top, float left, float height, float width, int index)
     {
-        Button button = new()
-        {
-            style =
-            {
-                position = Position.Absolute,
-                top = UiUtils.GetLengthPercentage(top),
-                left = UiUtils.GetLengthPercentage(left),
-                width = UiUtils.GetLengthPercentage(width),
-                height = UiUtils.GetLengthPercentage(height),
-                backgroundColor = new Color(0, 0, 0, 0)
-            }
-        };
-        UiUtils.ToggleBorder(button, false);
+        Button button = new Button()
+            .Position(Position.Absolute)
+            .Top(UiUtils.GetLengthPercentage(top))
+            .Left(UiUtils.GetLengthPercentage(left))
+            .Width(UiUtils.GetLengthPercentage(width))
+            .Height(UiUtils.GetLengthPercentage(height))
+            .BackgroundColor(new Color(0, 0, 0, 0))
+            .ToggleBorder(false);
 
         button.clicked += () =>
         {

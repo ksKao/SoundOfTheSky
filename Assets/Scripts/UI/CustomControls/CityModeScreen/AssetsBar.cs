@@ -7,9 +7,7 @@ public partial class MaterialsBar : VisualElement
 {
     public MaterialsBar()
     {
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Row;
-        style.alignItems = Align.Center;
+        this.FlexRow().AlignItems(Align.Center);
 
         MaterialType[] allMaterialTypes = (MaterialType[])Enum.GetValues(typeof(MaterialType));
         foreach (MaterialType materialType in allMaterialTypes)
@@ -61,28 +59,20 @@ public partial class MaterialsBar : VisualElement
 
     private void AddMaterialLabel(MaterialType materialType)
     {
-        VisualElement container = new();
-        container.style.display = DisplayStyle.Flex;
-        container.style.flexDirection = FlexDirection.Row;
+        VisualElement container = new VisualElement().FlexRow();
 
-        Image icon = new()
+        Image icon = new Image
         {
-            style = { height = 24 },
             sprite = UiUtils.LoadSprite(materialType.ToString().ToLower()),
-        };
+        }.Height(24);
 
-        Label materialTypeLabel = new()
-        {
-            text = materialType.ToString(),
-            style = { color = Color.white },
-        };
+        Label materialTypeLabel = new Label { text = materialType.ToString() }.TextColor(
+            Color.white
+        );
 
-        Label amountLabel = new()
-        {
-            text = "0x",
-            name = materialType.ToString(),
-            style = { color = Color.white },
-        };
+        Label amountLabel = new Label { text = "0x" }
+            .Name(materialType.ToString())
+            .TextColor(Color.white);
 
         container.Add(icon);
         container.Add(materialTypeLabel);

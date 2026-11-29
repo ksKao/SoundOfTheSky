@@ -11,16 +11,11 @@ public partial class Modal : VisualElement
 
     public Modal()
     {
-        _backdrop = new()
-        {
-            style =
-            {
-                position = Position.Absolute,
-                width = UiUtils.GetLengthPercentage(100),
-                height = UiUtils.GetLengthPercentage(100),
-                backgroundColor = new(new Color(0, 0, 0, 0.8f)),
-            },
-        };
+        _backdrop = new VisualElement()
+            .Position(Position.Absolute)
+            .Width(UiUtils.GetLengthPercentage(100))
+            .Height(UiUtils.GetLengthPercentage(100))
+            .BackgroundColor(new Color(0, 0, 0, 0.8f));
 
         _backdrop.RegisterCallback<ClickEvent>(
             (e) =>
@@ -32,7 +27,7 @@ public partial class Modal : VisualElement
 
     public void Show(VisualElement content)
     {
-        UiManager.Instance.ModalParent.style.position = Position.Relative;
+        UiManager.Instance.ModalParent.Position(Position.Relative);
 
         if (!UiManager.Instance.ModalParent.Children().Contains(_backdrop))
             UiManager.Instance.ModalParent.Add(_backdrop);
@@ -40,13 +35,11 @@ public partial class Modal : VisualElement
         if (UiManager.Instance.ModalParent.Children().Contains(_modalContent)) // if the old content is already there, remove it to be replaced by the new content
             UiManager.Instance.ModalParent.Remove(_modalContent);
 
-        content.style.position = Position.Absolute;
-        content.style.translate = new Translate(
-            UiUtils.GetLengthPercentage(-50),
-            UiUtils.GetLengthPercentage(-50)
-        );
-        content.style.top = UiUtils.GetLengthPercentage(50);
-        content.style.left = UiUtils.GetLengthPercentage(50);
+        content
+            .Position(Position.Absolute)
+            .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50))
+            .Top(UiUtils.GetLengthPercentage(50))
+            .Left(UiUtils.GetLengthPercentage(50));
         _modalContent = content;
 
         UiManager.Instance.ModalParent.Add(content);
@@ -60,50 +53,30 @@ public partial class Modal : VisualElement
         string cancelText = "Cancel"
     )
     {
-        VisualElement modal = new()
-        {
-            style =
-            {
-                backgroundColor = UiUtils.semiTransparentBlackColor,
-                color = Color.white,
-                borderTopLeftRadius = 8,
-                borderTopRightRadius = 8,
-                borderBottomLeftRadius = 8,
-                borderBottomRightRadius = 8,
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                alignItems = Align.Center,
-                justifyContent = Justify.SpaceEvenly,
-                width = UiUtils.GetLengthPercentage(40),
-                minHeight = UiUtils.GetLengthPercentage(20),
-                paddingLeft = UiUtils.GetLengthPercentage(10),
-                paddingRight = UiUtils.GetLengthPercentage(10),
-            },
-        };
+        VisualElement modal = new VisualElement()
+            .BackgroundColor(UiUtils.semiTransparentBlackColor)
+            .TextColor(Color.white)
+            .BorderRadius(8)
+            .FlexColumn()
+            .AlignItems(Align.Center)
+            .JustifyContent(Justify.SpaceEvenly)
+            .Width(UiUtils.GetLengthPercentage(40))
+            .MinHeight(UiUtils.GetLengthPercentage(20))
+            .PaddingLeft(UiUtils.GetLengthPercentage(10))
+            .PaddingRight(UiUtils.GetLengthPercentage(10));
 
-        Label messageLabel = new(message)
-        {
-            style = { whiteSpace = WhiteSpace.Normal, unityTextAlign = TextAnchor.MiddleCenter },
-        };
+        Label messageLabel = new Label(message)
+            .WhiteSpace(WhiteSpace.Normal)
+            .TextAlign(TextAnchor.MiddleCenter);
 
         modal.Add(messageLabel);
 
-        VisualElement buttonsContainer = new()
-        {
-            style =
-            {
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-                width = UiUtils.GetLengthPercentage(100),
-                justifyContent = Justify.SpaceBetween,
-            },
-        };
+        VisualElement buttonsContainer = new VisualElement()
+            .FlexRow()
+            .Width(UiUtils.GetLengthPercentage(100))
+            .JustifyContent(Justify.SpaceBetween);
 
-        Button cancelButton = new()
-        {
-            text = cancelText,
-            style = { flexGrow = 1, marginRight = 16 },
-        };
+        Button cancelButton = new Button { text = cancelText }.FlexGrow(1).MarginRight(16);
 
         cancelButton.clicked += () =>
         {
@@ -111,11 +84,7 @@ public partial class Modal : VisualElement
             onCancel?.Invoke();
         };
 
-        Button confirmButton = new()
-        {
-            text = confirmText,
-            style = { flexGrow = 1, marginLeft = 16 },
-        };
+        Button confirmButton = new Button { text = confirmText }.FlexGrow(1).MarginLeft(16);
 
         confirmButton.clicked += () =>
         {

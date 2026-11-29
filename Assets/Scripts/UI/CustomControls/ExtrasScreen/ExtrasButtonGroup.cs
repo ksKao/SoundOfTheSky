@@ -11,12 +11,7 @@ public partial class ExtrasButtonGroup : VisualElement
 
     public ExtrasButtonGroup()
     {
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.width = 200;
-        style.position = Position.Absolute;
-        style.bottom = 16;
-        style.left = 16;
+        this.FlexColumn().Width(200).Position(Position.Absolute).Bottom(16).Left(16);
 
         Add(_bonusButton);
         Add(_journalButton);
@@ -40,23 +35,14 @@ public partial class ExtrasButtonGroup : VisualElement
 
     private static Button CreateButton(string text, string bgColorHex)
     {
-        Button button = new()
-        {
-            text = text,
-            style =
-            {
-                borderBottomLeftRadius = 8,
-                borderBottomRightRadius = 8,
-                borderTopLeftRadius = 8,
-                borderTopRightRadius = 8,
-                marginBottom = 8,
-                backgroundColor = UiUtils.HexToRgb(bgColorHex),
-                color = Color.white,
-                fontSize = 12
-            }
-        };
-        UiUtils.SetBorderWidth(button, 1);
-        UiUtils.ToggleBorder(button, true, Color.white);
+        Button button = new Button { text = text }
+            .BorderRadius(8)
+            .MarginBottom(8)
+            .BackgroundColor(UiUtils.HexToRgb(bgColorHex))
+            .TextColor(Color.white)
+            .FontSize(12)
+            .BorderWidth(1)
+            .ToggleBorder(true, Color.white);
 
         return button;
     }

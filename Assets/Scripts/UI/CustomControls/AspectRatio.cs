@@ -30,8 +30,7 @@ public partial class AspectRatio : VisualElement
 
     public AspectRatio()
     {
-        style.flexGrow = 1;
-        style.backgroundColor = Color.black;
+        this.FlexGrow(1).BackgroundColor(Color.black);
 
         RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
     }
@@ -63,19 +62,16 @@ public partial class AspectRatio : VisualElement
                 targetWidth = targetHeight / _heightRatio * _widthRatio;
             }
 
-            style.width = targetWidth;
-            style.maxWidth = targetWidth;
-            style.height = targetHeight;
-            style.maxHeight = targetHeight;
+            this.Width(targetWidth).MaxWidth(targetWidth).Height(targetHeight).MaxHeight(targetHeight);
         }
 
         if (modifyParentStyle)
         {
-            parent.style.display = DisplayStyle.Flex;
-            parent.style.flexDirection = FlexDirection.Row;
-            parent.style.backgroundColor = Color.black;
-            parent.style.justifyContent = Justify.Center;
-            parent.style.alignItems = Align.Center;
+            parent
+                .FlexRow()
+                .BackgroundColor(Color.black)
+                .JustifyContent(Justify.Center)
+                .AlignItems(Align.Center);
         }
     }
 }

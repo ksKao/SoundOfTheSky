@@ -10,35 +10,24 @@ public partial class TrainList : VisualElement
 
     private readonly List<TrainCard> _trainCards = new();
     private readonly ScrollView _scrollView = new();
-    private readonly VisualElement _noTrainText = new()
-    {
-        style =
-        {
-            width = UiUtils.GetLengthPercentage(100),
-            height = UiUtils.GetLengthPercentage(100),
-            justifyContent = Justify.Center,
-            alignItems = Align.Center,
-        },
-    };
+    private readonly VisualElement _noTrainText = new VisualElement()
+        .Width(UiUtils.GetLengthPercentage(100))
+        .Height(UiUtils.GetLengthPercentage(100))
+        .JustifyContent(Justify.Center)
+        .AlignItems(Align.Center);
     private Action<Train> _previousOnSelect = null;
 
     public List<TrainCard> TrainCards => _trainCards;
 
     public TrainList()
     {
-        style.height = UiUtils.GetLengthPercentage(100);
-        style.width = UiUtils.GetLengthPercentage(100);
+        this.Height(UiUtils.GetLengthPercentage(100)).Width(UiUtils.GetLengthPercentage(100));
 
         _noTrainText.Add(
             new Label("No train is eligible for this route.")
-            {
-                style =
-                {
-                    color = Color.white,
-                    fontSize = 24,
-                    whiteSpace = WhiteSpace.Normal,
-                },
-            }
+                .TextColor(Color.white)
+                .FontSize(24)
+                .WhiteSpace(WhiteSpace.Normal)
         );
 
         Add(_noTrainText);
@@ -72,13 +61,13 @@ public partial class TrainList : VisualElement
 
         if (trains.Length == 0)
         {
-            _scrollView.style.display = DisplayStyle.None;
-            _noTrainText.style.display = DisplayStyle.Flex;
+            _scrollView.Display(DisplayStyle.None);
+            _noTrainText.Display(DisplayStyle.Flex);
         }
         else
         {
-            _scrollView.style.display = DisplayStyle.Flex;
-            _noTrainText.style.display = DisplayStyle.None;
+            _scrollView.Display(DisplayStyle.Flex);
+            _noTrainText.Display(DisplayStyle.None);
         }
 
         UiManager.Instance.CityModeScreen.ChangeRightPanel(this);

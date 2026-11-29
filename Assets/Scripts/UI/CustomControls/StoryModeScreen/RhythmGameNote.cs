@@ -17,7 +17,7 @@ public partial class RhythmGameNote : VisualElement
         {
             if (value)
             {
-                style.opacity = 0.5f;
+                this.Opacity(0.5f);
             }
 
             _hit = value;
@@ -34,35 +34,28 @@ public partial class RhythmGameNote : VisualElement
     {
         Note = note;
 
-        style.position = Position.Absolute;
-        style.bottom = UiUtils.GetLengthPercentage(100);
-        style.left = UiUtils.GetLengthPercentage(50);
-        style.translate = new Translate(UiUtils.GetLengthPercentage(-50), 0);
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
+        this.Position(Position.Absolute)
+            .Bottom(UiUtils.GetLengthPercentage(100))
+            .Left(UiUtils.GetLengthPercentage(50))
+            .Translate(UiUtils.GetLengthPercentage(-50), 0)
+            .FlexColumn();
 
-        Image image = new()
-        {
-            sprite = s_heidiCircleSprite,
-            style = { translate = new Translate(0, UiUtils.GetLengthPercentage(-50)) },
-        };
+        Image image = new Image { sprite = s_heidiCircleSprite }.Translate(
+            0,
+            UiUtils.GetLengthPercentage(-50)
+        );
 
         if (note.endSecond != -1)
         {
-            VisualElement bar = new()
-            {
-                style =
-                {
-                    width = UiUtils.GetLengthPercentage(100),
-                    flexGrow = 1,
-                    backgroundColor = new Color(1, 1, 1, 0.3f),
-                },
-            };
+            VisualElement bar = new VisualElement()
+                .Width(UiUtils.GetLengthPercentage(100))
+                .FlexGrow(1)
+                .BackgroundColor(new Color(1, 1, 1, 0.3f));
             Add(bar);
 
             float ratio =
                 (note.endSecond - note.startSecond) / (note.startSecond - note.showSecond);
-            style.height = UiUtils.GetLengthPercentage(ratio * 90);
+            this.Height(UiUtils.GetLengthPercentage(ratio * 90));
         }
 
         Add(image);

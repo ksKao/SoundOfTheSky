@@ -14,44 +14,29 @@ public partial class ComicScene : VisualElement
     private float _panDuration = 0;
     private Tweener _currentTextTween = null;
     private Tweener _currentImageTween = null;
-    private readonly VisualElement _comicPanelContainer = new()
-    {
-        style =
-        {
-            width = UiUtils.GetLengthPercentage(100),
-            position = Position.Relative,
-            flexGrow = 1,
-        },
-    };
-    private readonly VisualElement _dialogBox = new()
-    {
-        style =
-        {
-            height = UiUtils.GetLengthPercentage(33),
-            width = UiUtils.GetLengthPercentage(100),
-            paddingTop = 16,
-            paddingBottom = 16,
-            paddingLeft = 16,
-            paddingRight = 16,
-            color = Color.white,
-            backgroundColor = new Color(0.165f, 0.18f, 0.243f),
-            fontSize = 24,
-        },
-    };
-    private readonly Label _nameLabel = new()
-    {
-        style = { unityFontStyleAndWeight = FontStyle.Bold, marginBottom = 8 },
-        enableRichText = true,
-    };
-    private readonly Label _textLabel = new() { style = { whiteSpace = WhiteSpace.Normal } };
+    private readonly VisualElement _comicPanelContainer = new VisualElement()
+        .Width(UiUtils.GetLengthPercentage(100))
+        .Position(Position.Relative)
+        .FlexGrow(1);
+    private readonly VisualElement _dialogBox = new VisualElement()
+        .Height(UiUtils.GetLengthPercentage(33))
+        .Width(UiUtils.GetLengthPercentage(100))
+        .Padding(16)
+        .TextColor(Color.white)
+        .BackgroundColor(new Color(0.165f, 0.18f, 0.243f))
+        .FontSize(24);
+    private readonly Label _nameLabel = new Label()
+        .FontStyle(FontStyle.Bold)
+        .MarginBottom(8)
+        .RichText(true);
+    private readonly Label _textLabel = new Label().WhiteSpace(WhiteSpace.Normal);
 
     public ComicScene()
     {
-        style.width = UiUtils.GetLengthPercentage(100);
-        style.height = UiUtils.GetLengthPercentage(100);
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.backgroundColor = Color.blue;
+        this.Width(UiUtils.GetLengthPercentage(100))
+            .Height(UiUtils.GetLengthPercentage(100))
+            .FlexColumn()
+            .BackgroundColor(Color.blue);
 
         Add(_comicPanelContainer);
         Add(_dialogBox);
@@ -94,7 +79,7 @@ public partial class ComicScene : VisualElement
     {
         AudioManager.Instance.StopVoice();
 
-        _dialogBox.style.display = DisplayStyle.Flex;
+        _dialogBox.Display(DisplayStyle.Flex);
         _text = text;
         _speaker = speaker;
         _subtext = subtext;
@@ -110,18 +95,18 @@ public partial class ComicScene : VisualElement
 
         if (string.IsNullOrWhiteSpace(speaker))
         {
-            _nameLabel.style.display = DisplayStyle.None;
-            _textLabel.style.unityFontStyleAndWeight = FontStyle.Italic;
+            _nameLabel.Display(DisplayStyle.None);
+            _textLabel.FontStyle(FontStyle.Italic);
         }
         else
         {
-            _nameLabel.style.display = DisplayStyle.Flex;
+            _nameLabel.Display(DisplayStyle.Flex);
             _nameLabel.text = $"<u>{speaker}</u>";
 
             if (!string.IsNullOrEmpty(subtext))
                 _nameLabel.text += $": <i>[{subtext}]</i>";
 
-            _textLabel.style.unityFontStyleAndWeight = FontStyle.Normal;
+            _textLabel.FontStyle(FontStyle.Normal);
         }
 
         _currentTextTween = DOVirtual
@@ -162,20 +147,14 @@ public partial class ComicScene : VisualElement
 
         _comicPanelContainer.Clear();
 
-        Image imageEl = new()
-        {
-            sprite = sprite,
-            scaleMode = ScaleMode.StretchToFill,
-            style =
-            {
-                position = Position.Absolute,
-                left = 0,
-                top = 0,
-                width = UiUtils.GetLengthPercentage(100),
-                height = containerWidth * aspectRatio,
-                translate = new Translate(0, 0),
-            },
-        };
+        Image imageEl = new Image { sprite = sprite }
+            .ScaleMode(ScaleMode.StretchToFill)
+            .Position(Position.Absolute)
+            .Left(0)
+            .Top(0)
+            .Width(UiUtils.GetLengthPercentage(100))
+            .Height(containerWidth * aspectRatio)
+            .Translate(0, 0);
         _comicPanelContainer.Add(imageEl);
 
         _currentImageTween = DOVirtual
@@ -185,7 +164,7 @@ public partial class ComicScene : VisualElement
                 duration,
                 (x) =>
                 {
-                    imageEl.style.translate = new Translate(0, UiUtils.GetLengthPercentage(x));
+                    imageEl.Translate(0, UiUtils.GetLengthPercentage(x));
                 }
             )
             .SetEase(Ease.Linear);

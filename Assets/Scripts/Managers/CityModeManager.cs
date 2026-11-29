@@ -173,7 +173,7 @@ public class CityModeManager : Singleton<CityModeManager>
             () => 0.5f,
             (x) =>
             {
-                cacheSelectedPendingMission.DeployedMissionUi.style.scale = new Vector2(x, x);
+                cacheSelectedPendingMission.DeployedMissionUi.Scale(new Vector2(x, x));
             },
             1f,
             .4f
@@ -191,7 +191,7 @@ public class CityModeManager : Singleton<CityModeManager>
             () => 0.5f,
             (x) =>
             {
-                newMission.PendingMissionUi.style.scale = new Vector2(x, x);
+                newMission.PendingMissionUi.Scale(new Vector2(x, x));
             },
             1f,
             .4f

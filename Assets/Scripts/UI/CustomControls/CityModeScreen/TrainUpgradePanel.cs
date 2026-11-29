@@ -11,58 +11,37 @@ public partial class TrainUpgradePanel : VisualElement
 
     public TrainUpgradePanel(Train train)
     {
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.fontSize = 24;
+        this.FlexColumn().FontSize(24);
 
-        VisualElement trainOverviewContainer = new()
-        {
-            style =
-            {
-                backgroundImage = UiUtils.LoadTexture("train_upgrade_overview_background"),
-                height = UiUtils.GetLengthPercentage(15),
-                width = UiUtils.GetLengthPercentage(100),
-                paddingTop = 25,
-                paddingBottom = 25,
-                paddingLeft = 25,
-                paddingRight = 25,
-                color = UiUtils.darkBlueTextColor,
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                alignItems = Align.Center,
-            },
-        };
+        VisualElement trainOverviewContainer = new VisualElement()
+            .BackgroundImage(UiUtils.LoadTexture("train_upgrade_overview_background"))
+            .Height(UiUtils.GetLengthPercentage(15))
+            .Width(UiUtils.GetLengthPercentage(100))
+            .Padding(25)
+            .TextColor(UiUtils.darkBlueTextColor)
+            .FlexColumn()
+            .AlignItems(Align.Center);
 
         trainOverviewContainer.Add(
-            new Label()
-            {
-                text = train.trainSO.name.ToUpper(),
-                style = { alignSelf = Align.FlexStart },
-            }
+            new Label { text = train.trainSO.name.ToUpper() }.AlignSelf(Align.FlexStart)
         );
 
         trainOverviewContainer.Add(
-            new Image() { sprite = train.trainSO.sprite, style = { width = 600, height = 100 } }
+            new Image { sprite = train.trainSO.sprite }.Width(600).Height(100)
         );
 
         Add(trainOverviewContainer);
 
-        VisualElement upgradeInterfaceContainer = new()
-        {
-            style =
-            {
-                backgroundImage = UiUtils.LoadTexture("train_upgrade_page_panel"),
-                flexGrow = 1,
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                justifyContent = Justify.SpaceEvenly,
-                alignItems = Align.FlexStart,
-                marginTop = 20,
-                marginBottom = 10,
-                paddingLeft = 40,
-                paddingRight = 40,
-            },
-        };
+        VisualElement upgradeInterfaceContainer = new VisualElement()
+            .BackgroundImage(UiUtils.LoadTexture("train_upgrade_page_panel"))
+            .FlexGrow(1)
+            .FlexColumn()
+            .JustifyContent(Justify.SpaceEvenly)
+            .AlignItems(Align.FlexStart)
+            .MarginTop(20)
+            .MarginBottom(10)
+            .PaddingLeft(40)
+            .PaddingRight(40);
 
         Add(upgradeInterfaceContainer);
 
@@ -109,20 +88,14 @@ public partial class TrainUpgradePanel : VisualElement
             )
         );
 
-        Button backButton = new()
-        {
-            text = "BACK",
-            style =
-            {
-                backgroundImage = UiUtils.LoadTexture("back_button"),
-                backgroundColor = Color.clear,
-                alignSelf = Align.FlexEnd,
-                color = Color.white,
-                width = 120,
-                height = 100,
-            },
-        };
-        UiUtils.ToggleBorder(backButton, false);
+        Button backButton = new Button { text = "BACK" }
+            .BackgroundImage(UiUtils.LoadTexture("back_button"))
+            .BackgroundColor(Color.clear)
+            .AlignSelf(Align.FlexEnd)
+            .TextColor(Color.white)
+            .Width(120)
+            .Height(100)
+            .ToggleBorder(false);
         backButton.clicked += () =>
             UiManager.Instance.CityModeScreen.trainList.Show(CityModeManager.Instance.Trains);
 

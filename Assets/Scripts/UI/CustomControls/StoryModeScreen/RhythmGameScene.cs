@@ -8,31 +8,20 @@ using UnityEngine.UIElements;
 [UxmlElement]
 public partial class RhythmGameScene : VisualElement
 {
-    private readonly Label _textLabel = new()
-    {
-        style =
-        {
-            color = Color.white,
-            fontSize = 28,
-            whiteSpace = WhiteSpace.Normal,
-            width = UiUtils.GetLengthPercentage(100),
-            unityTextAlign = TextAnchor.UpperLeft,
-        },
-    };
-    private readonly VisualElement _rightPanel = new()
-    {
-        style =
-        {
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Column,
-            justifyContent = Justify.Center,
-            alignItems = Align.Center,
-            height = UiUtils.GetLengthPercentage(100),
-            width = UiUtils.GetLengthPercentage(40),
-            backgroundColor = new Color(0, 0, 0, 0.5f),
-            color = Color.white,
-        },
-    };
+    private readonly Label _textLabel = new Label()
+        .TextColor(Color.white)
+        .FontSize(28)
+        .WhiteSpace(WhiteSpace.Normal)
+        .Width(UiUtils.GetLengthPercentage(100))
+        .TextAlign(TextAnchor.UpperLeft);
+    private readonly VisualElement _rightPanel = new VisualElement()
+        .FlexColumn()
+        .JustifyContent(Justify.Center)
+        .AlignItems(Align.Center)
+        .Height(UiUtils.GetLengthPercentage(100))
+        .Width(UiUtils.GetLengthPercentage(40))
+        .BackgroundColor(new Color(0, 0, 0, 0.5f))
+        .TextColor(Color.white);
 
     public RhythmGameGameplay RhythmGameGameplay { get; } = new();
 
@@ -66,45 +55,25 @@ public partial class RhythmGameScene : VisualElement
 
     public RhythmGameScene()
     {
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Row;
-        style.width = UiUtils.GetLengthPercentage(100);
-        style.height = UiUtils.GetLengthPercentage(100);
+        this.FlexRow().Width(UiUtils.GetLengthPercentage(100)).Height(UiUtils.GetLengthPercentage(100));
 
-        VisualElement leftPanel = new()
-        {
-            style =
-            {
-                height = UiUtils.GetLengthPercentage(100),
-                width = UiUtils.GetLengthPercentage(60),
-                backgroundColor = new Color(0, 0, 0, 0.6f),
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-                justifyContent = Justify.Center,
-                alignItems = Align.Center,
-                paddingTop = 46,
-                paddingBottom = 46,
-                paddingLeft = 46,
-                paddingRight = 46,
-            },
-        };
+        VisualElement leftPanel = new VisualElement()
+            .Height(UiUtils.GetLengthPercentage(100))
+            .Width(UiUtils.GetLengthPercentage(60))
+            .BackgroundColor(new Color(0, 0, 0, 0.6f))
+            .FlexRow()
+            .JustifyContent(Justify.Center)
+            .AlignItems(Align.Center)
+            .Padding(46);
         leftPanel.Add(_textLabel);
 
-        Button beginButton = new()
-        {
-            style =
-            {
-                backgroundColor = new Color(0, 0, 0, 0),
-                paddingTop = 8,
-                paddingBottom = 8,
-                paddingLeft = 8,
-                paddingRight = 8,
-                color = Color.white,
-                fontSize = 24,
-            },
-        };
-        UiUtils.ToggleBorder(beginButton, true, Color.white);
-        UiUtils.SetBorderWidth(beginButton, 1);
+        Button beginButton = new Button()
+            .BackgroundColor(new Color(0, 0, 0, 0))
+            .Padding(8)
+            .TextColor(Color.white)
+            .FontSize(24)
+            .ToggleBorder(true, Color.white)
+            .BorderWidth(1);
         beginButton.Add(new Label("Start Rhythm Game"));
         beginButton.clicked += () =>
         {
@@ -147,34 +116,20 @@ public partial class RhythmGameScene : VisualElement
         }
 
         _rightPanel.Remove(RhythmGameGameplay);
-        _rightPanel.Add(new Label("Completed") { style = { fontSize = 32 } });
+        _rightPanel.Add(new Label("Completed").FontSize(32));
         _rightPanel.Add(
             new Label(
-                $"Score: {RhythmGameGameplay.NumberOfHitNotes}/{RhythmGameGameplay.NumberOfNotes}"
-            )
-            {
-                style =
-                {
-                    fontSize = 32,
-                    marginTop = 16,
-                    marginBottom = 16,
-                },
-            }
+                    $"Score: {RhythmGameGameplay.NumberOfHitNotes}/{RhythmGameGameplay.NumberOfNotes}"
+                )
+                .FontSize(32)
+                .MarginTop(16)
+                .MarginBottom(16)
         );
-        Button continueButton = new()
-        {
-            text = "Continue",
-            style =
-            {
-                backgroundColor = new Color(0, 0, 0, 0),
-                paddingTop = 8,
-                paddingBottom = 8,
-                paddingLeft = 8,
-                paddingRight = 8,
-                color = Color.white,
-                fontSize = 24,
-            },
-        };
+        Button continueButton = new Button { text = "Continue" }
+            .BackgroundColor(new Color(0, 0, 0, 0))
+            .Padding(8)
+            .TextColor(Color.white)
+            .FontSize(24);
 
         continueButton.clicked += () =>
         {

@@ -11,30 +11,21 @@ public partial class CrewUpgradePanel : VisualElement
 
     public CrewUpgradePanel(Crew crew)
     {
-        style.display = DisplayStyle.Flex;
-        style.justifyContent = Justify.SpaceBetween;
-        style.flexDirection = FlexDirection.Column;
-        style.fontSize = 24;
+        this.FlexColumn().JustifyContent(Justify.SpaceBetween).FontSize(24);
 
-        VisualElement upgradeInterfaceContainer = new()
-        {
-            style =
-            {
-                backgroundImage = UiUtils.LoadTexture("crew_selection_panel_background"),
-                // width = UiUtils.GetLengthPercentage(100),
-                // flexGrow = 1,
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Column,
-                justifyContent = Justify.SpaceEvenly,
-                alignItems = Align.FlexStart,
-                marginTop = 20,
-                marginBottom = 10,
-                paddingTop = 120,
-                paddingBottom = 120,
-                paddingLeft = 40,
-                paddingRight = 40,
-            },
-        };
+        VisualElement upgradeInterfaceContainer = new VisualElement()
+            .BackgroundImage(UiUtils.LoadTexture("crew_selection_panel_background"))
+            // width = UiUtils.GetLengthPercentage(100),
+            // flexGrow = 1,
+            .FlexColumn()
+            .JustifyContent(Justify.SpaceEvenly)
+            .AlignItems(Align.FlexStart)
+            .MarginTop(20)
+            .MarginBottom(10)
+            .PaddingTop(120)
+            .PaddingBottom(120)
+            .PaddingLeft(40)
+            .PaddingRight(40);
 
         upgradeInterfaceContainer.Add(
             new UpgradeInterface(
@@ -56,7 +47,7 @@ public partial class CrewUpgradePanel : VisualElement
             )
         );
 
-        upgradeInterfaceContainer.Add(new() { style = { height = 120 } });
+        upgradeInterfaceContainer.Add(new VisualElement().Height(120));
 
         upgradeInterfaceContainer.Add(
             new UpgradeInterface(
@@ -79,21 +70,15 @@ public partial class CrewUpgradePanel : VisualElement
             )
         );
 
-        Button backButton = new()
-        {
-            text = "BACK",
-            style =
-            {
-                backgroundImage = UiUtils.LoadTexture("back_button"),
-                backgroundColor = Color.clear,
-                alignSelf = Align.FlexEnd,
-                color = Color.white,
-                width = 120,
-                height = 100,
-            },
-        };
+        Button backButton = new Button { text = "BACK" }
+            .BackgroundImage(UiUtils.LoadTexture("back_button"))
+            .BackgroundColor(Color.clear)
+            .AlignSelf(Align.FlexEnd)
+            .TextColor(Color.white)
+            .Width(120)
+            .Height(100)
+            .ToggleBorder(false);
         backButton.clicked += UiManager.Instance.CityModeScreen.bottomNavigationBar.ShowCrewList;
-        UiUtils.ToggleBorder(backButton, false);
 
         Add(upgradeInterfaceContainer);
         Add(backButton);

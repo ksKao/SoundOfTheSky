@@ -8,12 +8,9 @@ public partial class Map : VisualElement
 
     public Map()
     {
-        style.backgroundImage = _mapImage;
-        style.marginLeft = UiUtils.GetLengthPercentage(2);
-        style.marginRight = UiUtils.GetLengthPercentage(2);
-        style.marginTop = UiUtils.GetLengthPercentage(2);
-        style.marginBottom = UiUtils.GetLengthPercentage(2);
-        style.position = Position.Relative;
+        this.BackgroundImage(_mapImage)
+            .Margin(UiUtils.GetLengthPercentage(2))
+            .Position(Position.Relative);
 
         RegisterCallback<AttachToPanelEvent>((e) => Refresh());
     }

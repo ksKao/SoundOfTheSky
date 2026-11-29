@@ -9,28 +9,14 @@ public partial class RhythmGameGameplay : VisualElement
 {
     private int _numberOfNotes = 0;
     private int _numberOfHitNotes = 0;
-    private readonly Label _scoreLabel = new()
-    {
-        text = "0/0",
-        style =
-        {
-            position = Position.Absolute,
-            top = 0,
-            right = 0,
-            fontSize = 32,
-            color = Color.white,
-        },
-    };
+    private readonly Label _scoreLabel = new Label { text = "0/0" }
+        .Position(Position.Absolute)
+        .Top(0)
+        .Right(0)
+        .FontSize(32)
+        .TextColor(Color.white);
     private static readonly string[] s_images = { "a", "s", "d", "f" };
-    private readonly VisualElement _topContainer = new()
-    {
-        style =
-        {
-            flexGrow = 1,
-            display = DisplayStyle.Flex,
-            flexDirection = FlexDirection.Row,
-        },
-    };
+    private readonly VisualElement _topContainer = new VisualElement().FlexGrow(1).FlexRow();
     private readonly List<VisualElement> _lanes = new(s_images.Length);
 
     public int NumberOfHitNotes
@@ -54,70 +40,46 @@ public partial class RhythmGameGameplay : VisualElement
 
     public RhythmGameGameplay()
     {
-        style.height = UiUtils.GetLengthPercentage(100);
-        style.width = UiUtils.GetLengthPercentage(100);
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.paddingBottom = 46;
-        style.paddingLeft = 46;
-        style.paddingRight = 46;
-        style.position = Position.Relative;
+        this.Height(UiUtils.GetLengthPercentage(100))
+            .Width(UiUtils.GetLengthPercentage(100))
+            .FlexColumn()
+            .PaddingBottom(46)
+            .PaddingLeft(46)
+            .PaddingRight(46)
+            .Position(Position.Relative);
 
         Add(_scoreLabel);
 
-        VisualElement bottomContainer = new()
-        {
-            style =
-            {
-                height = UiUtils.GetLengthPercentage(10),
-                width = UiUtils.GetLengthPercentage(100),
-                display = DisplayStyle.Flex,
-                flexDirection = FlexDirection.Row,
-            },
-        };
+        VisualElement bottomContainer = new VisualElement()
+            .Height(UiUtils.GetLengthPercentage(10))
+            .Width(UiUtils.GetLengthPercentage(100))
+            .FlexRow();
 
         for (int i = 0; i < s_images.Length; i++)
         {
             _lanes.Add(
-                new()
-                {
-                    style =
-                    {
-                        height = UiUtils.GetLengthPercentage(100),
-                        width = UiUtils.GetLengthPercentage(100 / s_images.Length),
-                        position = Position.Relative,
-                    },
-                }
+                new VisualElement()
+                    .Height(UiUtils.GetLengthPercentage(100))
+                    .Width(UiUtils.GetLengthPercentage(100 / s_images.Length))
+                    .Position(Position.Relative)
             );
 
             _lanes[i]
                 .Add(
-                    new Image()
-                    {
-                        sprite = UiUtils.LoadSprite("alaska_flag", Scene.StoryMode),
-                        style =
-                        {
-                            height = UiUtils.GetLengthPercentage(10),
-                            width = UiUtils.GetLengthPercentage(100),
-                            position = Position.Absolute,
-                            bottom = 0,
-                            left = 0,
-                        },
-                    }
+                    new Image { sprite = UiUtils.LoadSprite("alaska_flag", Scene.StoryMode) }
+                        .Height(UiUtils.GetLengthPercentage(10))
+                        .Width(UiUtils.GetLengthPercentage(100))
+                        .Position(Position.Absolute)
+                        .Bottom(0)
+                        .Left(0)
                 );
         }
 
         foreach (string image in s_images)
         {
-            Image imageEl = new()
-            {
-                sprite = UiUtils.LoadSprite(image, Scene.StoryMode),
-                style =
-                {
-                    height = UiUtils.GetLengthPercentage(100),
-                    width = UiUtils.GetLengthPercentage(100 / s_images.Length),
-                },
-            };
+            Image imageEl = new Image { sprite = UiUtils.LoadSprite(image, Scene.StoryMode) }
+                .Height(UiUtils.GetLengthPercentage(100))
+                .Width(UiUtils.GetLengthPercentage(100 / s_images.Length));
             bottomContainer.Add(imageEl);
         }
 
@@ -188,7 +150,7 @@ public partial class RhythmGameGameplay : VisualElement
                             duration,
                             (val) =>
                             {
-                                noteEl.style.bottom = UiUtils.GetLengthPercentage(val);
+                                noteEl.Bottom(UiUtils.GetLengthPercentage(val));
                             }
                         )
                         .SetEase(Ease.Linear)

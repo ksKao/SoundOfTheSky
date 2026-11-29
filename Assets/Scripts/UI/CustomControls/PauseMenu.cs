@@ -19,34 +19,24 @@ public partial class PauseMenu : VisualElement
 
     public PauseMenu(PauseMenuScreen screen)
     {
-        style.display = DisplayStyle.Flex;
-        style.flexDirection = FlexDirection.Column;
-        style.justifyContent = Justify.Center;
-        style.width = UiUtils.GetLengthPercentage(30);
-        style.alignItems = Align.Center;
-        style.unityFont = Resources.Load<Font>("Fonts/ronix");
-        style.unityFontDefinition = new StyleFontDefinition(
-            Resources.Load<FontAsset>("Fonts/ronix")
-        );
+        this.FlexColumn()
+            .JustifyContent(Justify.Center)
+            .Width(UiUtils.GetLengthPercentage(30))
+            .AlignItems(Align.Center)
+            .Font("ronix");
 
-        Button mainMenuButton = new()
-        {
-            text = "MAIN MENU",
-            style = { width = UiUtils.GetLengthPercentage(100) },
-        };
-        UiUtils.ApplyCommonMenuButtonStyle(mainMenuButton);
+        Button mainMenuButton = new Button { text = "MAIN MENU" }
+            .Width(UiUtils.GetLengthPercentage(100))
+            .ApplyCommonMenuButtonStyle();
 
         mainMenuButton.clicked += () =>
         {
             SceneManager.LoadScene((int)Scene.MainMenu);
         };
 
-        Button saveGameButton = new()
-        {
-            text = "SAVE GAME",
-            style = { width = UiUtils.GetLengthPercentage(100) },
-        };
-        UiUtils.ApplyCommonMenuButtonStyle(saveGameButton);
+        Button saveGameButton = new Button { text = "SAVE GAME" }
+            .Width(UiUtils.GetLengthPercentage(100))
+            .ApplyCommonMenuButtonStyle();
 
         saveGameButton.clicked += () =>
         {
@@ -77,12 +67,9 @@ public partial class PauseMenu : VisualElement
             );
         };
 
-        Button settingsButton = new()
-        {
-            text = "SETTINGS",
-            style = { width = UiUtils.GetLengthPercentage(100) },
-        };
-        UiUtils.ApplyCommonMenuButtonStyle(settingsButton);
+        Button settingsButton = new Button { text = "SETTINGS" }
+            .Width(UiUtils.GetLengthPercentage(100))
+            .ApplyCommonMenuButtonStyle();
 
         settingsButton.clicked += () =>
         {

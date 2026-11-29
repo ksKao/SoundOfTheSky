@@ -266,9 +266,7 @@ public class ResupplyMission : Mission
             EventPending = false;
         };
 
-        VisualElement buttonContainer = new();
-        buttonContainer.style.display = DisplayStyle.Flex;
-        buttonContainer.style.flexDirection = FlexDirection.Row;
+        VisualElement buttonContainer = new VisualElement().FlexRow();
         buttonContainer.Add(useSupplyButton);
         buttonContainer.Add(ignoreOrFinishButton);
 
@@ -337,7 +335,7 @@ public class ResupplyMission : Mission
 
         VisualElement labelWrapper = new();
 
-        labelWrapper.Add(UiUtils.WrapLabel(_trainNameLabel));
+        labelWrapper.Add(_trainNameLabel.Wrap());
         labelWrapper.RegisterCallback<ClickEvent>((e) => ShowTrainList());
 
         PendingMissionUi.Add(labelWrapper);
