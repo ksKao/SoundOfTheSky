@@ -11,14 +11,14 @@ public partial class SubtitleScene : VisualElement
     public readonly Label textLabel = new Label()
         .FontSize(24)
         .TextColor(Color.white)
-        .Width(UiUtils.GetLengthPercentage(75))
+        .WidthPercent(75)
         .WhiteSpace(WhiteSpace.Normal)
         .TextAlign(TextAnchor.MiddleCenter);
 
     public SubtitleScene()
     {
-        this.Width(UiUtils.GetLengthPercentage(100))
-            .Height(UiUtils.GetLengthPercentage(100))
+        this.WidthPercent(100)
+            .HeightPercent(100)
             .Display(DisplayStyle.Flex)
             .JustifyContent(Justify.Center)
             .AlignItems(Align.Center)
@@ -38,8 +38,8 @@ public partial class SubtitleScene : VisualElement
 
         Label continueLabel = new Label { text = "Click anywhere to continue" }
             .Bottom(16)
-            .Left(UiUtils.GetLengthPercentage(50))
-            .Translate(UiUtils.GetLengthPercentage(-50), 0)
+            .LeftPercent(50)
+            .TranslatePercent(-50, 0)
             .TextColor(Color.white)
             .Position(Position.Absolute);
 

@@ -35,27 +35,24 @@ public partial class RhythmGameNote : VisualElement
         Note = note;
 
         this.Position(Position.Absolute)
-            .Bottom(UiUtils.GetLengthPercentage(100))
-            .Left(UiUtils.GetLengthPercentage(50))
-            .Translate(UiUtils.GetLengthPercentage(-50), 0)
+            .BottomPercent(100)
+            .LeftPercent(50)
+            .TranslatePercent(-50, 0)
             .FlexColumn();
 
-        Image image = new Image { sprite = s_heidiCircleSprite }.Translate(
-            0,
-            UiUtils.GetLengthPercentage(-50)
-        );
+        Image image = new Image { sprite = s_heidiCircleSprite }.TranslatePercent(0, -50);
 
         if (note.endSecond != -1)
         {
             VisualElement bar = new VisualElement()
-                .Width(UiUtils.GetLengthPercentage(100))
+                .WidthPercent(100)
                 .FlexGrow(1)
                 .BackgroundColor(new Color(1, 1, 1, 0.3f));
             Add(bar);
 
             float ratio =
                 (note.endSecond - note.startSecond) / (note.startSecond - note.showSecond);
-            this.Height(UiUtils.GetLengthPercentage(ratio * 90));
+            this.HeightPercent(ratio * 90);
         }
 
         Add(image);

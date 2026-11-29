@@ -16,9 +16,9 @@ public partial class MapLocationLabel : VisualElement
                 location.locationSO.mapPinReverse ? FlexDirection.RowReverse : FlexDirection.Row
             )
             .Position(Position.Absolute)
-            .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50))
-            .Top(UiUtils.GetLengthPercentage(location.locationSO.yMapPinOffsetPercentage))
-            .Left(UiUtils.GetLengthPercentage(location.locationSO.xMapPinOffsetPercentage));
+            .TranslatePercent(-50, -50)
+            .TopPercent(location.locationSO.yMapPinOffsetPercentage)
+            .LeftPercent(location.locationSO.xMapPinOffsetPercentage);
 
         VisualElement nameLabelContainer = new VisualElement()
             .BackgroundColor(UiUtils.HexToRgb("#0172bd"))

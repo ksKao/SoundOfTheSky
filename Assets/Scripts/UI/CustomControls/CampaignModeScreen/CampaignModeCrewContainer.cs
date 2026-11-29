@@ -11,7 +11,7 @@ public partial class CampaignModeCrewContainer : VisualElement
 
     public CampaignModeCrewContainer()
     {
-        this.Height(UiUtils.GetLengthPercentage(95))
+        this.HeightPercent(95)
             .Width(150)
             .BackgroundColor(backgroundColor)
             .AlignSelf(Align.Center)
@@ -27,7 +27,7 @@ public partial class CampaignModeCrewContainer : VisualElement
         {
             VisualElement imageContainer = new VisualElement()
                 .Position(Position.Relative)
-                .Width(UiUtils.GetLengthPercentage(100))
+                .WidthPercent(100)
                 .Height(100);
 
             imageContainer.Add(

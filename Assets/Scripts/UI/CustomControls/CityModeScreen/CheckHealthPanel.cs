@@ -5,7 +5,7 @@ public class CheckHealthPanel : VisualElement
 {
     private readonly VisualElement _passengersContainer = new VisualElement()
         .BackgroundImage(UiUtils.LoadTexture("crew_selection_panel_background"))
-        .Padding(UiUtils.GetLengthPercentage(5), UiUtils.GetLengthPercentage(3))
+        .PaddingPercent(5, 3)
         .FlexRow()
         .FlexWrap(Wrap.Wrap)
         .FlexGrow(1);
@@ -20,12 +20,12 @@ public class CheckHealthPanel : VisualElement
     {
         _mission = mission;
 
-        this.FlexColumn().Height(UiUtils.GetLengthPercentage(100));
+        this.FlexColumn().HeightPercent(100);
 
         VisualElement buttonContainer = new VisualElement()
             .FlexRow()
             .AlignItems(Align.Center)
-            .Width(UiUtils.GetLengthPercentage(100));
+            .WidthPercent(100);
 
         Button backButton = new Button { text = "BACK" }
             .BackgroundImage(UiUtils.LoadTexture("crew_selection_button"))

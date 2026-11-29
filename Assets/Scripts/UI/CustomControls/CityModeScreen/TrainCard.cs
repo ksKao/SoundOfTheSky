@@ -19,7 +19,7 @@ public partial class TrainCard : VisualElement
     private readonly VisualElement _topContainer = new VisualElement()
         .FlexRow()
         .JustifyContent(Justify.SpaceBetween)
-        .Width(UiUtils.GetLengthPercentage(100));
+        .WidthPercent(100);
     private readonly Label _priceLabel = new();
     private Button _button = new();
     private readonly VisualElement _overlay = new VisualElement()
@@ -27,8 +27,8 @@ public partial class TrainCard : VisualElement
         .Left(0)
         .Top(0)
         .BackgroundColor(new Color(0, 0, 0, 0.5f))
-        .Width(UiUtils.GetLengthPercentage(100))
-        .Height(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
+        .HeightPercent(100)
         .BorderRadius(22);
 
     public TrainCard()
@@ -45,7 +45,7 @@ public partial class TrainCard : VisualElement
             .BackgroundImage(_trainCardBackground)
             .TextColor(UiUtils.darkBlueTextColor)
             .MarginBottom(20)
-            .Padding(UiUtils.GetLengthPercentage(3))
+            .PaddingPercent(3)
             .FlexColumn()
             .AlignItems(Align.Center)
             .Position(Position.Relative);
@@ -71,7 +71,7 @@ public partial class TrainCard : VisualElement
             .TextColor(Color.white)
             .Width(100)
             .Position(Position.Absolute)
-            .Right(UiUtils.GetLengthPercentage(2.5f))
+            .RightPercent(2.5f)
             .Top(25)
             .ToggleBorder(false);
 

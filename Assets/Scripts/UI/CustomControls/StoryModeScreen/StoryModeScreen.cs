@@ -41,8 +41,8 @@ public partial class StoryModeScreen : VisualElement, PauseMenuScreen
         sprite = UiUtils.LoadSprite("black", Scene.StoryMode),
     }
         .Position(Position.Absolute)
-        .Width(UiUtils.GetLengthPercentage(100))
-        .Height(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
+        .HeightPercent(100)
         .Top(0)
         .Left(0)
         .Translate(0, 0)
@@ -52,8 +52,8 @@ public partial class StoryModeScreen : VisualElement, PauseMenuScreen
         sprite = UiUtils.LoadSprite("black", Scene.StoryMode),
     }
         .Position(Position.Absolute)
-        .Width(UiUtils.GetLengthPercentage(100))
-        .Height(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
+        .HeightPercent(100)
         .Top(0)
         .Left(0)
         .Translate(0, 0)
@@ -64,8 +64,8 @@ public partial class StoryModeScreen : VisualElement, PauseMenuScreen
 
     public StoryModeScreen()
     {
-        this.Height(UiUtils.GetLengthPercentage(100))
-            .Width(UiUtils.GetLengthPercentage(100))
+        this.HeightPercent(100)
+            .WidthPercent(100)
             .Position(Position.Relative)
             .Font("myriad_pro");
 
@@ -425,7 +425,7 @@ public partial class StoryModeScreen : VisualElement, PauseMenuScreen
                     _backgroundFront
                         .Opacity(1)
                         .Translate(0, 0)
-                        .Height(UiUtils.GetLengthPercentage(100));
+                        .HeightPercent(100);
                 });
 
             return;
@@ -453,7 +453,7 @@ public partial class StoryModeScreen : VisualElement, PauseMenuScreen
             .OnComplete(() =>
             {
                 _backgroundFront.sprite = sprite;
-                _backgroundFront.Opacity(1).Translate(0, 0).Height(UiUtils.GetLengthPercentage(100));
+                _backgroundFront.Opacity(1).Translate(0, 0).HeightPercent(100);
             });
     }
 
@@ -471,14 +471,14 @@ public partial class StoryModeScreen : VisualElement, PauseMenuScreen
             _backgroundFront.image = VideoManager.Instance.Texture;
 
             float videoAspectRatio = (float)clip.height / clip.width;
-            _backgroundFront.Height(Screen.width * videoAspectRatio).Translate(0, UiUtils.GetLengthPercentage(0));
+            _backgroundFront.Height(Screen.width * videoAspectRatio).TranslatePercent(0, 0);
 
             DOVirtual
                 .Float(
                     0,
                     -50,
                     duration,
-                    (x) => _backgroundFront.Translate(0, UiUtils.GetLengthPercentage(x))
+                    (x) => _backgroundFront.TranslatePercent(0, x)
                 )
                 .SetEase(Ease.Linear);
 
@@ -494,14 +494,14 @@ public partial class StoryModeScreen : VisualElement, PauseMenuScreen
         _backgroundFront.sprite = sprite;
 
         float aspectRatio = (float)sprite.texture.height / sprite.texture.width;
-        _backgroundFront.Height(Screen.width * aspectRatio).Translate(0, UiUtils.GetLengthPercentage(0));
+        _backgroundFront.Height(Screen.width * aspectRatio).TranslatePercent(0, 0);
 
         DOVirtual
             .Float(
                 0,
                 -50,
                 duration,
-                (x) => _backgroundFront.Translate(0, UiUtils.GetLengthPercentage(x))
+                (x) => _backgroundFront.TranslatePercent(0, x)
             )
             .SetEase(Ease.Linear);
     }

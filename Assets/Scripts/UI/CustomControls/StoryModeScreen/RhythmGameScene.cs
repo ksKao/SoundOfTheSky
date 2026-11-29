@@ -12,14 +12,14 @@ public partial class RhythmGameScene : VisualElement
         .TextColor(Color.white)
         .FontSize(28)
         .WhiteSpace(WhiteSpace.Normal)
-        .Width(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
         .TextAlign(TextAnchor.UpperLeft);
     private readonly VisualElement _rightPanel = new VisualElement()
         .FlexColumn()
         .JustifyContent(Justify.Center)
         .AlignItems(Align.Center)
-        .Height(UiUtils.GetLengthPercentage(100))
-        .Width(UiUtils.GetLengthPercentage(40))
+        .HeightPercent(100)
+        .WidthPercent(40)
         .BackgroundColor(new Color(0, 0, 0, 0.5f))
         .TextColor(Color.white);
 
@@ -55,11 +55,11 @@ public partial class RhythmGameScene : VisualElement
 
     public RhythmGameScene()
     {
-        this.FlexRow().Width(UiUtils.GetLengthPercentage(100)).Height(UiUtils.GetLengthPercentage(100));
+        this.FlexRow().WidthPercent(100).HeightPercent(100);
 
         VisualElement leftPanel = new VisualElement()
-            .Height(UiUtils.GetLengthPercentage(100))
-            .Width(UiUtils.GetLengthPercentage(60))
+            .HeightPercent(100)
+            .WidthPercent(60)
             .BackgroundColor(new Color(0, 0, 0, 0.6f))
             .FlexRow()
             .JustifyContent(Justify.Center)

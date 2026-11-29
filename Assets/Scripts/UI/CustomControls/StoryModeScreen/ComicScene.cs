@@ -15,12 +15,12 @@ public partial class ComicScene : VisualElement
     private Tweener _currentTextTween = null;
     private Tweener _currentImageTween = null;
     private readonly VisualElement _comicPanelContainer = new VisualElement()
-        .Width(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
         .Position(Position.Relative)
         .FlexGrow(1);
     private readonly VisualElement _dialogBox = new VisualElement()
-        .Height(UiUtils.GetLengthPercentage(33))
-        .Width(UiUtils.GetLengthPercentage(100))
+        .HeightPercent(33)
+        .WidthPercent(100)
         .Padding(16)
         .TextColor(Color.white)
         .BackgroundColor(new Color(0.165f, 0.18f, 0.243f))
@@ -33,8 +33,8 @@ public partial class ComicScene : VisualElement
 
     public ComicScene()
     {
-        this.Width(UiUtils.GetLengthPercentage(100))
-            .Height(UiUtils.GetLengthPercentage(100))
+        this.WidthPercent(100)
+            .HeightPercent(100)
             .FlexColumn()
             .BackgroundColor(Color.blue);
 
@@ -152,7 +152,7 @@ public partial class ComicScene : VisualElement
             .Position(Position.Absolute)
             .Left(0)
             .Top(0)
-            .Width(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
             .Height(containerWidth * aspectRatio)
             .Translate(0, 0);
         _comicPanelContainer.Add(imageEl);
@@ -164,7 +164,7 @@ public partial class ComicScene : VisualElement
                 duration,
                 (x) =>
                 {
-                    imageEl.Translate(0, UiUtils.GetLengthPercentage(x));
+                    imageEl.TranslatePercent(0, x);
                 }
             )
             .SetEase(Ease.Linear);

@@ -77,7 +77,7 @@ public partial class SaveMenu : VisualElement
             .Font("ronix")
             .TextColor(Color.white)
             .BackgroundColor(UiUtils.semiTransparentBlackColor)
-            .MinHeight(UiUtils.GetLengthPercentage(50))
+            .MinHeightPercent(50)
             .Width(StyleKeyword.Auto)
             .PaddingLeft(16)
             .PaddingRight(16)
@@ -87,7 +87,7 @@ public partial class SaveMenu : VisualElement
             .FlexColumn()
             .JustifyContent(Justify.Center)
             .AlignItems(Align.Center)
-            .Width(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
             .MarginTop(16)
             .MarginBottom(24);
 
@@ -167,7 +167,7 @@ public partial class SaveMenu : VisualElement
             .FlexColumn()
             .JustifyContent(Justify.Center)
             .AlignItems(Align.Center)
-            .Width(UiUtils.GetLengthPercentage(100));
+            .WidthPercent(100);
 
         for (int i = 0; i < 5; i++)
         {

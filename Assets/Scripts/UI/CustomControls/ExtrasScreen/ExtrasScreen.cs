@@ -13,8 +13,8 @@ public partial class ExtrasScreen : VisualElement
 
     public ExtrasScreen()
     {
-        this.Width(UiUtils.GetLengthPercentage(100))
-            .Height(UiUtils.GetLengthPercentage(100))
+        this.WidthPercent(100)
+            .HeightPercent(100)
             .Font("ronix")
             .BackgroundImage(UiUtils.LoadTexture("background", Scene.Extras))
             .Position(Position.Relative)
@@ -30,7 +30,7 @@ public partial class ExtrasScreen : VisualElement
         );
         ApplyFloatingMenuStyle(_saveMenu);
         ApplyFloatingMenuStyle(_journalSelector);
-        _journalSelector.Height(UiUtils.GetLengthPercentage(90));
+        _journalSelector.HeightPercent(90);
 
         Add(_extrasButtonGroup);
     }
@@ -66,8 +66,8 @@ public partial class ExtrasScreen : VisualElement
     {
         visualElement
             .Position(Position.Absolute)
-            .Top(UiUtils.GetLengthPercentage(50))
-            .Left(UiUtils.GetLengthPercentage(50))
-            .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50));
+            .TopPercent(50)
+            .LeftPercent(50)
+            .TranslatePercent(-50, -50);
     }
 }

@@ -12,8 +12,8 @@ public partial class JournalPanel : VisualElement
 
     public JournalPanel()
     {
-        this.Width(UiUtils.GetLengthPercentage(100))
-            .Height(UiUtils.GetLengthPercentage(100))
+        this.WidthPercent(100)
+            .HeightPercent(100)
             .Position(Position.Relative)
             .FlexDirection(FlexDirection.Row)
             .JustifyContent(Justify.FlexStart)
@@ -26,16 +26,16 @@ public partial class JournalPanel : VisualElement
         ScrollView panel = new ScrollView(ScrollViewMode.Vertical)
             .Position(Position.Relative)
             .BackgroundColor(UiUtils.HexToRgb("#263c52"))
-            .Width(UiUtils.GetLengthPercentage(90))
-            .Height(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(90)
+            .HeightPercent(100)
             .Padding(16);
 
         Image image = new Image { sprite = UiUtils.LoadSprite("journal_portrait", Scene.Extras) }
             .Position(Position.Absolute)
             .Bottom(0)
-            .Left(UiUtils.GetLengthPercentage(77))
-            .Width(UiUtils.GetLengthPercentage(24))
-            .Height(UiUtils.GetLengthPercentage(75));
+            .LeftPercent(77)
+            .WidthPercent(24)
+            .HeightPercent(75);
 
         Add(panel);
         Add(image);

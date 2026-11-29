@@ -18,9 +18,9 @@ public partial class CrewSelectionPanel : VisualElement
     private readonly ScrollView _scrollView = new ScrollView()
         .BackgroundImage(_crewSelectionPanelBackground)
         .FlexGrow(1)
-        .PaddingTop(UiUtils.GetLengthPercentage(4f))
-        .PaddingBottom(UiUtils.GetLengthPercentage(4f))
-        .PaddingLeft(UiUtils.GetLengthPercentage(3f));
+        .PaddingTopPercent(4f)
+        .PaddingBottomPercent(4f)
+        .PaddingLeftPercent(3f);
     private readonly VisualElement _crewListContainer = new VisualElement()
         .FlexRow()
         .FlexWrap(Wrap.Wrap);
@@ -28,8 +28,8 @@ public partial class CrewSelectionPanel : VisualElement
     private readonly VisualElement _buttonContainer = new VisualElement()
         .FlexRow()
         .AlignItems(Align.Center)
-        .MinHeight(UiUtils.GetLengthPercentage(10))
-        .Width(UiUtils.GetLengthPercentage(100));
+        .MinHeightPercent(10)
+        .WidthPercent(100);
 
     private Action<Crew[]> _onSelect;
     private Action _onCancel;

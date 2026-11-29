@@ -13,8 +13,8 @@ public partial class Modal : VisualElement
     {
         _backdrop = new VisualElement()
             .Position(Position.Absolute)
-            .Width(UiUtils.GetLengthPercentage(100))
-            .Height(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
+            .HeightPercent(100)
             .BackgroundColor(new Color(0, 0, 0, 0.8f));
 
         _backdrop.RegisterCallback<ClickEvent>(
@@ -37,9 +37,9 @@ public partial class Modal : VisualElement
 
         content
             .Position(Position.Absolute)
-            .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50))
-            .Top(UiUtils.GetLengthPercentage(50))
-            .Left(UiUtils.GetLengthPercentage(50));
+            .TranslatePercent(-50, -50)
+            .TopPercent(50)
+            .LeftPercent(50);
         _modalContent = content;
 
         UiManager.Instance.ModalParent.Add(content);
@@ -60,10 +60,10 @@ public partial class Modal : VisualElement
             .FlexColumn()
             .AlignItems(Align.Center)
             .JustifyContent(Justify.SpaceEvenly)
-            .Width(UiUtils.GetLengthPercentage(40))
-            .MinHeight(UiUtils.GetLengthPercentage(20))
-            .PaddingLeft(UiUtils.GetLengthPercentage(10))
-            .PaddingRight(UiUtils.GetLengthPercentage(10));
+            .WidthPercent(40)
+            .MinHeightPercent(20)
+            .PaddingLeftPercent(10)
+            .PaddingRightPercent(10);
 
         Label messageLabel = new Label(message)
             .WhiteSpace(WhiteSpace.Normal)
@@ -73,7 +73,7 @@ public partial class Modal : VisualElement
 
         VisualElement buttonsContainer = new VisualElement()
             .FlexRow()
-            .Width(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
             .JustifyContent(Justify.SpaceBetween);
 
         Button cancelButton = new Button { text = cancelText }.FlexGrow(1).MarginRight(16);

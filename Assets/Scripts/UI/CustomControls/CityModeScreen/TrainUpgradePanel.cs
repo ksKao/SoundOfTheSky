@@ -15,8 +15,8 @@ public partial class TrainUpgradePanel : VisualElement
 
         VisualElement trainOverviewContainer = new VisualElement()
             .BackgroundImage(UiUtils.LoadTexture("train_upgrade_overview_background"))
-            .Height(UiUtils.GetLengthPercentage(15))
-            .Width(UiUtils.GetLengthPercentage(100))
+            .HeightPercent(15)
+            .WidthPercent(100)
             .Padding(25)
             .TextColor(UiUtils.darkBlueTextColor)
             .FlexColumn()

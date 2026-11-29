@@ -15,12 +15,12 @@ public partial class CampaignModeMenuButton : VisualElement
             .AlignItems(Align.FlexStart)
             .Font("ronix")
             .Width(250)
-            .Height(UiUtils.GetLengthPercentage(60));
+            .HeightPercent(60);
 
         VisualElement menu = new VisualElement()
             .BackgroundColor(Color.black)
             .FlexGrow(1)
-            .Width(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
             .MarginBottom(16)
             .Opacity(0.93f)
             .BorderRadius(8)
@@ -128,7 +128,7 @@ public partial class CampaignModeMenuButton : VisualElement
                 .Position(Position.Absolute)
                 .Top(0)
                 .Left(0)
-                .Height(UiUtils.GetLengthPercentage(100))
+                .HeightPercent(100)
                 .Width(2)
                 .BackgroundColor(Color.white)
         );

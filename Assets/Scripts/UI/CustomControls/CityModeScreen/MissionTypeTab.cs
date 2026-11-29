@@ -62,11 +62,11 @@ public partial class MissionTypeTab : VisualElement
 
             VisualElement tabBackdrop = new VisualElement()
                 .Position(Position.Absolute)
-                .Top(UiUtils.GetLengthPercentage(50))
+                .TopPercent(50)
                 .Left(0)
-                .Height(UiUtils.GetLengthPercentage(50))
-                .Width(UiUtils.GetLengthPercentage(100))
-                .Translate(0, UiUtils.GetLengthPercentage(-50));
+                .HeightPercent(50)
+                .WidthPercent(100)
+                .TranslatePercent(0, -50);
 
             _tabElements.Add((tabBackdrop, tab));
             singleTabContainer.Add(tabBackdrop);
@@ -99,7 +99,7 @@ public partial class MissionTypeTab : VisualElement
     private VisualElement CreateSeparator()
     {
         VisualElement separator = new VisualElement()
-            .Height(UiUtils.GetLengthPercentage(65))
+            .HeightPercent(65)
             .Width(3)
             .ToggleBorder(true, Color.white)
             .BorderWidth(1);

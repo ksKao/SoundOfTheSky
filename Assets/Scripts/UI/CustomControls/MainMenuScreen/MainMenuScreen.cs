@@ -11,8 +11,8 @@ public partial class MainMenuScreen : VisualElement
     public MainMenuScreen()
     {
         this.Position(Position.Relative)
-            .Width(UiUtils.GetLengthPercentage(100))
-            .Height(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
+            .HeightPercent(100)
             .Display(DisplayStyle.Flex)
             .JustifyContent(Justify.FlexEnd)
             .Font("ronix")
@@ -65,7 +65,7 @@ public partial class MainMenuScreen : VisualElement
             .Position(Position.Absolute)
             .Right(16)
             .Bottom(16)
-            .Width(UiUtils.GetLengthPercentage(15))
+            .WidthPercent(15)
             .FlexColumn();
 
         Add(bottomRightContainer);

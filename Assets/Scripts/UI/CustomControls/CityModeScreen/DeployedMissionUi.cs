@@ -18,31 +18,31 @@ public partial class DeployedMissionUi : VisualElement
     private int _styleIndex = 0;
     private readonly VisualElement _arriveOverlay = new();
     private readonly VisualElement _container = new VisualElement()
-        .Width(UiUtils.GetLengthPercentage(100))
-        .Height(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
+        .HeightPercent(100)
         .Position(Position.Relative)
         .Display(DisplayStyle.Flex);
     private readonly VisualElement _contentContainer = new VisualElement()
-        .Width(UiUtils.GetLengthPercentage(100))
-        .Height(UiUtils.GetLengthPercentage(100))
-        .Padding(UiUtils.GetLengthPercentage(3f))
+        .WidthPercent(100)
+        .HeightPercent(100)
+        .PaddingPercent(3f)
         .FlexDirection(FlexDirection.Row);
     private readonly VisualElement _backgroundImage = new VisualElement()
         .Position(Position.Absolute)
-        .Width(UiUtils.GetLengthPercentage(95))
-        .Height(UiUtils.GetLengthPercentage(65))
-        .Top(UiUtils.GetLengthPercentage(50))
-        .Left(UiUtils.GetLengthPercentage(50))
-        .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-52));
+        .WidthPercent(95)
+        .HeightPercent(65)
+        .TopPercent(50)
+        .LeftPercent(50)
+        .TranslatePercent(-50, -52);
     private readonly VisualElement _borderImage = new VisualElement()
         .Position(Position.Absolute)
-        .Width(UiUtils.GetLengthPercentage(100))
-        .Height(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
+        .HeightPercent(100)
         .Top(0)
         .Left(0);
 
     public Image trainImage = new Image()
-        .Width(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
         .Height(50);
     public readonly Button checkHealthButton = new Button { text = "Check\nHealth" }
         .TextAlign(TextAnchor.MiddleCenter)
@@ -76,8 +76,8 @@ public partial class DeployedMissionUi : VisualElement
     {
         this.mission = mission;
 
-        this.MinHeight(UiUtils.GetLengthPercentage(100 / 6f))
-            .MaxHeight(UiUtils.GetLengthPercentage(100 / 6f))
+        this.MinHeightPercent(100 / 6f)
+            .MaxHeightPercent(100 / 6f)
             .TextColor(UiUtils.darkBlueTextColor);
 
         Add(_container);
@@ -93,10 +93,10 @@ public partial class DeployedMissionUi : VisualElement
 
         _arriveOverlay
             .Position(Position.Absolute)
-            .Top(UiUtils.GetLengthPercentage(-2))
-            .Left(UiUtils.GetLengthPercentage(-0.5f))
-            .Width(UiUtils.GetLengthPercentage(100))
-            .Height(UiUtils.GetLengthPercentage(100))
+            .TopPercent(-2)
+            .LeftPercent(-0.5f)
+            .WidthPercent(100)
+            .HeightPercent(100)
             .Display(DisplayStyle.None)
             .JustifyContent(Justify.Center)
             .AlignItems(Align.Center);
@@ -106,22 +106,22 @@ public partial class DeployedMissionUi : VisualElement
         _arriveOverlay.Add(arriveLabel);
 
         VisualElement leftContainer = new VisualElement()
-            .Width(UiUtils.GetLengthPercentage(15))
-            .Height(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(15)
+            .HeightPercent(100)
             .FlexColumn()
             .AlignItems(Align.Center)
             .JustifyContent(Justify.SpaceBetween);
 
         VisualElement centerContainer = new VisualElement()
-            .Width(UiUtils.GetLengthPercentage(70))
-            .Height(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(70)
+            .HeightPercent(100)
             .FlexDirection(FlexDirection.Column)
             .AlignItems(Align.Center)
             .JustifyContent(Justify.SpaceBetween);
 
         VisualElement rightContainer = new VisualElement()
-            .Width(UiUtils.GetLengthPercentage(15))
-            .Height(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(15)
+            .HeightPercent(100)
             .FlexColumn()
             .AlignItems(Align.Center)
             .JustifyContent(Justify.Center);
@@ -143,7 +143,7 @@ public partial class DeployedMissionUi : VisualElement
             .FlexRow()
             .JustifyContent(Justify.SpaceEvenly)
             .AlignItems(Align.Center)
-            .Width(UiUtils.GetLengthPercentage(100));
+            .WidthPercent(100);
         centerContainer.Add(materialLabelsContainer);
 
         centerContainer.Add(trainImage);
@@ -152,7 +152,7 @@ public partial class DeployedMissionUi : VisualElement
             .FlexRow()
             .JustifyContent(Justify.Center)
             .AlignItems(Align.Center)
-            .Width(UiUtils.GetLengthPercentage(100));
+            .WidthPercent(100);
 
         Label missionTypeLabel = new Label(mission.Type.ToString().ToUpper())
             .TextColor(Color.red)

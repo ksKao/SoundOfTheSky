@@ -51,7 +51,7 @@ public partial class UpgradeInterface : VisualElement
     {
         this.FlexColumn()
             .TextColor(UiUtils.darkBlueTextColor)
-            .Width(UiUtils.GetLengthPercentage(100));
+            .WidthPercent(100);
 
         _maxLevel = maxLevel;
         _labelString = labelString.ToUpper();

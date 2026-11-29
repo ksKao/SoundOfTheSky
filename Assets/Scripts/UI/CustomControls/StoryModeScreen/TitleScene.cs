@@ -12,8 +12,8 @@ public partial class TitleScene : VisualElement
 
     public TitleScene()
     {
-        this.Width(UiUtils.GetLengthPercentage(100))
-            .Height(UiUtils.GetLengthPercentage(100))
+        this.WidthPercent(100)
+            .HeightPercent(100)
             .Display(DisplayStyle.Flex)
             .JustifyContent(Justify.Center)
             .AlignItems(Align.Center)
@@ -31,8 +31,8 @@ public partial class TitleScene : VisualElement
 
         Label continueLabel = new Label { text = "Click anywhere to continue" }
             .Bottom(16)
-            .Left(UiUtils.GetLengthPercentage(50))
-            .Translate(UiUtils.GetLengthPercentage(-50), 0)
+            .LeftPercent(50)
+            .TranslatePercent(-50, 0)
             .TextColor(Color.white)
             .Position(Position.Absolute);
 

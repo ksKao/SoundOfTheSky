@@ -40,8 +40,8 @@ public partial class RhythmGameGameplay : VisualElement
 
     public RhythmGameGameplay()
     {
-        this.Height(UiUtils.GetLengthPercentage(100))
-            .Width(UiUtils.GetLengthPercentage(100))
+        this.HeightPercent(100)
+            .WidthPercent(100)
             .FlexColumn()
             .PaddingBottom(46)
             .PaddingLeft(46)
@@ -51,24 +51,24 @@ public partial class RhythmGameGameplay : VisualElement
         Add(_scoreLabel);
 
         VisualElement bottomContainer = new VisualElement()
-            .Height(UiUtils.GetLengthPercentage(10))
-            .Width(UiUtils.GetLengthPercentage(100))
+            .HeightPercent(10)
+            .WidthPercent(100)
             .FlexRow();
 
         for (int i = 0; i < s_images.Length; i++)
         {
             _lanes.Add(
                 new VisualElement()
-                    .Height(UiUtils.GetLengthPercentage(100))
-                    .Width(UiUtils.GetLengthPercentage(100 / s_images.Length))
+                    .HeightPercent(100)
+                    .WidthPercent(100 / s_images.Length)
                     .Position(Position.Relative)
             );
 
             _lanes[i]
                 .Add(
                     new Image { sprite = UiUtils.LoadSprite("alaska_flag", Scene.StoryMode) }
-                        .Height(UiUtils.GetLengthPercentage(10))
-                        .Width(UiUtils.GetLengthPercentage(100))
+                        .HeightPercent(10)
+                        .WidthPercent(100)
                         .Position(Position.Absolute)
                         .Bottom(0)
                         .Left(0)
@@ -78,8 +78,8 @@ public partial class RhythmGameGameplay : VisualElement
         foreach (string image in s_images)
         {
             Image imageEl = new Image { sprite = UiUtils.LoadSprite(image, Scene.StoryMode) }
-                .Height(UiUtils.GetLengthPercentage(100))
-                .Width(UiUtils.GetLengthPercentage(100 / s_images.Length));
+                .HeightPercent(100)
+                .WidthPercent(100 / s_images.Length);
             bottomContainer.Add(imageEl);
         }
 
@@ -150,7 +150,7 @@ public partial class RhythmGameGameplay : VisualElement
                             duration,
                             (val) =>
                             {
-                                noteEl.Bottom(UiUtils.GetLengthPercentage(val));
+                                noteEl.BottomPercent(val);
                             }
                         )
                         .SetEase(Ease.Linear)

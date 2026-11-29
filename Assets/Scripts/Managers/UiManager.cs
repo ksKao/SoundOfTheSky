@@ -64,11 +64,11 @@ public class UiManager : Singleton<UiManager>
         Label error = new Label { text = message }
             .TextColor(Color.white)
             .Position(Position.Absolute)
-            .Left(UiUtils.GetLengthPercentage(50))
-            .Top(UiUtils.GetLengthPercentage(15))
+            .LeftPercent(50)
+            .TopPercent(15)
             .FontSize(24)
             .TextOutline(Color.black, 2)
-            .Translate(UiUtils.GetLengthPercentage(-50), 0);
+            .TranslatePercent(-50, 0);
 
         ModalParent.Add(error);
 
@@ -77,7 +77,7 @@ public class UiManager : Singleton<UiManager>
             .SetEase(Ease.Linear)
             .OnComplete(() => ModalParent.Remove(error));
         DOTween
-            .To(() => 15f, x => error.Top(UiUtils.GetLengthPercentage(x)), 14f, transitionDuration)
+            .To(() => 15f, x => error.TopPercent(x), 14f, transitionDuration)
             .SetEase(Ease.Linear);
     }
 }

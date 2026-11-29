@@ -18,16 +18,16 @@ public partial class RescueMissionResolvePanel : VisualElement
     private readonly VisualElement _passengerListContainer = new VisualElement()
         .FlexRow()
         .FlexWrap(Wrap.Wrap)
-        .Width(UiUtils.GetLengthPercentage(100));
+        .WidthPercent(100);
     private readonly VisualElement _crewListContainer = new VisualElement()
         .FlexRow()
         .FlexWrap(Wrap.Wrap)
-        .Width(UiUtils.GetLengthPercentage(100));
+        .WidthPercent(100);
     private readonly VisualElement _divider = new VisualElement()
         .Height(2)
-        .Width(UiUtils.GetLengthPercentage(98))
-        .MarginLeft(UiUtils.GetLengthPercentage(1))
-        .MarginRight(UiUtils.GetLengthPercentage(1))
+        .WidthPercent(98)
+        .MarginLeftPercent(1)
+        .MarginRightPercent(1)
         .BackgroundColor(Color.black)
         .MarginTop(16)
         .MarginBottom(16);
@@ -47,15 +47,15 @@ public partial class RescueMissionResolvePanel : VisualElement
         _mission = mission;
 
         this.FlexColumn()
-            .Height(UiUtils.GetLengthPercentage(100))
-            .Width(UiUtils.GetLengthPercentage(100));
+            .HeightPercent(100)
+            .WidthPercent(100);
 
         VisualElement container = new VisualElement()
             .BackgroundImage(_panelBackground)
-            .PaddingTop(UiUtils.GetLengthPercentage(5))
-            .PaddingBottom(UiUtils.GetLengthPercentage(9))
-            .PaddingLeft(UiUtils.GetLengthPercentage(3))
-            .PaddingRight(UiUtils.GetLengthPercentage(3))
+            .PaddingTopPercent(5)
+            .PaddingBottomPercent(9)
+            .PaddingLeftPercent(3)
+            .PaddingRightPercent(3)
             .FlexColumn()
             .AlignItems(Align.Center)
             .FlexGrow(1);
@@ -64,7 +64,7 @@ public partial class RescueMissionResolvePanel : VisualElement
 
         ScrollView scrollView = new ScrollView { mode = ScrollViewMode.Vertical }
             .FlexColumn()
-            .Width(UiUtils.GetLengthPercentage(100));
+            .WidthPercent(100);
         scrollView.Add(_passengerListContainer);
         scrollView.Add(_divider);
         scrollView.Add(_crewListContainer);
@@ -76,7 +76,7 @@ public partial class RescueMissionResolvePanel : VisualElement
         VisualElement bottomButtonsContainer = new VisualElement()
             .FlexRow()
             .MinHeight(90)
-            .Width(UiUtils.GetLengthPercentage(100));
+            .WidthPercent(100);
 
         _supplyButton.clicked += () =>
             _mission.UseSupply(_mission.CrewsAndPassengers.Where(p => p.Selected).ToArray());

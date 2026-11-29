@@ -50,8 +50,8 @@ public partial class WeatherBar : VisualElement
     public WeatherBar()
     {
         this.BackgroundColor(new Color(0.29f, 0.36f, 0.38f, 0.7f))
-            .Width(UiUtils.GetLengthPercentage(80))
-            .Height(UiUtils.GetLengthPercentage(60))
+            .WidthPercent(80)
+            .HeightPercent(60)
             .Position(Position.Absolute)
             .Top(60)
             .Right(30)
@@ -94,8 +94,8 @@ public partial class WeatherBar : VisualElement
 
         heidiIconContainer.Add(
             new Image { sprite = UiUtils.LoadSprite("heidi_icon_square", Scene.CampaignMode) }
-                .Width(UiUtils.GetLengthPercentage(100))
-                .Height(UiUtils.GetLengthPercentage(100))
+                .WidthPercent(100)
+                .HeightPercent(100)
         );
 
         centerContainer.Add(weatherBarIcons);
@@ -105,7 +105,7 @@ public partial class WeatherBar : VisualElement
         VisualElement rightContainer = new VisualElement()
             .FlexColumn()
             .AlignItems(Align.Center)
-            .MaxWidth(UiUtils.GetLengthPercentage(15))
+            .MaxWidthPercent(15)
             .JustifyContent(Justify.SpaceEvenly)
             .MarginLeft(24);
 

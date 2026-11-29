@@ -61,18 +61,18 @@ public partial class DialogScene : VisualElement
 
     public DialogScene()
     {
-        this.Width(UiUtils.GetLengthPercentage(100))
-            .Height(UiUtils.GetLengthPercentage(100))
+        this.WidthPercent(100)
+            .HeightPercent(100)
             .Position(Position.Relative)
             .FlexRow()
             .AlignItems(Align.FlexEnd);
 
         VisualElement textContainer = new VisualElement()
-            .Width(UiUtils.GetLengthPercentage(98))
+            .WidthPercent(98)
             .Position(Position.Absolute)
             .Bottom(16)
-            .Left(UiUtils.GetLengthPercentage(50))
-            .Translate(UiUtils.GetLengthPercentage(-50), 0)
+            .LeftPercent(50)
+            .TranslatePercent(-50, 0)
             .BackgroundColor(new Color(0.165f, 0.18f, 0.243f, 0.9f))
             .FontSize(DIALOG_FONT_SIZE)
             .TextColor(Color.white)
@@ -245,8 +245,8 @@ public partial class DialogScene : VisualElement
     private static VisualElement CreatePortraitContainer()
     {
         return new VisualElement()
-            .Height(UiUtils.GetLengthPercentage(100))
-            .Width(UiUtils.GetLengthPercentage(100f / 3))
+            .HeightPercent(100)
+            .WidthPercent(100f / 3)
             .Display(DisplayStyle.Flex)
             .Position(Position.Relative);
     }

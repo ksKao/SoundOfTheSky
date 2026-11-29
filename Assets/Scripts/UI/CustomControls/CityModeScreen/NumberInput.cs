@@ -15,12 +15,12 @@ public partial class NumberInput : VisualElement
     private readonly Button _incrementButton = new Button()
         .BackgroundColor(Color.clear)
         .Padding(0)
-        .Height(UiUtils.GetLengthPercentage(100))
+        .HeightPercent(100)
         .ToggleBorder(false);
     private readonly Button _decrementButton = new Button()
         .BackgroundColor(Color.clear)
         .Padding(0)
-        .Height(UiUtils.GetLengthPercentage(100))
+        .HeightPercent(100)
         .ToggleBorder(false);
 
     [UxmlAttribute]

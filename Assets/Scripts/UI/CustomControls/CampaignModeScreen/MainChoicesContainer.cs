@@ -9,7 +9,7 @@ public partial class MainChoicesContainer : VisualElement
     private readonly VisualElement _choicesContainer = new VisualElement()
         .FlexColumn()
         .JustifyContent(Justify.SpaceBetween)
-        .Width(UiUtils.GetLengthPercentage(60))
+        .WidthPercent(60)
         .FlexGrow(1)
         .PaddingTop(16)
         .PaddingBottom(8);
@@ -30,14 +30,14 @@ public partial class MainChoicesContainer : VisualElement
         .WhiteSpace(WhiteSpace.Normal)
         .Padding(16)
         .Margin(0)
-        .MinHeight(UiUtils.GetLengthPercentage(10));
+        .MinHeightPercent(10);
 
     public MainChoicesContainer()
     {
         this.BackgroundColor(Color.black)
             .Opacity(0.93f)
-            .Height(UiUtils.GetLengthPercentage(95))
-            .Width(UiUtils.GetLengthPercentage(45))
+            .HeightPercent(95)
+            .WidthPercent(45)
             .AlignSelf(Align.Center)
             .BorderRadius(8)
             .FlexColumn()
@@ -49,7 +49,7 @@ public partial class MainChoicesContainer : VisualElement
 
         VisualElement tabsContainer = new VisualElement()
             .FlexRow()
-            .Width(UiUtils.GetLengthPercentage(60))
+            .WidthPercent(60)
             .JustifyContent(Justify.Center);
 
         Button warmingTab = new Button { text = "Warming" }
@@ -57,7 +57,7 @@ public partial class MainChoicesContainer : VisualElement
             .FontSize(20)
             .BackgroundColor(blueColor)
             .TextColor(Color.white)
-            .Width(UiUtils.GetLengthPercentage(38))
+            .WidthPercent(38)
             .Display(DisplayStyle.None) // temporarily hide the button from UI
             .ToggleBorder(false);
 
@@ -68,7 +68,7 @@ public partial class MainChoicesContainer : VisualElement
             .FontSize(20)
             .BackgroundColor(Color.white)
             .TextColor(blueColor)
-            .Width(UiUtils.GetLengthPercentage(38))
+            .WidthPercent(38)
             .Display(DisplayStyle.None) // temporarily hide the button from UI
             .ToggleBorder(false);
 

@@ -25,9 +25,9 @@ public partial class CrewCooldownIndicator : VisualElement
             .Height(80)
             .BorderRadius(8)
             .TextColor(Color.white)
-            .Top(UiUtils.GetLengthPercentage(50))
+            .TopPercent(50)
             .Right(0)
-            .Translate(UiUtils.GetLengthPercentage(50), UiUtils.GetLengthPercentage(-50))
+            .TranslatePercent(50, -50)
             .ToggleBorder(true, Color.white)
             .BorderWidth(1);
 

@@ -11,8 +11,8 @@ public partial class TrainList : VisualElement
     private readonly List<TrainCard> _trainCards = new();
     private readonly ScrollView _scrollView = new();
     private readonly VisualElement _noTrainText = new VisualElement()
-        .Width(UiUtils.GetLengthPercentage(100))
-        .Height(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
+        .HeightPercent(100)
         .JustifyContent(Justify.Center)
         .AlignItems(Align.Center);
     private Action<Train> _previousOnSelect = null;
@@ -21,7 +21,7 @@ public partial class TrainList : VisualElement
 
     public TrainList()
     {
-        this.Height(UiUtils.GetLengthPercentage(100)).Width(UiUtils.GetLengthPercentage(100));
+        this.HeightPercent(100).WidthPercent(100);
 
         _noTrainText.Add(
             new Label("No train is eligible for this route.")

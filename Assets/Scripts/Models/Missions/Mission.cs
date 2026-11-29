@@ -31,7 +31,7 @@ public abstract class Mission
     protected int milesRemaining = 0;
     protected CheckHealthPanel checkHealthPanel;
     protected VisualElement rewardsContainer = new VisualElement()
-        .Width(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
         .FlexRow()
         .FlexGrow(1)
         .AlignItems(Align.FlexStart);
@@ -88,8 +88,8 @@ public abstract class Mission
     public VisualElement PendingMissionUi { get; } = new();
     public DeployedMissionUi DeployedMissionUi { get; protected set; }
     public VisualElement MissionCompleteUi { get; } = new VisualElement()
-        .Width(UiUtils.GetLengthPercentage(100))
-        .Height(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
+        .HeightPercent(100)
         .FlexColumn()
         .Position(Position.Relative);
     public int MilesRemaining
@@ -123,13 +123,13 @@ public abstract class Mission
                     .ForEach(button => button.visible = false);
                 DOTween.To(
                     () => -marginOffset,
-                    x => oldMission.PendingMissionUi.MarginLeft(UiUtils.GetLengthPercentage(x)),
+                    x => oldMission.PendingMissionUi.MarginLeftPercent(x),
                     0,
                     transitionDuration
                 );
                 DOTween.To(
                     () => marginOffset,
-                    x => oldMission.PendingMissionUi.MarginRight(UiUtils.GetLengthPercentage(x)),
+                    x => oldMission.PendingMissionUi.MarginRightPercent(x),
                     0,
                     transitionDuration
                 );
@@ -142,13 +142,13 @@ public abstract class Mission
                     .ForEach(button => button.visible = true);
                 DOTween.To(
                     () => 0f,
-                    x => newMission.PendingMissionUi.MarginLeft(UiUtils.GetLengthPercentage(x)),
+                    x => newMission.PendingMissionUi.MarginLeftPercent(x),
                     -marginOffset,
                     transitionDuration
                 );
                 DOTween.To(
                     () => 0f,
-                    x => newMission.PendingMissionUi.MarginRight(UiUtils.GetLengthPercentage(x)),
+                    x => newMission.PendingMissionUi.MarginRightPercent(x),
                     marginOffset,
                     transitionDuration
                 );
@@ -189,7 +189,7 @@ public abstract class Mission
     {
         VisualElement baseContainer = new VisualElement()
             .FlexRow()
-            .Width(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
             .JustifyContent(Justify.SpaceBetween);
 
         baseContainer.Add(new Label("REWARD").FontSize(20));
@@ -265,12 +265,12 @@ public abstract class Mission
             .FlexColumn()
             .JustifyContent(element.childCount > 1 ? Justify.SpaceBetween : Justify.Center)
             .AlignItems(Align.Center)
-            .Padding(UiUtils.GetLengthPercentage(1.5f))
+            .PaddingPercent(1.5f)
             .BackgroundImage(
                 UiUtils.LoadTexture($"pending_mission_ui_element_background_{index % 5 + 1}")
             )
-            .MaxWidth(UiUtils.GetLengthPercentage(13))
-            .Height(UiUtils.GetLengthPercentage(100));
+            .MaxWidthPercent(13)
+            .HeightPercent(100);
 
         if (element.childCount >= 2)
         {
@@ -335,14 +335,14 @@ public abstract class Mission
 
         // Each pending mission UI is 20% height because need to fit 5 of them into the list
         PendingMissionUi
-            .Height(UiUtils.GetLengthPercentage(20))
+            .HeightPercent(20)
             .FlexRow()
             .JustifyContent(Justify.SpaceEvenly)
             .AlignItems(Align.Center)
-            .PaddingTop(UiUtils.GetLengthPercentage(4))
-            .PaddingBottom(UiUtils.GetLengthPercentage(4.5f))
-            .PaddingLeft(UiUtils.GetLengthPercentage(3))
-            .PaddingRight(UiUtils.GetLengthPercentage(3));
+            .PaddingTopPercent(4)
+            .PaddingBottomPercent(4.5f)
+            .PaddingLeftPercent(3)
+            .PaddingRightPercent(3);
 
         VisualElement routeElement = new();
         routeElement.Add(

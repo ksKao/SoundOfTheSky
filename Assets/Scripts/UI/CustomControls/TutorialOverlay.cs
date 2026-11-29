@@ -15,16 +15,16 @@ public partial class TutorialOverlay : VisualElement
         .TextColor(Color.black)
         .FlexColumn()
         .AlignItems(Align.FlexEnd)
-        .Width(UiUtils.GetLengthPercentage(98))
-        .Height(UiUtils.GetLengthPercentage(25))
-        .MarginLeft(UiUtils.GetLengthPercentage(1))
-        .MarginRight(UiUtils.GetLengthPercentage(1))
+        .WidthPercent(98)
+        .HeightPercent(25)
+        .MarginLeftPercent(1)
+        .MarginRightPercent(1)
         .Padding(24)
         .FontSize(24)
         .ToggleBorder(true, Color.black);
     private readonly Label _tutorialTextboxLabel = new Label()
         .FlexGrow(1)
-        .Width(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
         .WhiteSpace(WhiteSpace.Normal);
     private readonly Button _tutorialTextboxButton = new() { text = "Next" };
     private Action _onNext = null;
@@ -144,7 +144,7 @@ public partial class TutorialOverlay : VisualElement
         _highlightOverlay[Direction.Up]
             .Top(0)
             .Left(0)
-            .Width(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
             .Height(y - _highlightOverlayPadding);
 
         _highlightOverlay[Direction.Down]

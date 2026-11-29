@@ -25,7 +25,7 @@ public partial class CityModeScreen : VisualElement, PauseMenuScreen
     {
         this.Position(Position.Relative)
             .FlexRow()
-            .MinHeight(UiUtils.GetLengthPercentage(100))
+            .MinHeightPercent(100)
             .BackgroundImage(UiUtils.LoadTexture("wallpaper"))
             .AlignItems(Align.Center)
             .JustifyContent(Justify.Center)
@@ -35,23 +35,23 @@ public partial class CityModeScreen : VisualElement, PauseMenuScreen
 
         VisualElement container = new VisualElement()
             .BackgroundImage(UiUtils.LoadTexture("wallpaper_border"))
-            .Width(UiUtils.GetLengthPercentage(95))
-            .Height(UiUtils.GetLengthPercentage(95))
+            .WidthPercent(95)
+            .HeightPercent(95)
             .Padding(30, 35)
             .FlexRow();
 
         VisualElement left = new VisualElement()
-            .Width(UiUtils.GetLengthPercentage(50))
-            .Height(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(50)
+            .HeightPercent(100)
             .FlexColumn();
-        pendingMissionList.Height(UiUtils.GetLengthPercentage(100));
+        pendingMissionList.HeightPercent(100);
 
         left.Add(materialBar);
         left.Add(missionTypeTab);
         left.Add(pendingMissionList);
         left.Add(bottomNavigationBar);
 
-        _right.Width(UiUtils.GetLengthPercentage(50));
+        _right.WidthPercent(50);
 
         Add(container);
 
@@ -71,7 +71,7 @@ public partial class CityModeScreen : VisualElement, PauseMenuScreen
         if (element is not null)
         {
             _right.Add(element);
-            element.Height(UiUtils.GetLengthPercentage(100));
+            element.HeightPercent(100);
         }
         else
         {

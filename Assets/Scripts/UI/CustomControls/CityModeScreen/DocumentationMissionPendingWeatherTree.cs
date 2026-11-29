@@ -20,17 +20,17 @@ public class DocumentationMissionPendingWeatherTree : VisualElement
     {
         this.Position(Position.Absolute)
             .Left(0)
-            .Top(UiUtils.GetLengthPercentage(150))
-            .Height(UiUtils.GetLengthPercentage(100))
-            .Width(UiUtils.GetLengthPercentage(100))
+            .TopPercent(150)
+            .HeightPercent(100)
+            .WidthPercent(100)
             .FlexRow()
             .AlignItems(Align.Center)
             .JustifyContent(Justify.SpaceEvenly)
             .BackgroundImage(UiUtils.LoadTexture("pending_mission_bar_1"))
-            .PaddingTop(UiUtils.GetLengthPercentage(4))
-            .PaddingBottom(UiUtils.GetLengthPercentage(4.5f))
-            .PaddingLeft(UiUtils.GetLengthPercentage(3))
-            .PaddingRight(UiUtils.GetLengthPercentage(3));
+            .PaddingTopPercent(4)
+            .PaddingBottomPercent(4.5f)
+            .PaddingLeftPercent(3)
+            .PaddingRightPercent(3);
 
         for (int i = 0; i < mission.WeatherProbabilities.Count; i++)
         {
@@ -41,8 +41,8 @@ public class DocumentationMissionPendingWeatherTree : VisualElement
             container.Add(new Label(weatherProbability.Key.name).Wrap());
             container.Add(
                 new Image { sprite = weatherProbability.Key.sprite }
-                    .Width(UiUtils.GetLengthPercentage(45))
-                    .Height(UiUtils.GetLengthPercentage(45))
+                    .WidthPercent(45)
+                    .HeightPercent(45)
             );
             container.Add(new Label(weatherProbability.Value * 10 + "%").Wrap());
             container.TextColor(Color.white);
@@ -51,7 +51,7 @@ public class DocumentationMissionPendingWeatherTree : VisualElement
             container
                 .FontSize(12)
                 .BackgroundImage(UiUtils.LoadTexture("weather_distribution_background"))
-                .Width(UiUtils.GetLengthPercentage(100 / DataManager.Instance.AllWeathers.Length));
+                .WidthPercent(100 / DataManager.Instance.AllWeathers.Length);
 
             Add(container);
             _weatherContainers.Add(container);

@@ -9,7 +9,7 @@ public partial class ConsoleUi : VisualElement
     public readonly ScrollView outputContainer = new ScrollView { mode = ScrollViewMode.Vertical }
         .FlexColumn()
         .FlexGrow(1)
-        .Width(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
         .PaddingLeft(12)
         .PaddingRight(12);
 
@@ -22,18 +22,18 @@ public partial class ConsoleUi : VisualElement
         },
     }
         .Height(36)
-        .Width(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
         .FontStyle(FontStyle.Bold);
 
     public ConsoleUi()
     {
         this.Position(Position.Absolute)
-            .Width(UiUtils.GetLengthPercentage(50))
-            .Height(UiUtils.GetLengthPercentage(50))
-            .Top(UiUtils.GetLengthPercentage(50))
-            .Left(UiUtils.GetLengthPercentage(50))
+            .WidthPercent(50)
+            .HeightPercent(50)
+            .TopPercent(50)
+            .LeftPercent(50)
             .BackgroundColor(UiUtils.HexToRgb("#222222"))
-            .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50))
+            .TranslatePercent(-50, -50)
             .FlexColumn()
             .Font("jetbrains_mono");
 

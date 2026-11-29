@@ -63,8 +63,8 @@ public partial class BottomNavigationBar : VisualElement
             .TextColor(Color.white)
             .Top(0)
             .Left(0)
-            .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50))
-            .BorderRadius(UiUtils.GetLengthPercentage(50))
+            .TranslatePercent(-50, -50)
+            .BorderRadiusPercent(50)
             .JustifyContent(Justify.Center)
             .AlignItems(Align.Center)
             .Width(16)
@@ -88,7 +88,7 @@ public partial class BottomNavigationBar : VisualElement
         {
             VisualElement container = new VisualElement()
                 .FlexRow()
-                .Width(UiUtils.GetLengthPercentage(100))
+                .WidthPercent(100)
                 .JustifyContent(Justify.FlexEnd);
 
             Button applyRestButton = new Button { text = "REST" }.Display(DisplayStyle.None);
@@ -139,7 +139,7 @@ public partial class BottomNavigationBar : VisualElement
         {
             VisualElement container = new VisualElement()
                 .FlexRow()
-                .Width(UiUtils.GetLengthPercentage(100))
+                .WidthPercent(100)
                 .JustifyContent(Justify.FlexEnd);
 
             Button applyCureButton = new Button { text = "CURE" }.Display(DisplayStyle.None);
@@ -221,7 +221,7 @@ public partial class BottomNavigationBar : VisualElement
         };
 
         VisualElement buttonContainer = new VisualElement()
-            .Width(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
             .FlexRow();
 
         buttonContainer.Add(restButton);

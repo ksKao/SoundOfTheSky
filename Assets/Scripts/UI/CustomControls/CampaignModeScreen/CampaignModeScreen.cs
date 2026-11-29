@@ -12,7 +12,7 @@ public partial class CampaignModeScreen : VisualElement
     public readonly PassengersWindow passengersWindow = new();
 
     private readonly VisualElement _bottomContainer = new VisualElement()
-        .Width(UiUtils.GetLengthPercentage(100))
+        .WidthPercent(100)
         .FlexGrow(1)
         .FlexRow();
     private readonly CampaignModeMenuButton _campaignModeMenuButton = new();
@@ -20,14 +20,14 @@ public partial class CampaignModeScreen : VisualElement
     public CampaignModeScreen()
     {
         this.BackgroundImage(UiUtils.LoadTexture("background", Scene.CampaignMode))
-            .MinHeight(UiUtils.GetLengthPercentage(100))
+            .MinHeightPercent(100)
             .FlexColumn()
             .Font("myriad_pro");
 
         VisualElement topContainer = new VisualElement()
             .Position(Position.Relative)
-            .Width(UiUtils.GetLengthPercentage(100))
-            .Height(UiUtils.GetLengthPercentage(30));
+            .WidthPercent(100)
+            .HeightPercent(30);
 
         Add(topContainer);
         Add(_bottomContainer);
@@ -38,9 +38,9 @@ public partial class CampaignModeScreen : VisualElement
 
         _bottomContainer.Add(
             new Image { sprite = UiUtils.LoadSprite("heidi_portrait", Scene.CampaignMode) }
-                .Height(UiUtils.GetLengthPercentage(95))
+                .HeightPercent(95)
                 .AlignSelf(Align.FlexEnd)
-                .Width(UiUtils.GetLengthPercentage(25))
+                .WidthPercent(25)
         );
         _bottomContainer.Add(mainChoicesContainer);
         _bottomContainer.Add(campaignModeCrewContainer);
@@ -51,7 +51,7 @@ public partial class CampaignModeScreen : VisualElement
         DOTween
             .To(
                 () => _bottomContainer.style.marginTop.value.value,
-                x => _bottomContainer.MarginTop(UiUtils.GetLengthPercentage(x)),
+                x => _bottomContainer.MarginTopPercent(x),
                 0,
                 0.5f
             )
@@ -65,7 +65,7 @@ public partial class CampaignModeScreen : VisualElement
             DOTween
                 .To(
                     () => _bottomContainer.style.marginTop.value.value,
-                    x => _bottomContainer.MarginTop(UiUtils.GetLengthPercentage(x)),
+                    x => _bottomContainer.MarginTopPercent(x),
                     100,
                     0.5f
                 )
@@ -73,7 +73,7 @@ public partial class CampaignModeScreen : VisualElement
         }
         else
         {
-            _bottomContainer.MarginTop(UiUtils.GetLengthPercentage(100));
+            _bottomContainer.MarginTopPercent(100);
         }
     }
 

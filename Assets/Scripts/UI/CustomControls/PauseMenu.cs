@@ -21,12 +21,12 @@ public partial class PauseMenu : VisualElement
     {
         this.FlexColumn()
             .JustifyContent(Justify.Center)
-            .Width(UiUtils.GetLengthPercentage(30))
+            .WidthPercent(30)
             .AlignItems(Align.Center)
             .Font("ronix");
 
         Button mainMenuButton = new Button { text = "MAIN MENU" }
-            .Width(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
             .ApplyCommonMenuButtonStyle();
 
         mainMenuButton.clicked += () =>
@@ -35,7 +35,7 @@ public partial class PauseMenu : VisualElement
         };
 
         Button saveGameButton = new Button { text = "SAVE GAME" }
-            .Width(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
             .ApplyCommonMenuButtonStyle();
 
         saveGameButton.clicked += () =>
@@ -68,7 +68,7 @@ public partial class PauseMenu : VisualElement
         };
 
         Button settingsButton = new Button { text = "SETTINGS" }
-            .Width(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
             .ApplyCommonMenuButtonStyle();
 
         settingsButton.clicked += () =>

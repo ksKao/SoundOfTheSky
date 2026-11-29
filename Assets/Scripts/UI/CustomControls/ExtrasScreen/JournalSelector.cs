@@ -10,18 +10,18 @@ public partial class JournalSelector : VisualElement
     }
         .PickingMode(PickingMode.Ignore)
         .Position(Position.Absolute)
-        .Height(UiUtils.GetLengthPercentage(100))
+        .HeightPercent(100)
         .Width(StyleKeyword.Auto)
-        .Top(UiUtils.GetLengthPercentage(50))
-        .Left(UiUtils.GetLengthPercentage(50))
-        .Translate(UiUtils.GetLengthPercentage(-50), UiUtils.GetLengthPercentage(-50));
+        .TopPercent(50)
+        .LeftPercent(50)
+        .TranslatePercent(-50, -50);
 
     public JournalSelector()
     {
         this.PickingMode(PickingMode.Ignore)
             .Position(Position.Relative)
-            .Height(UiUtils.GetLengthPercentage(100))
-            .Width(UiUtils.GetLengthPercentage(100));
+            .HeightPercent(100)
+            .WidthPercent(100);
 
         Add(_backgroundImage);
 
@@ -46,10 +46,10 @@ public partial class JournalSelector : VisualElement
     {
         Button button = new Button()
             .Position(Position.Absolute)
-            .Top(UiUtils.GetLengthPercentage(top))
-            .Left(UiUtils.GetLengthPercentage(left))
-            .Width(UiUtils.GetLengthPercentage(width))
-            .Height(UiUtils.GetLengthPercentage(height))
+            .TopPercent(top)
+            .LeftPercent(left)
+            .WidthPercent(width)
+            .HeightPercent(height)
             .BackgroundColor(new Color(0, 0, 0, 0))
             .ToggleBorder(false);
 

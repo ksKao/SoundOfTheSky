@@ -9,7 +9,7 @@ public partial class Map : VisualElement
     public Map()
     {
         this.BackgroundImage(_mapImage)
-            .Margin(UiUtils.GetLengthPercentage(2))
+            .MarginPercent(2)
             .Position(Position.Relative);
 
         RegisterCallback<AttachToPanelEvent>((e) => Refresh());

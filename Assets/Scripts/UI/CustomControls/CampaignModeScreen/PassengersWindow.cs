@@ -9,8 +9,8 @@ public partial class PassengersWindow : VisualElement
         .Position(Position.Absolute)
         .Top(0)
         .Left(0)
-        .Width(UiUtils.GetLengthPercentage(85))
-        .Height(UiUtils.GetLengthPercentage(85))
+        .WidthPercent(85)
+        .HeightPercent(85)
         .BackgroundImage(UiUtils.LoadTexture("passenger_window_background", Scene.CampaignMode))
         .ToggleBorder(true, Color.white)
         .BorderWidth(1);
@@ -27,15 +27,15 @@ public partial class PassengersWindow : VisualElement
                 UiUtils.LoadTexture("passenger_window_background", Scene.CampaignMode)
             )
             .Position(Position.Absolute)
-            .Width(UiUtils.GetLengthPercentage(20))
-            .Height(UiUtils.GetLengthPercentage(80))
+            .WidthPercent(20)
+            .HeightPercent(80)
             .Top(32)
             .Left(32);
 
         VisualElement modalContentContainer = new VisualElement()
             .Position(Position.Relative)
-            .Width(UiUtils.GetLengthPercentage(100))
-            .Height(UiUtils.GetLengthPercentage(100))
+            .WidthPercent(100)
+            .HeightPercent(100)
             .FlexRow()
             .PaddingLeft(96)
             .PaddingTop(16);
@@ -49,8 +49,8 @@ public partial class PassengersWindow : VisualElement
                 .Left(0)
                 .BackgroundColor(Color.black)
                 .Opacity(0.95f)
-                .Width(UiUtils.GetLengthPercentage(100))
-                .Height(UiUtils.GetLengthPercentage(100))
+                .WidthPercent(100)
+                .HeightPercent(100)
         );
 
         modalContentContainer.Add(_passengersContainer);
@@ -58,7 +58,7 @@ public partial class PassengersWindow : VisualElement
         modalContentContainer.Add(
             new VisualElement()
                 .BackgroundImage(UiUtils.LoadTexture("status_guide", Scene.CampaignMode))
-                .Width(UiUtils.GetLengthPercentage(20))
+                .WidthPercent(20)
                 .MarginRight(32)
                 .MarginLeft(32)
                 .BackgroundSize(BackgroundSizeType.Contain)
@@ -84,13 +84,13 @@ public partial class PassengersWindow : VisualElement
                 .FlexColumn()
                 .AlignItems(Align.Center)
                 .JustifyContent(Justify.Center)
-                .Width(UiUtils.GetLengthPercentage(18))
-                .Height(UiUtils.GetLengthPercentage(25));
+                .WidthPercent(18)
+                .HeightPercent(25);
 
             VisualElement aspectRatioContainer = new VisualElement()
                 .FlexGrow(1)
                 .MarginBottom(8)
-                .Width(UiUtils.GetLengthPercentage(100))
+                .WidthPercent(100)
                 .FlexRow()
                 .JustifyContent(Justify.Center)
                 .AlignItems(Align.Center);
@@ -105,8 +105,8 @@ public partial class PassengersWindow : VisualElement
             aspectRatio.Add(
                 new VisualElement()
                     .BackgroundImage(UiUtils.LoadTexture("passenger_icon", Scene.CampaignMode))
-                    .Width(UiUtils.GetLengthPercentage(100))
-                    .Height(UiUtils.GetLengthPercentage(100))
+                    .WidthPercent(100)
+                    .HeightPercent(100)
             );
 
             if (status == PassengerStatus.Hypothermic)
@@ -117,8 +117,8 @@ public partial class PassengersWindow : VisualElement
                         .Opacity(0.85f)
                         .Top(0)
                         .Left(0)
-                        .Width(UiUtils.GetLengthPercentage(100))
-                        .Height(UiUtils.GetLengthPercentage(100))
+                        .WidthPercent(100)
+                        .HeightPercent(100)
                 );
 
             aspectRatioContainer.Add(aspectRatio);

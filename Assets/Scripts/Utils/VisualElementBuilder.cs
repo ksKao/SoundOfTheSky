@@ -32,11 +32,23 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T WidthPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.Width(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T Height<T>(this T element, StyleLength height)
         where T : VisualElement
     {
         element.style.height = height;
         return element;
+    }
+
+    public static T HeightPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.Height(UiUtils.GetLengthPercentage(percentage));
     }
 
     public static T MinWidth<T>(this T element, StyleLength width)
@@ -46,11 +58,23 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T MinWidthPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.MinWidth(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T MinHeight<T>(this T element, StyleLength height)
         where T : VisualElement
     {
         element.style.minHeight = height;
         return element;
+    }
+
+    public static T MinHeightPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.MinHeight(UiUtils.GetLengthPercentage(percentage));
     }
 
     public static T MaxWidth<T>(this T element, StyleLength width)
@@ -60,11 +84,23 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T MaxWidthPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.MaxWidth(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T MaxHeight<T>(this T element, StyleLength height)
         where T : VisualElement
     {
         element.style.maxHeight = height;
         return element;
+    }
+
+    public static T MaxHeightPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.MaxHeight(UiUtils.GetLengthPercentage(percentage));
     }
 
     public static T Top<T>(this T element, StyleLength top)
@@ -74,11 +110,23 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T TopPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.Top(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T Left<T>(this T element, StyleLength left)
         where T : VisualElement
     {
         element.style.left = left;
         return element;
+    }
+
+    public static T LeftPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.Left(UiUtils.GetLengthPercentage(percentage));
     }
 
     public static T Right<T>(this T element, StyleLength right)
@@ -88,11 +136,23 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T RightPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.Right(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T Bottom<T>(this T element, StyleLength bottom)
         where T : VisualElement
     {
         element.style.bottom = bottom;
         return element;
+    }
+
+    public static T BottomPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.Bottom(UiUtils.GetLengthPercentage(percentage));
     }
 
     public static T Margin<T>(this T element, StyleLength all)
@@ -105,6 +165,12 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T MarginPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.Margin(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T Margin<T>(this T element, StyleLength vertical, StyleLength horizontal)
         where T : VisualElement
     {
@@ -115,11 +181,30 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T MarginPercent<T>(
+        this T element,
+        float verticalPercentage,
+        float horizontalPercentage
+    )
+        where T : VisualElement
+    {
+        return element.Margin(
+            UiUtils.GetLengthPercentage(verticalPercentage),
+            UiUtils.GetLengthPercentage(horizontalPercentage)
+        );
+    }
+
     public static T MarginTop<T>(this T element, StyleLength margin)
         where T : VisualElement
     {
         element.style.marginTop = margin;
         return element;
+    }
+
+    public static T MarginTopPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.MarginTop(UiUtils.GetLengthPercentage(percentage));
     }
 
     public static T MarginBottom<T>(this T element, StyleLength margin)
@@ -129,6 +214,12 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T MarginBottomPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.MarginBottom(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T MarginLeft<T>(this T element, StyleLength margin)
         where T : VisualElement
     {
@@ -136,11 +227,23 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T MarginLeftPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.MarginLeft(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T MarginRight<T>(this T element, StyleLength margin)
         where T : VisualElement
     {
         element.style.marginRight = margin;
         return element;
+    }
+
+    public static T MarginRightPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.MarginRight(UiUtils.GetLengthPercentage(percentage));
     }
 
     public static T Padding<T>(this T element, StyleLength all)
@@ -153,6 +256,12 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T PaddingPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.Padding(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T Padding<T>(this T element, StyleLength vertical, StyleLength horizontal)
         where T : VisualElement
     {
@@ -163,11 +272,30 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T PaddingPercent<T>(
+        this T element,
+        float verticalPercentage,
+        float horizontalPercentage
+    )
+        where T : VisualElement
+    {
+        return element.Padding(
+            UiUtils.GetLengthPercentage(verticalPercentage),
+            UiUtils.GetLengthPercentage(horizontalPercentage)
+        );
+    }
+
     public static T PaddingTop<T>(this T element, StyleLength padding)
         where T : VisualElement
     {
         element.style.paddingTop = padding;
         return element;
+    }
+
+    public static T PaddingTopPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.PaddingTop(UiUtils.GetLengthPercentage(percentage));
     }
 
     public static T PaddingBottom<T>(this T element, StyleLength padding)
@@ -177,6 +305,12 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T PaddingBottomPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.PaddingBottom(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T PaddingLeft<T>(this T element, StyleLength padding)
         where T : VisualElement
     {
@@ -184,11 +318,23 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T PaddingLeftPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.PaddingLeft(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T PaddingRight<T>(this T element, StyleLength padding)
         where T : VisualElement
     {
         element.style.paddingRight = padding;
         return element;
+    }
+
+    public static T PaddingRightPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.PaddingRight(UiUtils.GetLengthPercentage(percentage));
     }
 
     public static T Display<T>(this T element, DisplayStyle display)
@@ -326,6 +472,15 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T TranslatePercent<T>(this T element, float xPercentage, float yPercentage)
+        where T : VisualElement
+    {
+        return element.Translate(
+            UiUtils.GetLengthPercentage(xPercentage),
+            UiUtils.GetLengthPercentage(yPercentage)
+        );
+    }
+
     public static T FontSize<T>(this T element, float size)
         where T : VisualElement
     {
@@ -425,6 +580,12 @@ public static class VisualElementBuilder
         return element;
     }
 
+    public static T BorderRadiusPercent<T>(this T element, float percentage)
+        where T : VisualElement
+    {
+        return element.BorderRadius(UiUtils.GetLengthPercentage(percentage));
+    }
+
     public static T ToggleBorder<T>(this T element, bool on, Color? color = null)
         where T : VisualElement
     {
@@ -442,20 +603,21 @@ public static class VisualElementBuilder
 
     public static VisualElement Wrap(this Label label, bool applyAdditionalStyle = true)
     {
-        VisualElement wrapper = new();
-        wrapper.style.width = UiUtils.GetLengthPercentage(100);
-        wrapper.style.display = DisplayStyle.Flex;
-        wrapper.style.alignItems = Align.Center;
-        wrapper.style.flexDirection = UnityEngine.UIElements.FlexDirection.ColumnReverse;
-        wrapper.style.justifyContent = Justify.Center;
+        VisualElement wrapper = new VisualElement()
+            .WidthPercent(100)
+            .Display(DisplayStyle.Flex)
+            .AlignItems(Align.Center)
+            .FlexDirection(UnityEngine.UIElements.FlexDirection.ColumnReverse)
+            .JustifyContent(Justify.Center);
         wrapper.Add(label);
 
         if (applyAdditionalStyle)
         {
-            label.style.marginLeft = 0;
-            label.style.marginRight = 0;
-            label.style.whiteSpace = UnityEngine.UIElements.WhiteSpace.Normal;
-            label.style.unityTextAlign = TextAnchor.UpperCenter;
+            label
+                .MarginLeft(0)
+                .MarginRight(0)
+                .WhiteSpace(UnityEngine.UIElements.WhiteSpace.Normal)
+                .TextAlign(TextAnchor.UpperCenter);
         }
 
         return wrapper;
