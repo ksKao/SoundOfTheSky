@@ -62,6 +62,8 @@ public partial class StoryModeScreen : VisualElement, PauseMenuScreen
     public VisualElement CurrentScene { get; private set; }
     public RhythmGameScene RhythmGameScene { get; } = new();
 
+    private readonly Button _settingsButton;
+
     public StoryModeScreen()
     {
         this.HeightPercent(100)
@@ -73,6 +75,25 @@ public partial class StoryModeScreen : VisualElement, PauseMenuScreen
 
         Add(_backgroundBack);
         Add(_backgroundFront);
+
+        _settingsButton = new Button()
+        {
+            text = "SETTINGS"
+        }
+            .Position(Position.Absolute)
+            .BackgroundColor(Color.clear)
+            .TextColor(Color.white)
+            .Top(16)
+            .Right(16)
+            .ToggleBorder(false)
+            .Font("ronix");
+
+        _settingsButton.clicked += () =>
+        {
+            UiManager.Instance.Modal.Show(new SettingsMenu());
+        };
+
+        Add(_settingsButton);
     }
 
     public void Play(UnityEngine.TextAsset storyJsonAsset, string savedFile = "")
@@ -392,6 +413,7 @@ public partial class StoryModeScreen : VisualElement, PauseMenuScreen
         }
 
         Add(CurrentScene);
+        _settingsButton.BringToFront();
     }
 
     public void FadeBackground(string fileName, float duration, bool loop = false)

@@ -28,7 +28,7 @@ public class AudioManager : Singleton<AudioManager>
     {
         if (_wasVoicePlaying && !IsVoicePlaying)
         {
-            OnVoiceFinish();
+            OnVoiceFinish?.Invoke();
         }
 
         _wasVoicePlaying = IsVoicePlaying;

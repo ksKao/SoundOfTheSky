@@ -93,6 +93,9 @@ public class ConsoleManager : Singleton<ConsoleManager>
 
     private void CycleCommand(bool isUp)
     {
+        if (_commandHistory.Count == 0)
+            return;
+
         _currentNavigationIndex += isUp ? 1 : -1;
 
         // Ensure we are not trying to access an out-of-bounds index
